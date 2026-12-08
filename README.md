@@ -1,6 +1,6 @@
 # Cognoscenti Study Hub
 
-Static learning project bringing the five Cognoscenti study prototypes into one launch point. Course content and each workspace's study interactions remain available in `apps/`.
+Static learning project bringing the Cognoscenti study prototypes into one launch point. Course content and each workspace's study interactions remain available in `apps/`.
 
 ## Included learning features
 
@@ -9,6 +9,7 @@ Static learning project bringing the five Cognoscenti study prototypes into one 
 - Active-recall flashcards and interactive teacher coaching
 - Practice flows, score history, and browser-saved progress
 - Responsive neo-brutalist UI with light and dark themes
+- Cog5 entry flow with Cog1-inspired sign-in and subject index
 
 ## Run locally
 
@@ -32,6 +33,6 @@ The learning workspaces store preferences and progress in browser local storage.
 
 ```text
 index.html                 Study Hub launcher
-apps/                      Five preserved learning workspaces
+apps/                      Preserved learning workspaces and Cog5 integration
 models/                    Companion SVG artwork
 ```
