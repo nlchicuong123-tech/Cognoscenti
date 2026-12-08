@@ -1396,6 +1396,34 @@
     .student-pill { gap:9px; }
     .signout-btn { border:2px solid var(--black);border-radius:var(--radius-pill);background:var(--white);padding:4px 9px;font:inherit;font-size:.72rem;font-weight:850;cursor:pointer; }
     @media(max-width:760px){.login-card{grid-template-columns:1fr}.login-art{min-height:330px;border-left:0;border-top:var(--border-4)}.login-art-stack{height:190px}.login-book{transform:scale(.8) rotate(-7deg)}.login-wrap{min-height:auto}.index-stepper{align-items:flex-start}}
+    .lesson-instructor-stage {
+      height: 500px;
+      min-height: 500px;
+      padding: 16px 16px 0;
+      background-color: var(--pink-soft);
+      background-image: url("../assets/teacher/classroom-coach.jpg"), radial-gradient(rgba(2, 2, 2, .11) 1.5px, transparent 1.5px);
+      background-size: auto 62%, 18px 18px;
+      background-repeat: no-repeat, repeat;
+      background-position: center bottom, 0 0;
+    }
+    .lesson-instructor-stage .speech-bubble {
+      height: 116px;
+      min-height: 116px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .lesson-instructor-stage .teacher-figure-wrap {
+      height: 230px;
+      min-height: 230px;
+      cursor: pointer;
+    }
+    .lesson-instructor-stage .teacher-figure-inner { visibility: hidden; }
+    .lesson-instructor-stage .tap-instructor-hint {
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .visually-hidden { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+    @media(max-width:880px){.lesson-instructor-stage{height:480px;min-height:480px;background-size:auto 60%,18px 18px}}
   </style>
 </head>
 <body>
@@ -1641,7 +1669,7 @@
         <div class="single-study-layout">
           <div id="focus-card-slot"></div>
 
-          <aside class="teacher-stage">
+          <aside class="teacher-stage lesson-instructor-stage">
             <div class="teacher-selector">
               <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Instructor</span>
               <span class="nb-badge badge-yellow">LESSON 1</span>
@@ -1652,11 +1680,12 @@
               <span id="teacher-tip"></span><span class="typewriter-cursor">|</span>
             </div>
 
-            <div class="teacher-figure-wrap" onclick="interactWithTeacher(event)" title="Tap Ms. Mai for an extra exam tip!">
+            <div class="teacher-figure-wrap" role="button" tabindex="0" aria-label="Ask Ms. Mai for another lesson tip" onclick="interactWithTeacher(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();interactWithTeacher(event)}" title="Ask Ms. Mai for an extra exam tip">
+              <span class="visually-hidden">Illustration: a student in a classroom</span>
               <div class="teacher-figure-inner" id="teacher-figure-enter">
                 <div class="anim-bob" id="teacher-figure-slot"></div>
               </div>
-              <span class="tap-instructor-hint">✨ Tap Instructor</span>
+              <span class="tap-instructor-hint">Ask for another tip</span>
             </div>
           </aside>
         </div>

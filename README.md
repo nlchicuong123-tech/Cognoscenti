@@ -35,4 +35,5 @@ The learning workspaces store preferences and progress in browser local storage.
 index.html                 Study Hub launcher
 apps/                      Preserved learning workspaces and Cog5 integration
 models/                    Companion SVG artwork
+assets/                    Supplied classroom character scene
 ```
