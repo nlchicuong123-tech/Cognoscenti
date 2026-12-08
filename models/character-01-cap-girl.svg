@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="title">
+  <title id="title">Character 01 — girl in blue cap</title>
+  <g stroke="#27183e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- back hair and shoulders -->
+    <path fill="#4c174f" d="M106 126Q80 47 155 30Q260 3 310 80l25 111q5 43-31 68l-12 76H88l7-139z"/>
+    <path fill="#08a2a5" d="M8 500q10-116 88-167l64-27h120l73 31q44 34 50 163z"/>
+    <path fill="#f12b9b" d="M57 500l-31-91 67 47 26 44z"/>
+    <!-- neck -->
+    <path fill="#ffa889" d="M139 278h126v91q-2 41-64 43-62-2-62-43z"/>
+    <path fill="#ef7052" stroke="none" d="M139 278h126v55q-55 35-126 0z"/>
+    <!-- face -->
+    <path fill="#ffa889" d="M103 108q6-53 68-66 78-16 120 35 24 31 17 101l-14 64q-21 72-91 77-80 1-106-69-23-64-11-142z"/>
+    <path fill="#27d4cc" stroke="none" d="M113 105q-21 76-4 145 10 38 42 57-33-50-30-114 1-53 27-91z"/>
+    <path fill="#4c174f" d="M272 250q27-15 53-3-1 45-40 53-25-10-13-50z"/>
+    <!-- cap -->
+    <path fill="#2453df" d="M92 85Q83 27 160 13l107 11q54 8 87 48l-11 34q-30 2-68-12l-66-24q-44 39-98 33z"/>
+    <path fill="#3471ff" d="M126 49q64-30 130-8 39 14 73 43-45 25-107 4-43-15-96-39z"/>
+    <path fill="#e64e8d" d="M123 45 67 5l-10 13 35 56z"/>
+    <path fill="#ffd452" d="m65 6 14 6-10 12z"/>
+    <!-- glasses -->
+    <path fill="#fff2a0" d="M107 132q4-38 33-43 31-4 35 31l-4 42q-8 34-35 37-32-3-31-39z"/>
+    <path fill="#fff2a0" d="M199 125q8-35 37-37 31 2 33 35l-5 46q-9 32-37 34-29-6-31-39z"/>
+    <path fill="none" d="M172 122q14-12 29 0m65 0q13-11 27 0M174 148l24-2"/>
+    <path fill="#ef7052" d="M193 181q-13 9-6 17 8 7 17-2"/>
+    <!-- mouth -->
+    <path fill="#fff" d="M178 219q37 18 82 2-9 44-42 45-33-2-40-47z"/>
+    <path fill="#e84855" d="M195 259q26 8 57-6-8 42-39 43-29-5-18-37z"/>
+    <path fill="#27183e" d="M179 219q40 19 81 2" fill="none"/>
+    <!-- sweater collar -->
+    <path fill="none" stroke="#8d49bf" stroke-width="19" d="M72 355q17-42 52-45 46 36 113 34 37-1 60-31 40 8 61 47"/>
+    <path fill="none" stroke="#56319e" stroke-width="4" d="M94 333l-12 22m42-33-8 30m42-19-6 31m50-27-4 29m51-36 4 28m38-47 12 24"/>
+  </g>
+</svg>

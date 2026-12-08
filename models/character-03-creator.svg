@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" role="img" aria-labelledby="title">
+ <title id="title">Character 03 — creator at laptop</title>
+ <g stroke="#27233e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- hair -->
+  <path fill="#173c49" d="M238 244q-27-97 25-137 39-34 80-4 25 18 28 62l-14 92z"/>
+  <!-- body -->
+  <path fill="#f1445e" d="M229 420q-5-109 44-142 32-20 81-7 69 18 96 149z"/>
+  <!-- head -->
+  <path fill="#f47778" d="M277 133q12-38 49-44 42-7 65 30 18 28 10 74-8 51-51 66-41 12-65-24-22-33-8-102z"/>
+  <path fill="#ce3b61" stroke="none" d="M341 215q25 7 52-7-12 35-40 33-20-6-12-26z"/>
+  <!-- ear -->
+  <path fill="#f47778" d="M274 157q-28-13-34 12-3 24 28 28z"/>
+  <!-- glasses -->
+  <circle fill="#fff4ae" cx="292" cy="185" r="13"/>
+  <circle fill="#fff4ae" cx="333" cy="192" r="13"/>
+  <path fill="none" d="m305 187 14 2m-42-4-14-4m83 14 15 3"/>
+  <!-- face marks -->
+  <path fill="none" d="M328 218q20 10 39 1m-54 14q11 5 20 0"/>
+  <!-- papers -->
+  <path fill="#fffdf4" d="m170 334 78-69 84 155H142z"/>
+  <path fill="#f5f0dc" d="m341 300 78 28 43 92H334z"/>
+  <!-- laptop rear shell foreground -->
+  <path fill="#722bc0" d="M0 72q9-7 24-4l185 20q22 4 27 25l31 177q3 18-13 27l-211 100Q8 431 0 418z"/>
+  <path fill="#8f46d1" d="M0 92 191 112q19 3 24 22l25 125q3 15-12 23L0 379z"/>
+  <path fill="none" stroke="#552090" d="m28 129 164 16m-130 93 73 78"/>
+  <!-- visible laptop display -->
+  <path fill="#102f3b" d="m80 40 182 9-16 120-177-15z"/>
+  <path fill="#ef3e88" stroke="none" d="m80 40 22 1-10 42-29-7z"/>
+ </g>
+</svg>

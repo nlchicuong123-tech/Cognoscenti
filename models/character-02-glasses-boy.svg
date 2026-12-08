@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="title">
+ <title id="title">Character 02 — boy with round glasses</title>
+ <g stroke="#292254" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <!-- ears and hair -->
+  <path fill="#ffa77f" d="M77 177q-45-5-44 38 5 38 45 34zm245-5q44-4 42 39-4 35-41 34z"/>
+  <path fill="#34306f" d="M75 183Q54 97 116 46 159 9 229 24q79 12 99 75l-13 81-27 44-31-76-40-34q-59 32-129 8z"/>
+  <path fill="#f4c73d" d="M87 112q-31 28-10 76 18-33 38-48zm219 12q27 5 15 46l-20-13z"/>
+  <!-- neck -->
+  <path fill="#ffa77f" d="M148 302h120v98q-12 42-59 40-48-4-61-42z"/>
+  <path fill="#ef795b" stroke="none" d="M148 302h120v68q-47 30-120 0z"/>
+  <!-- face -->
+  <path fill="#ffa77f" d="M96 135q4-70 79-80 83-10 119 47 24 38 11 116-12 79-81 104-62 21-105-22-29-29-27-78z"/>
+  <path fill="#ffa77f" d="M75 197q-33-13-36 17 2 27 39 27z"/>
+  <!-- hair fringe -->
+  <path fill="#34306f" d="M91 129q27-53 84-61 60-10 103 26-35 25-78 22-52 1-109 13z"/>
+  <path fill="#5851a5" d="M99 102q24-35 73-42-9 40-53 54-29 6-20-12zm80-53q53-16 91 10-37 28-78 16-23-8-13-26z"/>
+  <!-- brows, glasses, eyes -->
+  <path fill="#423d89" d="M148 145q19-23 42-7 10 15-7 22-30 12-38-15zm81-5q19-22 43-7 11 15-7 22-27 10-36-15z"/>
+  <ellipse fill="#f7f1dd" cx="157" cy="213" rx="36" ry="46" transform="rotate(-15 157 213)"/>
+  <ellipse fill="#f7f1dd" cx="254" cy="202" rx="34" ry="44" transform="rotate(-10 254 202)"/>
+  <path fill="none" d="M192 193q15-13 33-7m-94-7q10-5 19 2m88-6q10-5 18 3"/>
+  <ellipse fill="#393673" stroke="none" cx="162" cy="212" rx="10" ry="15"/>
+  <ellipse fill="#393673" stroke="none" cx="257" cy="199" rx="10" ry="15"/>
+  <path fill="none" d="M191 221q-1 31-24 36m24-37q15-13 24 5m-22 32q45 21 84-10"/>
+  <!-- hoodie -->
+  <path fill="#f5f1e7" d="M18 500q16-108 103-124l47 39q40 27 80 0l47-41q74 22 94 126z"/>
+  <path fill="none" d="M117 376q38 60 81 61 48 0 83-63m-164 11 48 38m115-41-48 39"/>
+ </g>
+</svg>

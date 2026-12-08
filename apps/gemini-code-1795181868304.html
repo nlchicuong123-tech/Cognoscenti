@@ -1,0 +1,3969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognoscenti — Long-Form Subject Study &amp; Practice Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #BD3665;
+      --pink-soft: #FCE8F1;
+      --white: #FFFFFF;
+      --black: #020202;
+      --lime: #BEF264;
+      --lime-soft: #EFF9DF;
+      --yellow: #FDE047;
+      --yellow-soft: #FEF7DC;
+      --purple: #C084FC;
+      --purple-soft: #EDE9FE;
+      --muted: #52525B;
+      --surface-alt: #F8F8FA;
+
+      --border: 2px solid var(--black);
+      --border-thick: 3px solid var(--black);
+      --shadow-sm: 4px 4px 0 var(--black);
+      --shadow-md: 6px 6px 0 var(--black);
+      --shadow-lg: 8px 8px 0 var(--black);
+
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 9999px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family:var(--gallery-font), -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--gallery-text);
+      background:var(--gallery-surface);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .hatch-strip {
+      background: repeating-linear-gradient(
+        -45deg,
+        #020202,
+        #020202 2px,
+        #FFFFFF 2px,
+        #FFFFFF 7px
+      );
+    }
+
+    /* =====================================================================
+       KEYFRAME MOTION CHOREOGRAPHY
+       ===================================================================== */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes emblemPop {
+      0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes bannerUnfold {
+      0% {
+        transform: scaleX(0.14) scaleY(0.92);
+        opacity: 0;
+      }
+      45% {
+        opacity: 1;
+      }
+      100% {
+        transform: scaleX(1) scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes cardSpringIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes stickerSlap {
+      0% {
+        opacity: 0;
+        transform: scale(1.85) rotate(-18deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(0.92) rotate(-4deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-6deg);
+      }
+    }
+
+    @keyframes btnPillGrow {
+      0% {
+        opacity: 0;
+        transform: scale(0.68);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes starBurstIn {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-65deg);
+      }
+      75% {
+        opacity: 1;
+        transform: scale(1.18) rotate(10deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes textWipeIn {
+      0% {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0.2;
+      }
+      100% {
+        clip-path: inset(0 0% 0 0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pencilWiggle {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(-9deg); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.18) rotate(14deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .anim-bob { animation: floatBob 700ms ease-out 1 both; }
+    .anim-pencil { transform-origin: 135px 150px; animation: pencilWiggle 650ms ease-in-out 1 both; }
+    .anim-star { transform-box: fill-box; transform-origin: center; animation: starPulse 500ms ease-out 1 both; }
+    .anim-eye { transform-box: fill-box; transform-origin: center; animation: eyeBlink 1.8s ease-in-out 1 both; }
+
+    /* ================= SPLASH LOADING SCREEN ================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background:var(--gallery-surface);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color:var(--gallery-text);
+    }
+
+    .loader-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--pink);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      animation: emblemPop 0.5s var(--spring) forwards;
+    }
+
+    .loader-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.15em;
+      background: var(--pink);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blinkCursor 0.65s infinite;
+    }
+
+    .loader-bar-track {
+      width: 220px;
+      height: 10px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background:var(--gallery-surface);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.08s linear;
+    }
+
+    /* ================= DECORATIVE TOP RIBBON ================= */
+    .corner-ribbon-wrap {
+      position: fixed;
+      top: -20px;
+      right: -60px;
+      width: 500px;
+      height: 360px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    /* ================= SHARED UI ELEMENTS ================= */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color:var(--gallery-text);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--pink);
+      border: var(--border);
+      box-shadow: 2px 2px 0 #020202;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .brand:hover .brand-icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s var(--spring), box-shadow 0.16s ease, background 0.14s ease;
+      box-shadow: var(--shadow-sm);
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 5px 0px #020202;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0px #020202;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .btn-pink:hover:not(:disabled) {
+      background: #d85189;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color:var(--gallery-text);
+    }
+
+    .btn-lime:hover:not(:disabled) {
+      background: #84be28;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color:var(--gallery-text);
+    }
+
+    .btn-black {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 7px 15px;
+      font-size: 0.78rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+    }
+
+    .sticker-badge {
+      background: var(--black);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 16px;
+      border-radius: 6px;
+      transform: rotate(-6deg);
+      display: inline-block;
+      box-shadow: 3px 3px 0 rgba(2, 2, 2, 0.18);
+      position: relative;
+      opacity: 0;
+      animation: stickerSlap 0.52s var(--spring) 0.42s forwards;
+    }
+
+    .sticker-badge::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      border-radius: 4px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .circular-badge {
+      width: 84px;
+      height: 84px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+
+    .circular-badge svg.ring-text {
+      width: 100%;
+      height: 100%;
+    }
+
+    .circular-badge .badge-center {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+    }
+
+    /* ================= VIEW 1: LOGIN PAGE ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 0 32px;
+    }
+
+    .login-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .login-card-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background:var(--gallery-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-width: 980px;
+      margin: 26px auto;
+      width: 100%;
+      opacity: 0;
+      animation: cardSpringIn 0.6s var(--spring) 0.1s forwards;
+    }
+
+    .login-form-side {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      margin-bottom: 22px;
+      align-self: flex-start;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .auth-tab.active {
+      background: var(--pink);
+      color: var(--white);
+      box-shadow: 1px 2px 0 #020202;
+    }
+
+    .login-title {
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      animation: textWipeIn 0.7s ease 0.25s both;
+    }
+
+    .login-title span {
+      background: var(--lime);
+      padding: 1px 11px;
+      border-radius: 8px;
+      border: var(--border);
+      display: inline-block;
+    }
+
+    .login-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 11px 16px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+      color:var(--gallery-text);
+      background:var(--gallery-surface);
+      outline: none;
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      box-shadow: 3px 3px 0px var(--pink);
+      transform: translate(-1px, -1px);
+    }
+
+    .form-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 18px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--pink);
+      width: 15px;
+      height: 15px;
+    }
+
+    .divider-text {
+      text-align: center;
+      position: relative;
+      margin: 18px 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .divider-text::before, .divider-text::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 34%;
+      height: 1.5px;
+      background: #E4E4E7;
+    }
+
+    .divider-text::before { left: 0; }
+    .divider-text::after { right: 0; }
+
+    .login-art-side {
+      background-color: var(--pink);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-left: var(--border-thick);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .login-art-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .login-quote-card {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 13px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.55s forwards;
+    }
+
+    /* ================= SHARED APP NAVBAR ================= */
+    .app-header {
+      padding: 16px 0;
+      border-bottom: var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill-btn {
+      background: transparent;
+      border: 1.5px solid transparent;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s var(--spring);
+    }
+
+    .nav-pill-btn:hover {
+      color:var(--gallery-text);
+      background: var(--surface-alt);
+    }
+
+    .nav-pill-btn.active {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border-color:var(--gallery-text);
+      box-shadow: 2px 2px 0 #020202;
+      transform: translateY(-1px);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--lime-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+    }
+
+    /* ================= VIEW 2: SUBJECTS INDEX PAGE ================= */
+    .index-hero {
+      padding: 32px 0 12px;
+    }
+
+    .index-banner {
+      background: var(--pink);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 30px 34px;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center center;
+      animation: bannerUnfold 0.62s var(--spring) forwards;
+    }
+
+    .banner-corner-star {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 4;
+      opacity: 0;
+      animation: starBurstIn 0.55s var(--spring) 0.45s forwards;
+    }
+
+    .index-banner h1 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 10px;
+      animation: textWipeIn 0.65s ease 0.28s both;
+    }
+
+    .index-banner h1 mark {
+      background: var(--lime);
+      color:var(--gallery-text);
+      padding: 1px 11px;
+      border-radius: 8px;
+      border: var(--border);
+    }
+
+    .index-banner p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 18px;
+      max-width: 500px;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.36s forwards;
+    }
+
+    .hero-search-bar {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 5px 5px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      max-width: 500px;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.44s forwards;
+    }
+
+    .hero-search-bar svg.search-icon {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .hero-search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color:var(--gallery-text);
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-clear-btn {
+      display: none;
+      border: none;
+      background: var(--surface-alt);
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn.visible {
+      display: grid;
+    }
+
+    .hero-search-bar button[type="submit"] {
+      animation: btnPillGrow 0.45s var(--spring) 0.55s both;
+    }
+
+    .hero-mini-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.52s forwards;
+    }
+
+    .hero-stat-pill {
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .hero-char2-card {
+      background-color: var(--yellow);
+      background-image:
+        linear-gradient(to right, rgba(2, 2, 2, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 2, 2, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      aspect-ratio: 1.08 / 1;
+      max-width: 340px;
+      width: 100%;
+      margin-left: auto;
+      position: relative;
+      opacity: 0;
+      animation: cardSpringIn 0.6s var(--spring) 0.35s forwards;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 28px 0 18px;
+    }
+
+    .block-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background:var(--gallery-surface);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s var(--spring);
+    }
+
+    .filter-pill.active {
+      background: var(--black);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      padding-bottom: 64px;
+    }
+
+    .subject-card {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: cardSpringIn 0.55s var(--spring) forwards;
+      transition: transform 0.18s var(--spring), box-shadow 0.18s ease;
+    }
+
+    .subject-card:nth-child(1) { animation-delay: 0.06s; }
+    .subject-card:nth-child(2) { animation-delay: 0.12s; }
+    .subject-card:nth-child(3) { animation-delay: 0.18s; }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 8px 0px #020202;
+    }
+
+    .subject-banner {
+      padding: 16px 20px;
+      border-bottom: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(to right, rgba(2, 2, 2, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 2, 2, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .subject-emoji-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background:var(--gallery-surface);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .subject-card:hover .subject-emoji-box {
+      transform: scale(1.12) rotate(6deg);
+    }
+
+    .subject-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .subject-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .subject-topics {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #F4F4F5;
+      border: 1.5px solid #020202;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .subject-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .subject-actions .btn {
+      animation: btnPillGrow 0.45s var(--spring) 0.3s both;
+      padding: 8px 12px;
+    }
+
+    .empty-search-state {
+      grid-column: 1 / -1;
+      background: var(--surface-alt);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    /* ================= VIEW 3: 2-MODE SUBJECT WORKSPACE ================= */
+    .workspace-container {
+      max-width: 920px;
+      margin: 30px auto 72px;
+    }
+
+    .workspace-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mode-switcher-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: var(--border-thick);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
+      gap: 4px;
+    }
+
+    .mode-step-btn {
+      border: 1.5px solid transparent;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s var(--spring);
+    }
+
+    .mode-step-btn:hover {
+      color:var(--gallery-text);
+    }
+
+    .mode-step-btn.active-study {
+      background: var(--lime);
+      color:var(--gallery-text);
+      border-color:var(--gallery-text);
+      box-shadow: 2px 2px 0 #020202;
+    }
+
+    .mode-step-btn.active-practice {
+      background: var(--pink);
+      color: var(--white);
+      border-color:var(--gallery-text);
+      box-shadow: 2px 2px 0 #020202;
+    }
+
+    .mode-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+      border: 1.5px solid #020202;
+      font-size: 0.7rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .workspace-box {
+      background:var(--gallery-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 34px 38px;
+      animation: cardSpringIn 0.45s var(--spring) forwards;
+    }
+
+    /* Study Guide Header */
+    .study-header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid #E4E4E7;
+      margin-bottom: 20px;
+    }
+
+    /* Multi-Part Chapter Tabs for Long Content */
+    .chapter-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .chapter-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background:var(--gallery-surface);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--spring);
+    }
+
+    .chapter-tab-btn:hover {
+      color:var(--gallery-text);
+      transform: translateY(-1px);
+    }
+
+    .chapter-tab-btn.active {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .chapter-tab-btn.completed:not(.active) {
+      background: var(--lime-soft);
+      color:var(--gallery-text);
+    }
+
+    /* Long-Form Reading Article Container */
+    .longform-article {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .article-chapter-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .article-prose {
+      font-size: 0.94rem;
+      line-height: 1.74;
+      color: #18181B;
+      max-width: 72ch;
+    }
+
+    .article-prose p {
+      margin-bottom: 14px;
+    }
+
+    .article-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-bullets {
+      margin: 14px 0 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.91rem;
+      line-height: 1.65;
+    }
+
+    .article-bullets li strong {
+      color:var(--gallery-text);
+    }
+
+    /* Formula / Framework Callout */
+    .reference-callout {
+      margin: 16px 0;
+      padding: 15px 18px;
+      background: var(--yellow-soft);
+      border: var(--border);
+      border-left: 5px solid var(--black);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+
+    .reference-callout-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .reference-callout code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color:var(--gallery-text);
+      white-space: pre-wrap;
+    }
+
+    /* Expandable Deep-Dive Drawer */
+    .deepdive-toggle {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .deepdive-toggle:hover {
+      background: var(--pink-soft);
+    }
+
+    .deepdive-drawer {
+      display: none;
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      background: var(--surface-alt);
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+
+    .deepdive-drawer.open {
+      display: block;
+      animation: cardSpringIn 0.28s var(--spring) forwards;
+    }
+
+    /* Key Concepts Summary Cards */
+    .study-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .study-note-card {
+      background: var(--surface-alt);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      animation: cardSpringIn 0.42s var(--spring) forwards;
+    }
+
+    .study-note-card:nth-child(1) { animation-delay: 0.06s; background: var(--lime-soft); }
+    .study-note-card:nth-child(2) { animation-delay: 0.14s; background: var(--yellow-soft); }
+    .study-note-card:nth-child(3) { animation-delay: 0.22s; background: var(--pink-soft); }
+
+    .study-note-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .study-note-card p {
+      font-size: 0.79rem;
+      color:var(--gallery-text);
+      line-height: 1.48;
+    }
+
+    /* Flashcards inside Study Mode */
+    .flashcard-stage {
+      margin: 14px 0 18px;
+      perspective: 1000px;
+    }
+
+    .flashcard {
+      min-height: 210px;
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      background: var(--lime-soft);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.35s var(--spring);
+    }
+
+    .flashcard.flipped {
+      background: var(--pink-soft);
+      transform: rotateY(6deg) scale(1.01);
+    }
+
+    .flashcard:hover {
+      transform: translateY(-3px);
+    }
+
+    .study-cta-footer {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1.5px solid #E4E4E7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Practice Mode */
+    .quiz-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #E4E4E7;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question-map {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .q-map-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: var(--border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+    }
+
+    .q-map-pill.current {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .q-map-pill.done-ok {
+      background: var(--lime);
+      color:var(--gallery-text);
+    }
+
+    .q-map-pill.done-bad {
+      background: #FCA5A5;
+      color:var(--gallery-text);
+    }
+
+    .quiz-question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      animation: textWipeIn 0.4s ease both;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background:var(--gallery-surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      animation: cardSpringIn 0.38s var(--spring) forwards;
+      transition: transform 0.14s var(--spring), background 0.15s;
+    }
+
+    .option-btn:nth-child(1) { animation-delay: 0.05s; }
+    .option-btn:nth-child(2) { animation-delay: 0.11s; }
+    .option-btn:nth-child(3) { animation-delay: 0.17s; }
+    .option-btn:nth-child(4) { animation-delay: 0.23s; }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--pink-soft);
+      transform: translate(-2px, -2px);
+    }
+
+    .option-btn.correct {
+      background: var(--lime-soft);
+      border-color:var(--gallery-text);
+    }
+
+    .option-btn.wrong {
+      background: #FEE2E2;
+      border-color:var(--gallery-text);
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: var(--border);
+      background: var(--yellow-soft);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      background: var(--yellow-soft);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+      animation: cardSpringIn 0.35s var(--spring) forwards;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.84rem;
+    }
+
+    .results-table th, .results-table td {
+      padding: 12px 14px;
+      border-bottom: 1.5px solid #E4E4E7;
+      text-align: left;
+    }
+    .demo-credentials {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--pink);
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .demo-credentials:hover { color:var(--gallery-text); text-decoration-thickness: 2px; }
+
+    .results-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 920px) {
+      .login-card-grid,
+      .index-banner {
+        grid-template-columns: 1fr;
+      }
+      .login-art-side {
+        border-left: none;
+        border-top: var(--border-thick);
+      }
+      .hero-char2-card {
+        margin: 0 auto;
+      }
+      .subjects-grid,
+      .study-notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .subjects-grid,
+      .study-notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .login-form-side,
+      .workspace-box {
+        padding: 26px 20px;
+      }
+      .longform-article {
+        padding: 20px 18px;
+      }
+      .nav-pills {
+        display: none;
+      }
+    }
+
+    .brand {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color:var(--gallery-text);
+      font: inherit;
+      text-align: left;
+    }
+    .btn, .auth-tab, .filter-pill, .nav-pill-btn,
+    .mode-step-btn, .chapter-tab-btn, .option-btn {
+      border-radius: var(--radius-sm);
+    }
+    .btn-pink { color: var(--white); }
+    button { min-height: 44px; }
+    .form-input, .form-select, .hero-search-bar input { min-height: 44px; }
+    .search-clear-btn { width: 44px; height: 44px; border: var(--border); border-radius: var(--radius-sm); }
+    .auth-tab { min-width: 88px; }
+    .chapter-tab-btn, .filter-pill { padding: 9px 14px; }
+    :where(button, a[href], input, select, textarea, [role="button"]):focus-visible {
+      outline: 4px solid var(--purple);
+      outline-offset: 3px;
+      position: relative;
+      z-index: 5;
+    }
+    .form-input:focus-visible, .form-select:focus-visible, .hero-search-bar input:focus-visible {
+      box-shadow: 0 0 0 3px var(--purple), 4px 4px 0 var(--black);
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
+    .flashcard {
+      appearance: none;
+      width: 100%;
+      color: inherit;
+      font: inherit;
+    }
+    .flashcard:hover { transform: translateY(-3px); }
+    .flashcard.flipped:hover { transform: rotateY(6deg) scale(1.01) translateY(-3px); }
+    .subject-card:hover { box-shadow: var(--shadow-lg); }
+    @media (max-width: 600px) {
+      .nav-inner { flex-wrap: wrap; }
+      .nav-pills { display: flex; flex-wrap: wrap; width: 100%; order: 3; }
+      .nav-pill-btn { flex: 1 1 auto; }
+      .login-topbar > div:last-child { flex-wrap: wrap; }
+    }
+    @media (hover: none) {
+      .btn:hover:not(:disabled), .nav-pill-btn:hover, .filter-pill:hover,
+      .chapter-tab-btn:hover, .option-btn:hover:not(:disabled),
+      .subject-card:hover, .flashcard:hover { transform: none; }
+      .subject-card:hover { box-shadow: var(--shadow-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  
+    /* Neo-Brutalism UI Gallery design tokens and theme */
+    :root {
+      color-scheme: light;
+      --gallery-font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --gallery-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --gallery-bg: oklch(96.2% .059 95.617);
+      --gallery-surface: #FFFFFF;
+      --gallery-surface-alt: #FEF7DC;
+      --gallery-raised: #FFFFFF;
+      --gallery-text: #000000;
+      --gallery-muted: #404040;
+      --gallery-outline: #000000;
+      --gallery-shadow: #000000;
+      --gallery-focus: #0891B2;
+      --gallery-yellow: #FDE047;
+      --gallery-pink: #F472B6;
+      --gallery-purple: #C084FC;
+      --gallery-cyan: #22D3EE;
+      --gallery-lime: #BEF264;
+      --gallery-red: #F87171;
+      --gallery-green: #4ADE80;
+      --pink: var(--gallery-pink);
+      --pink-soft: #FCE8F1;
+      --yellow: var(--gallery-yellow);
+      --yellow-soft: #FEF7DC;
+      --ribbon-yellow: #FEF7DC;
+      --purple: var(--gallery-purple);
+      --purple-soft: #F3E8FF;
+      --cyan: var(--gallery-cyan);
+      --cyan-soft: #CFFAFE;
+      --lime: var(--gallery-lime);
+      --lime-soft: #ECFCCB;
+      --red-soft: #FEE2E2;
+      --muted: var(--gallery-muted);
+      --bg-grid: var(--gallery-bg);
+      --grid-line: transparent;
+      --surface-alt: var(--gallery-surface-alt);
+      --border: 4px solid var(--gallery-outline);
+      --border-thick: 4px solid var(--gallery-outline);
+      --shadow-sm: 4px 4px 0 var(--gallery-shadow);
+      --shadow-md: 6px 6px 0 var(--gallery-shadow);
+      --shadow-lg: 8px 8px 0 var(--gallery-shadow);
+      --radius-sm: 0;
+      --radius-md: 0;
+      --radius-lg: 0;
+      --radius-pill: 0;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --gallery-bg: #581C87;
+      --gallery-surface: #111827;
+      --gallery-surface-alt: #1F2937;
+      --gallery-raised: #1F2937;
+      --gallery-text: #F9FAFB;
+      --gallery-muted: #D1D5DB;
+      --gallery-outline: #000000;
+      --gallery-shadow: #000000;
+      --gallery-focus: #22D3EE;
+      --gallery-yellow: #FBBF24;
+      --gallery-pink: #F472B6;
+      --gallery-purple: #A78BFA;
+      --gallery-cyan: #06B6D4;
+      --gallery-lime: #A3E635;
+      --gallery-red: #F87171;
+      --gallery-green: #22C55E;
+      --pink: var(--gallery-pink);
+      --pink-soft: #3B2433;
+      --yellow: var(--gallery-yellow);
+      --yellow-soft: #40351E;
+      --ribbon-yellow: #30263A;
+      --purple: var(--gallery-purple);
+      --purple-soft: #302544;
+      --cyan: var(--gallery-cyan);
+      --cyan-soft: #153642;
+      --lime: var(--gallery-lime);
+      --lime-soft: #29391F;
+      --red-soft: #4A2029;
+      --muted: var(--gallery-muted);
+      --bg-grid: var(--gallery-bg);
+      --grid-line: #4B5563;
+      --surface-alt: var(--gallery-surface-alt);
+      --border: 4px solid var(--gallery-outline);
+      --border-thick: 4px solid var(--gallery-outline);
+      --shadow-sm: 4px 4px 0 var(--gallery-shadow);
+      --shadow-md: 6px 6px 0 var(--gallery-shadow);
+      --shadow-lg: 8px 8px 0 var(--gallery-shadow);
+    }
+
+    html { background: var(--gallery-bg); color-scheme: light; }
+    :root[data-theme="dark"] html { color-scheme: dark; }
+    body {
+      color: var(--gallery-text);
+      background-color: var(--gallery-bg) !important;
+      background-image: none !important;
+      animation: none !important;
+      font-family: var(--gallery-font), sans-serif;
+    }
+    button, input, select, textarea { font-family: var(--gallery-font), sans-serif; }
+    h1, h2, h3, h4, h5, h6, .brand-title, .subject-title, .focus-card-title { font-weight: 900; }
+    .app-header, .navbar {
+      background: var(--gallery-surface) !important;
+      border-bottom: 4px solid var(--gallery-outline) !important;
+      box-shadow: 0 4px 0 var(--gallery-shadow);
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn) {
+      border: 4px solid var(--gallery-outline) !important;
+      border-radius: 0 !important;
+      box-shadow: 4px 4px 0 var(--gallery-shadow) !important;
+      font-family: var(--gallery-font), sans-serif;
+      font-weight: 700;
+      transition: transform 120ms var(--spring), box-shadow 120ms var(--spring), background-color 120ms ease;
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn):hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--gallery-shadow) !important;
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn):active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--gallery-shadow) !important;
+    }
+    :is(.pill-tag, .nb-badge, .sticker-badge, .badge) {
+      border: 4px solid var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+      font-family: var(--gallery-font), sans-serif;
+      letter-spacing: 0;
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .teacher-stage,
+      .hero-banner, .wizard-box, .nb-table-wrap, .mini-box, .flashcard-face,
+      .login-form-side, .login-art-side, .subject-card-body, .subject-card-top,
+      .speech-bubble, .study-note-card, .results-panel) {
+      border-color: var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .wizard-box,
+      .nb-table-wrap, .mini-box, .flashcard-face, .login-form-side, .login-art-side,
+      .subject-card-body, .study-note-card, .results-panel) {
+      background-color: var(--gallery-surface);
+      color: var(--gallery-text);
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .teacher-stage,
+      .hero-banner, .wizard-box, .nb-table-wrap, .mini-box, .flashcard-face,
+      .login-form-side, .login-art-side, .subject-card-body, .study-note-card, .results-panel) {
+      border-width: 4px;
+    }
+    :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-input, .nb-input) {
+      color: var(--gallery-text);
+      background: var(--gallery-surface);
+      border: 4px solid var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+    }
+    :is(.btn-pink, .btn-lime, .btn-yellow, .btn-purple, .btn-cyan, .badge-yellow, .badge-lime,
+      .badge-pink, .badge-purple, .badge-cyan, .nb-btn-pink, .nb-btn-lime, .nb-btn-yellow,
+      .nb-btn-purple, .nb-btn-cyan, .nav-pill-btn.active, .nav-tab.active, .filter-pill.active, .auth-tab.active, .mode-step-btn.active-study, .mode-step-btn.active-practice, .teacher-chip.active, .hero-left, .hero-left *, [style*="var(--pink)"],
+      [style*="var(--yellow)"], [style*="var(--lime)"], [style*="var(--purple)"], [style*="var(--cyan)"]) {
+      color: #000000 !important;
+    }
+    :is(.btn-pink, .btn-lime, .btn-yellow, .btn-purple, .btn-cyan, .nav-pill-btn.active,
+      .nav-tab.active, .mode-step-btn.active-study, .mode-step-btn.active-practice,
+      .nb-btn-pink, .nb-btn-lime, .nb-btn-yellow, .nb-btn-purple, .nb-btn-cyan) {
+      border-color: var(--gallery-outline);
+    }
+    .brand-icon { border: 4px solid var(--gallery-outline); border-radius: 0; box-shadow: 4px 4px 0 var(--gallery-shadow); }
+    .brand-title, .brand-sub, .user-chip, .user-display-name { color: var(--gallery-text); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
+      color: #000;
+      background: var(--gallery-yellow);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    :where(button, a[href], input, select, textarea, [role="button"]):focus-visible {
+      outline: 3px solid var(--gallery-focus);
+      outline-offset: 3px;
+      position: relative;
+      z-index: 5;
+    }
+    .corner-ribbon-wrap, .bg-deco-layer { display: none !important; }
+    * { animation-iteration-count: 1; }
+    @media (hover: none) {
+      button:hover:not(:disabled) { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+</style>
+<script>try{const t=localStorage.getItem('cognoscenti-ui-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}</script>
+</head>
+<body>
+
+  <!-- =====================================================================
+       SPLASH PRELOADER
+       ===================================================================== -->
+  <div id="preloader">
+    <div class="loader-row">
+      <div class="loader-emblem">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div><span id="loader-text"></span><span class="loader-cursor" id="loader-cursor"></span></div>
+    </div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Decorative Top-Right Curved Marquee Ribbon -->
+  <div class="corner-ribbon-wrap" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 520 380" fill="none">
+      <defs>
+        <path id="ribbonCurve" d="M -20,-10 C 140,85 330,105 425,210 C 485,275 495,340 530,395" />
+      </defs>
+      <use href="#ribbonCurve" stroke="#F4F4F5" stroke-width="34" stroke-linecap="round"/>
+      <use href="#ribbonCurve" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round"/>
+      <text fill="#71717A" font-size="11.5" font-weight="700" letter-spacing="1.2">
+        <textPath id="ribbon-textpath" href="#ribbonCurve" startOffset="0%">
+          Cognoscenti &nbsp;&nbsp; Subjects &nbsp;&nbsp; Study Mode &nbsp;&nbsp; Practice Mode &nbsp;&nbsp; Cognoscenti &nbsp;&nbsp; Subjects &nbsp;&nbsp; Study Mode
+        </textPath>
+      </text>
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: LOGIN / REGISTER PAGE
+       ===================================================================== -->
+  <main id="view-login" class="view-section active">
+    <div class="container login-wrapper">
+      <div class="login-topbar">
+        <div class="brand" onclick="replayPreloader()">
+          <span class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+              <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Cognoscenti
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-sm" onclick="replayPreloader()">
+            ↻ Replay Loader
+          </button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button><button type="button" class="btn btn-sm btn-lime" id="demo-login-top">
+            Instant Demo Login →
+          </button>
+        </div>
+      </div>
+
+      <div class="login-card-grid">
+        <div class="login-form-side">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-auth="login">Sign In</button>
+            <button type="button" class="auth-tab" data-auth="register">Create Account</button>
+          </div>
+
+          <h1 class="login-title" id="auth-heading">
+            Welcome to <span>Cognoscenti</span>
+          </h1>
+          <p class="login-subtitle" id="auth-subtext">
+            Sign in to explore multi-chapter Study Guides, review active-recall flashcards, and test yourself in Practice Mode.
+          </p>
+
+          <form id="login-form">
+            <div class="form-group" id="name-field-group" style="display:none;">
+              <label class="form-label" for="auth-name">Full Name</label>
+              <input class="form-input" type="text" id="auth-name" placeholder="Alex Rivera" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="auth-email">Email Address</label>
+              <input class="form-input" type="email" id="auth-email" value="alex.student@cognoscenti.ai" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="auth-password">Password</label>
+              <input class="form-input" type="password" id="auth-password" value="••••••••••••" required />
+            </div>
+
+            <div class="form-row-between">
+              <label class="checkbox-label">
+                <input type="checkbox" checked /> Remember session
+              </label>
+              <span style="color:var(--pink);font-weight:700;cursor:pointer;" onclick="quickDemoLogin()">Use demo credentials</span>
+            </div>
+
+            <button type="submit" class="btn btn-pink btn-block" id="auth-submit-btn">
+              Enter Subject Dashboard
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6l6 6-6 6"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="divider-text">MORE DEMO OPTIONS</div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button type="button" class="btn btn-sm" onclick="quickDemoLogin()">
+              <strong style="color:#F472B6;">G</strong> Google Student
+            </button>
+            <button type="button" class="btn btn-sm" onclick="quickDemoLogin()">
+              <strong>⌘</strong> Campus SSO
+            </button>
+          </div>
+        </div>
+
+        <div class="login-art-side">
+          <div class="login-art-header">
+            <span class="sticker-badge">6 Subjects Ready</span>
+            <div class="circular-badge" style="width:78px;height:78px;">
+              <svg class="ring-text" viewBox="0 0 100 100">
+                <defs>
+                  <path id="loginRing" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                </defs>
+                <text fill="#FFFFFF" font-size="8.2" font-weight="700" letter-spacing="1.6">
+                  <textPath href="#loginRing">COGNOSCENTI • STUDY &amp; PRACTICE •</textPath>
+                </text>
+              </svg>
+              <div class="badge-center">
+                <svg width="15" height="15" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#F472B6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div style="max-width:290px;margin:4px auto;">
+            <svg viewBox="0 0 400 365" width="100%" height="100%" fill="none">
+              <path class="anim-star" d="M338 38L341.2 45.2L348.8 43.2L345.4 50.2L351.4 55L343.8 56.8L344 64.6L338 59.6L332 64.6L332.2 56.8L324.6 55L330.6 50.2L327.2 43.2L334.8 45.2L338 38Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <g class="anim-bob">
+                <path d="M132 128C124 88 152 44 206 42C258 40 296 72 298 118C310 132 308 158 294 172C302 192 290 218 264 222H150C128 214 120 188 132 168C122 154 124 138 132 128Z" fill="#5237B8" stroke="#020202" stroke-width="3"/>
+                <path d="M188 228V274H242V228" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <path d="M88 365C98 296 140 266 214 266C288 266 330 296 340 365H88Z" fill="#17B5A5" stroke="#020202" stroke-width="3"/>
+                <path d="M104 328C148 314 278 314 324 328" stroke="#5237B8" stroke-width="20"/>
+                <path d="M108 318C150 304 276 304 320 318" stroke="#FDE047" stroke-width="4.5"/>
+                <path d="M104 328C148 314 278 314 324 328" stroke="#020202" stroke-width="2.6"/>
+                <path d="M168 266C180 294 248 294 260 266" fill="#5237B8" stroke="#020202" stroke-width="3"/>
+                <path d="M188 270L184 286M214 273V289M240 270L244 286" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M148 148C132 144 122 158 128 176C133 190 148 192 154 184" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <path d="M278 148C294 144 304 158 298 176C293 190 278 192 272 184" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <path d="M148 134C148 92 178 72 214 72C250 72 280 96 280 148C280 202 250 238 214 238C178 238 148 202 148 148V134Z" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <ellipse cx="168" cy="176" rx="14" ry="9" fill="#F472B6" fill-opacity="0.55"/>
+                <ellipse cx="256" cy="176" rx="14" ry="9" fill="#F472B6" fill-opacity="0.55"/>
+                <path d="M144 126C152 84 190 66 236 72C264 76 282 96 286 122C264 108 238 104 214 110C188 116 166 126 144 126Z" fill="#5237B8" stroke="#020202" stroke-width="3"/>
+                <circle cx="180" cy="150" r="27" fill="#FFFFFF" fill-opacity="0.35" stroke="#020202" stroke-width="3.6"/>
+                <circle cx="244" cy="150" r="27" fill="#FFFFFF" fill-opacity="0.35" stroke="#020202" stroke-width="3.6"/>
+                <path d="M207 148H217M271 148L284 143" stroke="#020202" stroke-width="3.6"/>
+                <circle class="anim-eye" cx="182" cy="148" r="4.8" fill="#020202"/>
+                <circle class="anim-eye" cx="242" cy="148" r="4.8" fill="#020202"/>
+                <path d="M212 152L206 170L216 173" stroke="#020202" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M192 188C206 198 226 198 238 186" stroke="#020202" stroke-width="3" stroke-linecap="round"/>
+                <rect x="206" y="191" width="8" height="8" rx="2" fill="#FFFFFF" stroke="#020202" stroke-width="2.2"/>
+                <rect x="214" y="191" width="8" height="8" rx="2" fill="#FFFFFF" stroke="#020202" stroke-width="2.2"/>
+                <path d="M210 198C210 215 230 217 232 195" fill="#F472B6" stroke="#020202" stroke-width="2.6"/>
+                <g class="anim-pencil">
+                  <rect x="64" y="128" width="88" height="16" rx="4" fill="#DC3545" stroke="#020202" stroke-width="2.8"/>
+                  <line x1="64" y1="134" x2="152" y2="134" stroke="#020202" stroke-width="1.6"/>
+                  <polygon points="64,128 42,136 64,144" fill="#FDE68A" stroke="#020202" stroke-width="2.8"/>
+                  <polygon points="49,133.5 42,136 49,138.5" fill="#020202"/>
+                  <rect x="148" y="128" width="14" height="16" rx="3" fill="#F472B6" stroke="#020202" stroke-width="2.8"/>
+                </g>
+                <path d="M98 310L116 254L156 266L144 322" fill="#17B5A5" stroke="#020202" stroke-width="3"/>
+                <rect x="112" y="232" width="44" height="36" rx="14" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+                <rect x="116" y="220" width="38" height="16" rx="8" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="login-quote-card">
+            <span class="pill-tag" style="background:var(--lime);flex-shrink:0;">4 PARTS / SUBJECT</span>
+            <span>Read in-depth chapters part by part in <strong>Study Mode</strong>, then test mastery in <strong>Practice Mode</strong>.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hatch-strip" style="height:8px;border:var(--border);border-radius:999px;max-width:980px;margin:0 auto;width:100%;"></div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       SHARED APP NAVBAR
+       ===================================================================== -->
+  <header id="app-navbar" class="app-header" style="display:none;">
+    <div class="container nav-inner">
+      <div class="brand" onclick="switchView('index')">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        Cognoscenti
+      </div>
+
+      <nav class="nav-pills">
+        <button type="button" class="nav-pill-btn active" id="nav-index" onclick="switchView('index')">Subjects Index</button>
+        <button type="button" class="nav-pill-btn" id="nav-study" onclick="openSubjectMode('cs', 'study')">Study &amp; Practice</button>
+        <button type="button" class="nav-pill-btn" id="nav-results" onclick="openResultsView()">Score History</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn btn-sm" onclick="replayPreloader()" title="Replay Loading Screen">↻</button>
+        <div class="user-chip">
+          <span class="user-avatar" id="user-initials">AR</span>
+          <span id="user-display-name">Alex Rivera</span>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button><button type="button" class="btn btn-sm btn-black" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 2: SUBJECTS INDEX PAGE
+       ===================================================================== -->
+  <section id="view-index" class="view-section">
+    <div class="container">
+      <div class="index-hero">
+        <div class="index-banner" id="index-hero-banner">
+          <svg class="banner-corner-star" width="34" height="34" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FDE047" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+
+          <div>
+            <span class="pill-tag" style="margin-bottom:12px;">
+              ★ COGNOSCENTI STUDY WORKSPACE
+            </span>
+            <h1>Pick a <mark>Subject</mark> to Study &amp; Practice</h1>
+            <p>
+              Search by subject, chapter, or topic below—read full multi-part guides and flashcards in <strong>Study Mode</strong>, then test yourself in <strong>Practice Mode</strong>.
+            </p>
+
+            <!-- Search Bar -->
+            <form class="hero-search-bar" id="hero-search-form">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="text" id="hero-search-input" placeholder="Search subjects and topics" autocomplete="off" />
+              <button type="button" class="search-clear-btn" id="hero-search-clear" title="Clear search">✕</button>
+              <button type="submit" class="btn btn-pink btn-sm">Search</button>
+            </form>
+
+            <div class="hero-mini-stats">
+              <div class="hero-stat-pill">
+                <span style="color:var(--pink);">●</span> <span class="roll-counter" id="stat-quizzes" data-target="2">2</span> Quizzes Completed
+              </div>
+              <div class="hero-stat-pill" style="background:var(--lime-soft);">
+                <span>★</span> <span class="roll-counter" data-target="6">6</span> Subjects • 24 Parts
+              </div>
+              <div class="hero-stat-pill">
+                <span>⚡</span> Study → Practice
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-char2-card">
+            <svg viewBox="0 0 360 330" width="100%" height="100%" fill="none">
+              <path class="anim-star" d="M74 44L77 52L85 55L77 58L74 66L71 58L63 55L71 52L74 44Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <path class="anim-star" d="M318 118L321 126L329 129L321 132L318 140L315 132L307 129L315 126L318 118Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M44 68C52 62 56 76 64 70C72 64 76 78 84 72" stroke="#020202" stroke-width="2" stroke-linecap="round"/>
+              <path d="M210 38C218 32 222 46 230 40C238 34 242 48 250 42" stroke="#020202" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 156C26 150 30 164 38 158" stroke="#020202" stroke-width="2" stroke-linecap="round"/>
+
+              <g class="anim-bob">
+                <path d="M196 164C238 134 302 138 328 168C346 188 334 236 302 268C272 296 226 292 198 264L196 164Z" fill="#F2798F" stroke="#020202" stroke-width="3"/>
+                <path d="M284 188C294 202 294 224 282 238" stroke="#020202" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M32 194L88 124C102 108 126 112 136 130L188 232C198 252 184 276 162 278C136 280 116 266 104 242L76 188L54 216L32 194Z" fill="#5E35B1" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M74 142L122 238" stroke="#020202" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M156 176C184 148 234 142 266 164C284 176 286 208 266 232L204 274L168 242L156 176Z" fill="#FFFFFF" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M236 136L228 158L248 164L256 142" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+                <circle cx="256" cy="112" r="30" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <ellipse cx="242" cy="118" rx="6" ry="4" fill="#F472B6" fill-opacity="0.65"/>
+                <ellipse cx="268" cy="120" rx="6" ry="4" fill="#F472B6" fill-opacity="0.65"/>
+                <path d="M232 98C232 76 258 68 278 80C296 90 298 118 282 134C276 140 268 142 264 136C272 126 274 112 266 102C256 92 242 96 232 98Z" fill="#020202"/>
+                <circle class="anim-eye" cx="245" cy="108" r="2.6" fill="#020202"/>
+                <circle class="anim-eye" cx="263" cy="110" r="2.6" fill="#020202"/>
+                <path d="M254 110L250 118L255 120" stroke="#020202" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M248 126C252 130 258 130 261 126" stroke="#020202" stroke-width="2.2" stroke-linecap="round"/>
+                <g transform="rotate(8 142 110)">
+                  <rect x="114" y="68" width="76" height="58" rx="7" fill="#27323F" stroke="#020202" stroke-width="3"/>
+                  <circle cx="152" cy="97" r="7" fill="#18202A"/>
+                  <rect x="114" y="124" width="106" height="8" rx="4" fill="#27323F" stroke="#020202" stroke-width="2.8"/>
+                </g>
+                <path d="M222 174L184 146L172 158L212 206" fill="#FBB18E" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="162" y="130" width="24" height="26" rx="10" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subjects Section -->
+      <div class="block-header" id="subjects-section-header">
+        <h2 class="block-title">
+          Explore Subjects
+          <span class="sticker-badge" style="font-size:0.72rem;padding:4px 12px;">Study &amp; Practice</span>
+        </h2>
+        <div class="filter-pills" id="subject-filters">
+          <button type="button" class="filter-pill active" data-cat="all">All Subjects (6)</button>
+          <button type="button" class="filter-pill" data-cat="stem">STEM</button>
+          <button type="button" class="filter-pill" data-cat="humanities">Humanities</button>
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="subjects-grid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: 2-MODE SUBJECT WORKSPACE (1. STUDY MODE -> 2. PRACTICE MODE)
+       ===================================================================== -->
+  <section id="view-workspace" class="view-section">
+    <div class="container workspace-container">
+      <div class="workspace-topbar">
+        <button type="button" class="btn btn-sm" onclick="switchView('index')">
+          ← Back to Subjects
+        </button>
+
+        <!-- 2-Mode Switcher for the Active Subject -->
+        <div class="mode-switcher-bar" id="subject-mode-switcher">
+          <button type="button" class="mode-step-btn active-study" id="tab-mode-study" onclick="switchSubjectMode('study')">
+            <span class="mode-step-num">1</span> Study Mode
+          </button>
+          <button type="button" class="mode-step-btn" id="tab-mode-practice" onclick="switchSubjectMode('practice')">
+            <span class="mode-step-num">2</span> Practice Mode
+          </button>
+        </div>
+
+        <span class="pill-tag" id="workspace-subject-pill">💻 Computer Science</span>
+      </div>
+
+      <!-- MODE 1: STUDY MODE (MULTI-PART LONG-FORM GUIDE + KEY CONCEPTS + FLASHCARDS) -->
+      <div id="mode-study-panel" class="workspace-box">
+        <div class="study-header-banner">
+          <div>
+            <span class="pill-tag" style="background:var(--lime-soft);margin-bottom:6px;" id="study-step-badge">STEP 1 • 4-PART STUDY GUIDE &amp; FLASHCARDS</span>
+            <h2 style="font-size:1.5rem;font-weight:700;" id="study-subject-title">Computer Science — Study Guide</h2>
+          </div>
+          <button type="button" class="btn btn-pink btn-sm" onclick="switchSubjectMode('practice')">
+            Skip to Practice Mode →
+          </button>
+        </div>
+
+        <!-- Multi-Part Chapter Tabs (Breaks Long Content into Digestible Parts) -->
+        <div class="chapter-tabs-bar" id="chapter-tabs-bar">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Long-Form Structured Chapter Article -->
+        <article class="longform-article" id="longform-article-container">
+          <!-- Populated dynamically -->
+        </article>
+
+        <!-- Key Concepts Summary Strip (Matches Old Design 3-Card Row) -->
+        <p style="font-size:0.82rem;font-weight:700;margin-bottom:10px;color:var(--muted);" id="key-concepts-heading">KEY CONCEPTS IN THIS PART</p>
+        <div class="study-notes-grid" id="study-notes-grid">
+          <!-- Populated dynamically per chapter -->
+        </div>
+
+        <!-- Active-Recall Flashcards -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <p style="font-size:0.82rem;font-weight:700;color:var(--muted);">ACTIVE-RECALL FLASHCARDS</p>
+            <button type="button" class="pill-tag" id="fc-scope-toggle" style="cursor:pointer;background:var(--yellow-soft);" onclick="toggleFlashcardScope()">
+              Showing: Full Deck (6 Cards)
+            </button>
+          </div>
+          <span style="font-size:0.78rem;font-weight:700;" id="fc-counter">Card 1 of 6</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard-box" onclick="flipFlashcard()">
+            <span class="pill-tag" id="fc-side-tag" style="margin-bottom:12px;">TERM / CONCEPT</span>
+            <h3 id="fc-card-text" style="font-size:1.25rem;font-weight:700;max-width:560px;">Big-O: O(log n)</h3>
+            <span style="font-size:0.75rem;color:var(--muted);margin-top:14px;font-weight:500;">(Click card to flip)</span>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button type="button" class="btn btn-sm" onclick="stepFlashcard(-1)">← Previous Card</button>
+          <button type="button" class="btn btn-sm btn-lime" onclick="stepFlashcard(1)">Next Card →</button>
+        </div>
+
+        <!-- Bottom Part-by-Part & Mode Progression Footer -->
+        <div class="study-cta-footer">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="prev-part-btn" onclick="stepChapter(-1)">← Previous Part</button>
+            <button type="button" class="btn btn-sm btn-yellow" id="next-part-btn" onclick="stepChapter(1)">Next Part →</button>
+          </div>
+          <button type="button" class="btn btn-pink" onclick="switchSubjectMode('practice')">
+            Start Practice Mode →
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE 2: PRACTICE MODE (6-QUESTION QUIZ ENGINE) -->
+      <div id="mode-practice-panel" class="workspace-box" style="display:none;">
+        <div id="quiz-active-panel">
+          <div class="quiz-top-meta">
+            <div>
+              <span class="pill-tag" style="background:var(--pink-soft);color:var(--pink);" id="quiz-chapter-tag">PART 1 • PRACTICE</span>
+              <span class="pill-tag" id="quiz-type-tag" style="margin-left:6px;">Multiple Choice</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:0.82rem;font-weight:700;">
+              <span id="quiz-progress-label">Question 1 / 6</span>
+              <span class="pill-tag" style="background:var(--lime-soft);" id="quiz-timer">Time 00:00</span>
+            </div>
+          </div>
+
+          <!-- Visual Question Progress Strip for Longer Quizzes -->
+          <div class="quiz-question-map" id="quiz-question-map"></div>
+
+          <h2 class="quiz-question-text" id="quiz-question-text">Loading question...</h2>
+
+          <div class="options-stack" id="quiz-options-stack"></div>
+
+          <div id="quiz-blank-wrap" style="display:none;margin-bottom:20px;">
+            <div style="display:flex;gap:10px;">
+              <input type="text" class="form-input" id="quiz-blank-input" placeholder="Type your answer here..." />
+              <button type="button" class="btn btn-pink" id="quiz-blank-submit">Check</button>
+            </div>
+          </div>
+
+          <div class="explanation-box" id="quiz-explanation"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" class="btn btn-sm" onclick="switchSubjectMode('study')">
+              ← Review in Study Mode
+            </button>
+            <button type="button" class="btn btn-pink" id="quiz-next-btn" style="display:none;">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-result-panel" style="display:none;text-align:center;padding:18px 0;">
+          <span class="sticker-badge" style="background:var(--lime);color:var(--gallery-text);margin-bottom:14px;">Practice Completed!</span>
+          <h2 style="font-size:2rem;font-weight:700;margin-bottom:8px;" id="result-score-headline">You scored 6 / 6 (100%)</h2>
+          <p style="color:var(--muted);font-size:0.9rem;max-width:460px;margin:0 auto 24px;" id="result-feedback-text">
+            Great work! Your subject mastery has been updated across all 4 chapters.
+          </p>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-lime" onclick="switchSubjectMode('study')">Back to Study Mode</button>
+            <button type="button" class="btn btn-pink" id="retry-quiz-btn">Retake Practice</button>
+            <button type="button" class="btn" onclick="openResultsView()">Score History</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCORE HISTORY PANEL -->
+      <div id="func-results" class="workspace-box" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="font-size:1.45rem;font-weight:700;">Practice History &amp; Subject Mastery</h2>
+            <p style="font-size:0.82rem;color:var(--muted);">Recent multi-chapter practice sessions completed across your subjects.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-pink" onclick="switchView('index')">Explore Subjects</button>
+        </div>
+
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Format</th>
+              <th>Score</th>
+              <th>Date</th>
+              <th>Modes</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* ================= 1. SPLASH PRELOADER ================= */
+    let loaderTimer = null;
+    function replayPreloader() {
+      clearInterval(loaderTimer);
+      const target = document.getElementById('loader-text');
+      const cursor = document.getElementById('loader-cursor');
+      const bar = document.getElementById('loader-bar');
+      const preloader = document.getElementById('preloader');
+      const brandName = 'Cognoscenti';
+
+      target.textContent = '';
+      cursor.style.display = 'inline-block';
+      bar.style.width = '0%';
+      preloader.classList.remove('hidden');
+
+      let i = 0;
+      loaderTimer = setInterval(() => {
+        target.textContent += brandName[i];
+        i++;
+        bar.style.width = `${Math.round((i / brandName.length) * 100)}%`;
+        if (i >= brandName.length) {
+          clearInterval(loaderTimer);
+          setTimeout(() => { cursor.style.display = 'none'; }, 220);
+          setTimeout(() => preloader.classList.add('hidden'), 520);
+        }
+      }, 65);
+    }
+
+    replayPreloader();
+
+    /* ================= 4. ROLLING NUMBER COUNTERS ================= */
+    function animateRollingNumbers(container = document) {
+      container.querySelectorAll('.roll-counter').forEach(el => {
+        const target = parseInt(el.dataset.target, 10) || 0;
+        const duration = 680;
+        const startTime = performance.now();
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    /* ================= 5. LONG-FORM SUBJECT DATA BANK (4 CHAPTERS + 6 CARDS + 6 QUESTIONS EACH) ================= */
+    const subjectsDB = [
+      {
+        id: 'cs',
+        name: 'Computer Science',
+        category: 'stem',
+        emoji: '💻',
+        color: '#FCE8F1',
+        topics: 'Asymptotic Complexity, Hash Tables, Trees & Graphs, and HTTP Architecture',
+        progress: 78,
+        chapters: [
+          {
+            shortLabel: 'Part 1: Big-O',
+            title: 'Part 1 — Asymptotic Analysis & Big-O Notation',
+            readTime: '3 min read',
+            paragraphs: [
+              'When software scales from hundreds of records to billions, wall-clock seconds depend too heavily on CPU speed and programming language. Asymptotic analysis measures how an algorithm’s runtime or memory grows relative to input size n.',
+              'Big-O notation captures the upper-bound growth rate as n approaches infinity, dropping constant multipliers and lower-order terms so engineers can compare fundamental algorithmic efficiency.'
+            ],
+            bullets: [
+              '<strong>O(1) Constant Time:</strong> Execution takes the exact same number of operations regardless of dataset size (e.g., array index lookup).',
+              '<strong>O(log n) Logarithmic Time:</strong> Each step cuts the remaining search space in half, allowing 1 billion sorted items to be searched in roughly 30 comparisons.',
+              '<strong>O(n log n) Linearithmic Time:</strong> The theoretical lower bound for comparison-based sorting algorithms such as Merge Sort and Heap Sort.'
+            ],
+            calloutLabel: 'COMPLEXITY HIERARCHY (FASTEST → SLOWEST)',
+            calloutCode: 'O(1)  <  O(log n)  <  O(n)  <  O(n log n)  <  O(n²)  <  O(2ⁿ)',
+            deepDiveTitle: 'Worked Example: Why Constants Drop in Big-O',
+            deepDiveText: 'Suppose an algorithm performs 4n² + 12n + 50 operations. When n = 10,000, the 4n² term equals 400,000,000 while 12n + 50 is only 120,050—less than 0.03% of total work. Thus, the dominant growth curve simplifies cleanly to O(n²).',
+            keyConcepts: [
+              { title: 'Upper-Bound Growth', body: 'Big-O characterizes worst-case scalability as input size n grows arbitrarily large.' },
+              { title: 'Binary Search', body: 'Halving a sorted array on every step yields O(log n) lookup performance.' },
+              { title: 'Space Complexity', body: 'Measures auxiliary memory allocated by an algorithm in addition to input storage.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 2: Hash Tables',
+            title: 'Part 2 — Hash Tables, Hashing & Collision Resolution',
+            readTime: '4 min read',
+            paragraphs: [
+              'A hash table pairs keys with values by passing each key through a deterministic hash function, producing an integer index inside an underlying array. Because array slot access is direct, average insertion, deletion, and lookup execute in O(1) time.',
+              'Because the space of possible keys is vastly larger than the array size, two distinct keys will inevitably map to the same slot—an event called a hash collision. Production hash tables maintain a low load factor (items ÷ buckets) and resize dynamically.'
+            ],
+            bullets: [
+              '<strong>Separate Chaining:</strong> Each array bucket stores a linked list or balanced tree of all key-value pairs that hashed to that index.',
+              '<strong>Open Addressing (Linear Probing):</strong> When a slot is occupied, the table probes subsequent slots sequentially until an empty bucket is found.',
+              '<strong>Load Factor Threshold:</strong> Most standard libraries double table capacity and rehash entries once the load factor exceeds 0.75.'
+            ],
+            calloutLabel: 'HASH INDEX FORMULA',
+            calloutCode: 'bucket_index = hash_function(key) % array_capacity',
+            deepDiveTitle: 'Worst-Case Degradation & Mitigation',
+            deepDiveText: 'If a poorly designed hash function maps every key to bucket 0, a hash table degenerates into a single linked list with O(n) lookup. Modern runtimes use cryptographic or randomized SipHash seeds to prevent collision-flooding attacks.',
+            keyConcepts: [
+              { title: 'Deterministic Hash', body: 'Identical keys must always produce the exact same hash code during a table’s lifetime.' },
+              { title: 'Separate Chaining', body: 'Resolves collisions by storing multiple colliding entries in a per-bucket list.' },
+              { title: 'Dynamic Rehashing', body: 'Expands bucket array capacity when load factor passes ~0.75 to preserve O(1) speed.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 3: Stacks & Queues',
+            title: 'Part 3 — Linear Abstract Data Types: Stacks & Queues',
+            readTime: '3 min read',
+            paragraphs: [
+              'Abstract Data Types (ADTs) define behavior by their permitted operations rather than internal memory layout. Stacks and queues restrict insertion and removal order to model sequential workflows predictably.',
+              'A Stack enforces Last-In, First-Out (LIFO) semantics—supporting push, pop, and peek at one end. A Queue enforces First-In, First-Out (FIFO) semantics—enqueuing at the tail and dequeuing from the head.'
+            ],
+            bullets: [
+              '<strong>Call Stack Execution:</strong> Programming runtimes push a stack frame on every function call and pop it when the function returns.',
+              '<strong>Depth-First vs. Breadth-First Search:</strong> DFS relies on a LIFO stack (or recursion), whereas BFS explores graph levels layer-by-layer using a FIFO queue.',
+              '<strong>Circular Ring Buffers:</strong> Implementing queues with wrap-around head/tail pointers avoids O(n) element shifting.'
+            ],
+            calloutLabel: 'OPERATION COMPLEXITY COMPARISON',
+            calloutCode: 'Stack: push() O(1), pop() O(1), peek() O(1)  [LIFO]\nQueue: enqueue() O(1), dequeue() O(1)         [FIFO]',
+            deepDiveTitle: 'Worked Example: Balanced Parentheses Validation',
+            deepDiveText: 'To verify expressions like "{[()]}", push every opening bracket onto a stack. Whenever a closing bracket appears, pop the top element and check that it matches. If the stack is empty at the end, the expression is valid.',
+            keyConcepts: [
+              { title: 'LIFO Stack', body: 'Last-In, First-Out ordering powers undo histories, expression parsing, and call stacks.' },
+              { title: 'FIFO Queue', body: 'First-In, First-Out ordering powers task schedulers, print spools, and BFS traversal.' },
+              { title: 'Deque (Double-Ended)', body: 'Supports O(1) insertion and removal at both front and back ends.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 4: Web & HTTP',
+            title: 'Part 4 — HTTP Request-Response Lifecycle & REST',
+            readTime: '3 min read',
+            paragraphs: [
+              'Hypertext Transfer Protocol (HTTP) is a stateless application-layer protocol governing communication between web clients and servers. Every interaction consists of a structured request (method, URI, headers, optional body) and a corresponding server response.',
+              'RESTful APIs map standard HTTP verbs onto resource operations while communicating outcome semantics through standardized three-digit status code classes.'
+            ],
+            bullets: [
+              '<strong>Idempotent Methods:</strong> GET, PUT, and DELETE produce the same server state even if retried multiple times over an unreliable network.',
+              '<strong>2xx Success & 3xx Redirection:</strong> 200 OK returns requested data; 201 Created confirms new resource creation; 304 Not Modified leverages browser caching.',
+              '<strong>4xx Client vs. 5xx Server Errors:</strong> 401/403 indicate authentication or permission issues, 404 indicates a missing resource, and 500/503 signal server failures.'
+            ],
+            calloutLabel: 'STANDARD HTTP STATUS CLASSES',
+            calloutCode: '200 OK • 201 Created • 400 Bad Request • 401 Unauthorized • 404 Not Found • 500 Server Error',
+            deepDiveTitle: 'Statelessness & Token Authentication',
+            deepDiveText: 'Because HTTP servers do not retain client session state between requests by default, clients attach credentials (such as Bearer JWT tokens or session cookies) inside the Authorization header on every API call.',
+            keyConcepts: [
+              { title: 'Stateless Protocol', body: 'Each HTTP request carries all headers and tokens needed for the server to process it.' },
+              { title: 'HTTP 404 vs. 500', body: '404 means the client requested a nonexistent path; 500 means the server crashed.' },
+              { title: 'Idempotency', body: 'Safe retries on GET/PUT/DELETE prevent duplicate side effects during network timeouts.' }
+            ]
+          }
+        ],
+        flashcards: [
+          { partIdx: 0, front: 'Big-O: O(log n)', back: 'Logarithmic time complexity — halves the search space on each step (e.g., Binary Search).' },
+          { partIdx: 1, front: 'Hash Table Load Factor', back: 'Ratio of stored entries to total buckets; exceeding ~0.75 triggers array resizing and rehashing.' },
+          { partIdx: 1, front: 'Separate Chaining', back: 'Collision resolution technique where each bucket points to a list of colliding key-value pairs.' },
+          { partIdx: 2, front: 'LIFO vs. FIFO', back: 'Stacks use Last-In, First-Out (LIFO); Queues use First-In, First-Out (FIFO).' },
+          { partIdx: 3, front: 'Idempotent HTTP Methods', back: 'GET, PUT, and DELETE — repeating the identical request leaves server state unchanged.' },
+          { partIdx: 3, front: 'HTTP 404 Not Found', back: 'Client error status indicating the server cannot locate the requested URI resource.' }
+        ],
+        questions: [
+          {
+            partIdx: 0,
+            type: 'Multiple Choice',
+            q: 'Which Big-O expression accurately simplifies 5n² + 40n + 120 as n approaches infinity?',
+            options: ['O(n²)', 'O(n)', 'O(n log n)', 'O(1)'],
+            answer: 'O(n²)',
+            explanation: 'Asymptotic notation retains only the fastest-growing dominant term (n²) and drops constant coefficients.'
+          },
+          {
+            partIdx: 1,
+            type: 'Multiple Choice',
+            q: 'What is the average time complexity of looking up a key in a well-proportioned hash table?',
+            options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
+            answer: 'O(1)',
+            explanation: 'Hash tables compute an index directly from the key hash, yielding constant O(1) average lookup time.'
+          },
+          {
+            partIdx: 1,
+            type: 'True / False',
+            q: 'Separate chaining resolves hash collisions by probing sequentially for the next empty array slot.',
+            options: ['True', 'False'],
+            answer: 'False',
+            explanation: 'Probing adjacent array slots is Open Addressing (Linear Probing); Separate Chaining stores a per-bucket list.'
+          },
+          {
+            partIdx: 2,
+            type: 'True / False',
+            q: 'A stack follows the First-In, First-Out (FIFO) ordering principle.',
+            options: ['True', 'False'],
+            answer: 'False',
+            explanation: 'A stack uses Last-In, First-Out (LIFO). Queues use First-In, First-Out (FIFO).'
+          },
+          {
+            partIdx: 2,
+            type: 'Multiple Choice',
+            q: 'Which traversal algorithm naturally relies on a FIFO queue to explore nodes level by level?',
+            options: ['Breadth-First Search (BFS)', 'Depth-First Search (DFS)', 'Binary Search', 'In-Order Tree Traversal'],
+            answer: 'Breadth-First Search (BFS)',
+            explanation: 'BFS enqueues neighbor nodes as they are discovered, visiting all nodes at depth d before depth d + 1.'
+          },
+          {
+            partIdx: 3,
+            type: 'Fill in the Blank',
+            q: 'In HTTP, status code ____ indicates that the requested resource was not found.',
+            answer: '404',
+            explanation: 'HTTP 404 Not Found means the server cannot find the requested resource.'
+          }
+        ]
+      },
+      {
+        id: 'math',
+        name: 'Mathematics',
+        category: 'stem',
+        emoji: '📐',
+        color: '#EFF9DF',
+        topics: 'Differential Calculus, Chain Rule, Matrices & Determinants, and Probability',
+        progress: 64,
+        chapters: [
+          {
+            shortLabel: 'Part 1: Derivatives',
+            title: 'Part 1 — Limits & The Derivative Power Rule',
+            readTime: '3 min read',
+            paragraphs: [
+              'Differential calculus quantifies instantaneous rates of change. Geometrically, the derivative f′(x) gives the exact slope of the tangent line touching the curve y = f(x) at any point x.',
+              'Rather than evaluating limit difference quotients from scratch every time, polynomial functions differentiate cleanly using linearity and the Power Rule.'
+            ],
+            bullets: [
+              '<strong>Power Rule:</strong> For any real exponent n, the derivative of xⁿ is n·xⁿ⁻¹.',
+              '<strong>Constant Rule:</strong> Horizontal lines have zero slope everywhere, so the derivative of any constant c is 0.',
+              '<strong>Sum & Constant Multiple Rules:</strong> Differentiation distributes across addition and pulls constant coefficients outside.'
+            ],
+            calloutLabel: 'POWER RULE FORMULA',
+            calloutCode: 'd/dx [ a·xⁿ + b·x + c ]  =  n·a·xⁿ⁻¹ + b',
+            deepDiveTitle: 'Worked Example: Differentiating a Polynomial',
+            deepDiveText: 'Given f(x) = 3x² + 5x − 2: apply the Power Rule to 3x² to get 3·(2x¹) = 6x; differentiate 5x¹ to get 5; and differentiate −2 to 0. Combining terms gives f′(x) = 6x + 5.',
+            keyConcepts: [
+              { title: 'Tangent Slope', body: 'f′(a) measures the instantaneous rate of change of f(x) at x = a.' },
+              { title: 'Power Rule', body: 'Multiply by the current exponent and decrement the power by 1.' },
+              { title: 'Zero Constant Slope', body: 'Additive constants shift a graph vertically without changing its slope.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 2: Chain Rule',
+            title: 'Part 2 — Composite Functions & The Chain Rule',
+            readTime: '3 min read',
+            paragraphs: [
+              'Real-world models frequently nest functions inside one another—such as sin(x²) or (4x + 1)⁵. To differentiate a composite function f(g(x)), you must account for how fast the inner function changes as well as the outer function.',
+              'The Chain Rule multiplies the derivative of the outer function (evaluated at the untouched inner function) by the derivative of the inner function.'
+            ],
+            bullets: [
+              '<strong>Identify Outer vs. Inner:</strong> In (3x + 2)⁴, the outer layer is u⁴ and the inner layer is u = 3x + 2.',
+              '<strong>Leibniz Form:</strong> If y depends on u and u depends on x, then dy/dx = (dy/du) · (du/dx).',
+              '<strong>Common Mistake to Avoid:</strong> Never differentiate inside the parentheses at the same time as differentiating the outer power.'
+            ],
+            calloutLabel: 'CHAIN RULE IDENTITY',
+            calloutCode: 'd/dx [ f(g(x)) ]  =  f′(g(x)) · g′(x)',
+            deepDiveTitle: 'Worked Example: Step-by-Step Chain Rule',
+            deepDiveText: 'Differentiate h(x) = (2x³ + 1)⁵. Outer derivative: 5(2x³ + 1)⁴. Inner derivative: d/dx(2x³ + 1) = 6x². Multiplying them gives h′(x) = 30x²(2x³ + 1)⁴.',
+            keyConcepts: [
+              { title: 'Outer × Inner', body: 'Differentiate the outer shell first while keeping the inner expression intact.' },
+              { title: 'Leibniz Notation', body: 'dy/dx = (dy/du)(du/dx) makes multi-step variable substitutions transparent.' },
+              { title: 'Exponential Chain', body: 'd/dx [e^(kx)] = k·e^(kx) is a direct consequence of the Chain Rule.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 3: Matrices',
+            title: 'Part 3 — Matrices, Identity Elements & Determinants',
+            readTime: '4 min read',
+            paragraphs: [
+              'A matrix is a rectangular array of numbers representing a linear transformation in coordinate space. Square n×n matrices play a central role in solving systems of linear equations and 3D computer graphics.',
+              'The Identity Matrix Iₙ acts as the multiplicative neutral element: it places 1s along the main diagonal and 0s everywhere else, so A·I = I·A = A.'
+            ],
+            bullets: [
+              '<strong>2×2 Determinant:</strong> For matrix [[a, b], [c, d]], det(A) = ad − bc measures signed area scaling.',
+              '<strong>Invertibility Criterion:</strong> A square matrix has a unique inverse A⁻¹ if and only if det(A) ≠ 0.',
+              '<strong>Non-Commutativity:</strong> Unlike real numbers, matrix multiplication order matters: in general, A·B ≠ B·A.'
+            ],
+            calloutLabel: '2×2 DETERMINANT & IDENTITY MATRIX',
+            calloutCode: 'I₂ = [[1, 0], [0, 1]]  →  det(I₂) = (1×1) − (0×0) = 1',
+            deepDiveTitle: 'Geometric Meaning of Zero Determinant',
+            deepDiveText: 'When det(A) = 0, the transformation squashes 2D space onto a single line or point (collapsing area to zero). Because information is permanently lost, the transformation cannot be reversed with an inverse matrix.',
+            keyConcepts: [
+              { title: 'Identity Matrix (I)', body: 'Diagonal 1s leave any compatible vector or matrix unchanged under multiplication.' },
+              { title: 'Determinant Scale', body: 'det(A) = ad − bc tells whether a 2×2 matrix is invertible (det ≠ 0).' },
+              { title: 'Order Matters', body: 'Matrix multiplication is associative, (AB)C = A(BC), but not commutative.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 4: Probability',
+            title: 'Part 4 — Conditional Probability & Bayes’ Theorem',
+            readTime: '3 min read',
+            paragraphs: [
+              'Conditional probability updates the likelihood of an event A once we observe that another event B has already occurred, written P(A|B). Conditioning narrows the sample space exclusively to outcomes where B holds true.',
+              'Bayes’ Theorem reverses conditional direction, allowing us to compute P(A|B) when we know P(B|A) and the base-rate priors P(A) and P(B).'
+            ],
+            bullets: [
+              '<strong>Conditional Definition:</strong> P(A|B) = P(A ∩ B) / P(B), provided P(B) > 0.',
+              '<strong>Statistical Independence:</strong> Events A and B are independent when knowing B changes nothing: P(A|B) = P(A).',
+              '<strong>Base-Rate Precision:</strong> Even a 99% accurate medical test yields false positives when a condition’s prior P(A) is very rare.'
+            ],
+            calloutLabel: 'BAYES’ THEOREM',
+            calloutCode: 'P(A | B)  =  [ P(B | A) · P(A) ] / P(B)',
+            deepDiveTitle: 'Worked Example: Medical Screening Intuition',
+            deepDiveText: 'If a disease affects 1% of people (P(A) = 0.01) and a test has a 5% false-positive rate, testing 1,000 people catches ~10 true cases alongside ~50 false positives—making Bayes’ Theorem essential for accurate diagnosis.',
+            keyConcepts: [
+              { title: 'Sample Space Shrink', body: 'P(A|B) restricts all possible outcomes to the subset where B occurred.' },
+              { title: 'Independence Test', body: 'A and B are independent iff P(A ∩ B) = P(A)·P(B).' },
+              { title: 'Posterior Update', body: 'Bayes’ Theorem combines prior belief P(A) with new evidence likelihood P(B|A).' }
+            ]
+          }
+        ],
+        flashcards: [
+          { partIdx: 0, front: 'Power Rule Formula', back: 'd/dx [xⁿ] = n·xⁿ⁻¹ for any real exponent n.' },
+          { partIdx: 1, front: 'Chain Rule', back: 'd/dx [f(g(x))] = f′(g(x)) · g′(x) — outer derivative times inner derivative.' },
+          { partIdx: 2, front: '2×2 Determinant Formula', back: 'For [[a, b], [c, d]], det = ad − bc; invertible iff det ≠ 0.' },
+          { partIdx: 2, front: 'Eigenvalue (λ)', back: 'A scalar factor by which an eigenvector is stretched or compressed under a linear transformation.' },
+          { partIdx: 3, front: 'Bayes’ Theorem', back: 'P(A|B) = [P(B|A) · P(A)] / P(B)' },
+          { partIdx: 3, front: 'Independent Events', back: 'Two events where P(A|B) = P(A), meaning observing B does not alter A’s probability.' }
+        ],
+        questions: [
+          {
+            partIdx: 0,
+            type: 'Multiple Choice',
+            q: 'What is the derivative of f(x) = 3x² + 5x − 2 with respect to x?',
+            options: ['6x + 5', '3x + 5', '6x² + 5', 'x³ + 5x'],
+            answer: '6x + 5',
+            explanation: 'Using the power rule: d/dx(3x²) = 6x, d/dx(5x) = 5, and the derivative of a constant (−2) is 0.'
+          },
+          {
+            partIdx: 1,
+            type: 'Multiple Choice',
+            q: 'Using the Chain Rule, what is the derivative of h(x) = (2x + 1)³?',
+            options: ['6(2x + 1)²', '3(2x + 1)²', '2(2x + 1)³', '6x(2x + 1)²'],
+            answer: '6(2x + 1)²',
+            explanation: 'Outer derivative 3(2x + 1)² multiplied by inner derivative d/dx(2x + 1) = 2 yields 6(2x + 1)².'
+          },
+          {
+            partIdx: 2,
+            type: 'True / False',
+            q: 'The determinant of a 2×2 identity matrix is equal to 1.',
+            options: ['True', 'False'],
+            answer: 'True',
+            explanation: 'For [[1, 0], [0, 1]], det = (1×1) − (0×0) = 1.'
+          },
+          {
+            partIdx: 2,
+            type: 'True / False',
+            q: 'A square matrix with a determinant equal to 0 has a unique matrix inverse.',
+            options: ['True', 'False'],
+            answer: 'False',
+            explanation: 'A matrix is invertible if and only if its determinant is non-zero (det ≠ 0).'
+          },
+          {
+            partIdx: 3,
+            type: 'Multiple Choice',
+            q: 'If events A and B are statistically independent, what does P(A | B) equal?',
+            options: ['P(A)', 'P(B)', '0', 'P(A) + P(B)'],
+            answer: 'P(A)',
+            explanation: 'Independence means knowing event B occurred provides zero change to the probability of event A.'
+          },
+          {
+            partIdx: 3,
+            type: 'Fill in the Blank',
+            q: 'A triangle with all three sides of equal length is called an ________ triangle.',
+            answer: 'equilateral',
+            explanation: 'An equilateral triangle has three equal sides and three 60° internal angles.'
+          }
+        ]
+      },
+      {
+        id: 'bio',
+        name: 'Biology',
+        category: 'stem',
+        emoji: '🧬',
+        color: '#EFF9DF',
+        topics: 'Cell Organelles, DNA Replication, Photosynthesis, and Cell Division',
+        progress: 85,
+        chapters: [
+          {
+            shortLabel: 'Part 1: Organelles',
+            title: 'Part 1 — Eukaryotic Organelles & Cellular Energy',
+            readTime: '3 min read',
+            paragraphs: [
+              'Eukaryotic cells compartmentalize biochemical reactions inside membrane-bound organelles so incompatible chemical environments can coexist simultaneously inside a single cell.',
+              'Mitochondria serve as the primary energy converters, oxidizing pyruvate and fatty acids to synthesize Adenosine Triphosphate (ATP)—the universal energy currency used by cellular enzymes and motor proteins.'
+            ],
+            bullets: [
+              '<strong>Mitochondria & Cristae:</strong> Folded inner membranes dramatically expand surface area for ATP synthase complexes during oxidative phosphorylation.',
+              '<strong>Ribosomes (Rough ER & Cytosol):</strong> Non-membrane molecular machines that translate messenger RNA (mRNA) codons into polypeptide chains.',
+              '<strong>Golgi Apparatus & Lysosomes:</strong> The Golgi modifies and ships proteins in vesicles, while lysosomes digest worn-out macromolecules with acidic hydrolases.'
+            ],
+            calloutLabel: 'AEROBIC CELLULAR RESPIRATION SUMMARY',
+            calloutCode: 'C₆H₁₂O₆ + 6 O₂  →  6 CO₂ + 6 H₂O + ~30–32 ATP',
+            deepDiveTitle: 'Endosymbiotic Origin of Mitochondria',
+            deepDiveText: 'Mitochondria retain their own circular DNA and 70S ribosomes, strong evolutionary evidence that they originated as free-living aerobic bacteria engulfed by an ancestral host cell.',
+            keyConcepts: [
+              { title: 'Mitochondrial ATP', body: 'Generates ~90% of cellular ATP through aerobic oxidative phosphorylation.' },
+              { title: 'Ribosome Translation', body: 'Reads mRNA nucleotide triplets to assemble amino acids into proteins.' },
+              { title: 'Golgi Packaging', body: 'Sorts, tags, and routes synthesized proteins to membranes or secretion.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 2: DNA Structure',
+            title: 'Part 2 — DNA Double Helix & Semiconservative Replication',
+            readTime: '4 min read',
+            paragraphs: [
+              'Deoxyribonucleic acid (DNA) stores hereditary instructions in two antiparallel polynucleotide strands wound into a right-handed double helix. Sugar-phosphate backbones run in opposite 5′→3′ and 3′→5′ directions.',
+              'Specific hydrogen bonding between nitrogenous bases ensures exact complementary pairing across the helix axis, enabling error-checked replication prior to cell division.'
+            ],
+            bullets: [
+              '<strong>Complementary Base Pairing:</strong> Adenine (A) forms 2 hydrogen bonds with Thymine (T); Cytosine (C) forms 3 hydrogen bonds with Guanine (G).',
+              '<strong>Helicase & DNA Polymerase:</strong> Helicase unwinds the double helix at the replication fork, while DNA Polymerase III synthesizes new strands strictly in the 5′→3′ direction.',
+              '<strong>Semiconservative Model:</strong> Each daughter DNA molecule consists of one conserved parental strand paired with one newly synthesized strand.'
+            ],
+            calloutLabel: 'COMPLEMENTARY BASE PAIRING RULE',
+            calloutCode: 'Template:  5′ — A  T  G  C  C  A — 3′\nPartner:   3′ — T  A  C  G  G  T — 5′',
+            deepDiveTitle: 'Leading vs. Lagging Strand Synthesis',
+            deepDiveText: 'Because DNA polymerase only adds nucleotides to a free 3′ hydroxyl group, the leading strand is synthesized continuously toward the fork, while the lagging strand is built backward in short Okazaki fragments joined by DNA ligase.',
+            keyConcepts: [
+              { title: 'A–T and C–G Pairing', body: 'Purine-to-pyrimidine pairing keeps the double-helix diameter uniform.' },
+              { title: '5′ → 3′ Synthesis', body: 'DNA polymerase extends new strands exclusively at the 3′ end.' },
+              { title: 'Semiconservative', body: 'Each replicated double helix preserves one original template strand.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 3: Photosynthesis',
+            title: 'Part 3 — Chloroplasts & Light-Driven Photosynthesis',
+            readTime: '3 min read',
+            paragraphs: [
+              'Photoautotrophs capture solar photons inside chloroplasts to convert inorganic carbon dioxide and water into energy-rich glucose molecules, releasing molecular oxygen as a vital byproduct.',
+              'Photosynthesis operates in two coupled stages: light-dependent reactions in the thylakoid membranes and the carbon-fixing Calvin Cycle in the fluid stroma.'
+            ],
+            bullets: [
+              '<strong>Chlorophyll Pigments:</strong> Chlorophyll a and b strongly absorb blue (~430 nm) and red (~660 nm) light while reflecting green wavelengths.',
+              '<strong>Light-Dependent Stage:</strong> Splits water (photolysis) to release O₂ while generating ATP and the electron carrier NADPH.',
+              '<strong>Calvin Cycle (Stroma):</strong> Uses Rubisco, ATP, and NADPH to fix atmospheric CO₂ into three-carbon sugars that assemble into glucose.'
+            ],
+            calloutLabel: 'PHOTOSYNTHESIS EQUATION',
+            calloutCode: '6 CO₂ + 6 H₂O + Light Energy  →  C₆H₁₂O₆ + 6 O₂',
+            deepDiveTitle: 'Why Stomata Balance Gas Exchange & Water Loss',
+            deepDiveText: 'Leaves open microscopic pores called stomata to admit CO₂ for the Calvin Cycle, but open pores also allow water vapor to transpire—forcing desert plants to use specialized CAM pathways at night.',
+            keyConcepts: [
+              { title: 'Chlorophyll Capture', body: 'Absorbs red and blue photons to excite electrons in thylakoid photosystems.' },
+              { title: 'Thylakoid vs. Stroma', body: 'Light reactions occur on thylakoid membranes; sugar synthesis occurs in the stroma.' },
+              { title: 'Oxygen Byproduct', body: 'Released O₂ originates from splitting H₂O molecules, not from CO₂.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 4: Cell Division',
+            title: 'Part 4 — Mitosis, Meiosis & Homeostatic Regulation',
+            readTime: '3 min read',
+            paragraphs: [
+              'Multicellular organisms rely on tightly regulated cell division both to grow and repair somatic tissues and to produce genetically diverse haploid gametes for sexual reproduction.',
+              'Checkpoints in the cell cycle verify DNA integrity and spindle attachment before committing to chromosome segregation, maintaining organismal homeostasis.'
+            ],
+            bullets: [
+              '<strong>Mitosis (Equational Division):</strong> Produces 2 genetically identical diploid (2n) daughter cells for growth and tissue repair.',
+              '<strong>Meiosis (Reductional Division):</strong> Two consecutive divisions (Meiosis I & II) yield 4 genetically unique haploid (n) gametes.',
+              '<strong>Genetic Variation Sources:</strong> Crossing over during Prophase I and independent assortment of homologous chromosomes shuffle maternal and paternal alleles.'
+            ],
+            calloutLabel: 'MITOSIS VS. MEIOSIS AT A GLANCE',
+            calloutCode: 'Mitosis: 2n  →  2 × 2n (Identical Somatic Cells)\nMeiosis: 2n  →  4 × 1n (Unique Haploid Gametes)',
+            deepDiveTitle: 'Homeostasis & Negative Feedback Loops',
+            deepDiveText: 'Living systems maintain stable internal temperature, blood pH, and glucose levels primarily via negative feedback—where a rise in a variable triggers responses that counteract the deviation.',
+            keyConcepts: [
+              { title: 'Diploid Mitosis', body: 'Preserves full chromosome count across two identical somatic daughter cells.' },
+              { title: 'Haploid Meiosis', body: 'Halves chromosome number and introduces variation via crossing over.' },
+              { title: 'Homeostasis', body: 'Dynamic equilibrium maintained by physiological negative feedback loops.' }
+            ]
+          }
+        ],
+        flashcards: [
+          { partIdx: 0, front: 'Mitochondria', back: 'Organelle that generates most of a eukaryotic cell’s ATP via oxidative phosphorylation.' },
+          { partIdx: 0, front: 'Ribosome', back: 'Molecular machine that synthesizes proteins by translating messenger RNA (mRNA).' },
+          { partIdx: 1, front: 'DNA Base-Pairing Rule', back: 'Adenine (A) pairs with Thymine (T); Cytosine (C) pairs with Guanine (G).' },
+          { partIdx: 2, front: 'Chlorophyll', back: 'Green pigment in plant chloroplasts that absorbs blue and red light energy for photosynthesis.' },
+          { partIdx: 3, front: 'Mitosis vs. Meiosis', back: 'Mitosis yields 2 identical diploid cells; Meiosis yields 4 genetically unique haploid gametes.' },
+          { partIdx: 3, front: 'Homeostasis', back: 'Maintenance of stable internal physical and chemical conditions by living organisms.' }
+        ],
+        questions: [
+          {
+            partIdx: 0,
+            type: 'Multiple Choice',
+            q: 'Which organelle is responsible for producing most of a eukaryotic cell’s ATP?',
+            options: ['Mitochondria', 'Ribosome', 'Golgi Apparatus', 'Lysosome'],
+            answer: 'Mitochondria',
+            explanation: 'Mitochondria generate ATP via oxidative phosphorylation during cellular respiration.'
+          },
+          {
+            partIdx: 0,
+            type: 'Multiple Choice',
+            q: 'Which cellular structure translates messenger RNA (mRNA) sequences into polypeptide chains?',
+            options: ['Ribosome', 'Lysosome', 'Peroxisome', 'Central Vacuole'],
+            answer: 'Ribosome',
+            explanation: 'Ribosomes read mRNA codons and link corresponding amino acids into proteins.'
+          },
+          {
+            partIdx: 1,
+            type: 'True / False',
+            q: 'In DNA, Adenine pairs with Guanine via hydrogen bonds.',
+            options: ['True', 'False'],
+            answer: 'False',
+            explanation: 'Adenine (A) pairs with Thymine (T), while Cytosine (C) pairs with Guanine (G).'
+          },
+          {
+            partIdx: 2,
+            type: 'Fill in the Blank',
+            q: 'The green pigment in plant chloroplasts that captures light energy is called ___________.',
+            answer: 'chlorophyll',
+            explanation: 'Chlorophyll absorbs blue and red wavelengths of light to drive photosynthesis.'
+          },
+          {
+            partIdx: 2,
+            type: 'Multiple Choice',
+            q: 'Where inside the chloroplast do the carbon-fixing reactions of the Calvin Cycle take place?',
+            options: ['Stroma', 'Thylakoid lumen', 'Outer mitochondrial matrix', 'Nuclear envelope'],
+            answer: 'Stroma',
+            explanation: 'Light-dependent reactions occur on thylakoid membranes, while the Calvin Cycle operates in the fluid stroma.'
+          },
+          {
+            partIdx: 3,
+            type: 'True / False',
+            q: 'Meiosis produces four genetically unique haploid gametes from a single diploid parent cell.',
+            options: ['True', 'False'],
+            answer: 'True',
+            explanation: 'Crossing over and two successive divisions halve the chromosome number into four unique haploid cells.'
+          }
+        ]
+      },
+      {
+        id: 'history',
+        name: 'World History',
+        category: 'humanities',
+        emoji: '🏛️',
+        color: '#FCE8F1',
+        topics: 'Silk Road Trade, Magna Carta, Renaissance Printing, and Industrialization',
+        progress: 52,
+        chapters: [
+          {
+            shortLabel: 'Part 1: Silk Road',
+            title: 'Part 1 — The Silk Road & Afro-Eurasian Exchange',
+            readTime: '3 min read',
+            paragraphs: [
+              'Stretching across more than 6,400 kilometers from Chang’an in China to the eastern Mediterranean, the Silk Road was not a single paved highway but an interlocking web of overland caravan routes and maritime sea lanes.',
+              'Beyond luxury silk, porcelain, and spices, merchants, diplomats, and pilgrims transmitted papermaking, gunpowder, magnetic compasses, astronomical tables, and major world religions across continents.'
+            ],
+            bullets: [
+              '<strong>Oasis Relay Trade:</strong> Few merchants traveled the entire route; goods passed through intermediary trading hubs such as Samarkand, Bukhara, and Kashgar.',
+              '<strong>Technological Diffusion:</strong> Papermaking spread from Han China through Central Asia and Baghdad into Europe, lowering record-keeping costs.',
+              '<strong>Biological Consequences:</strong> Increased Afro-Eurasian connectivity also accelerated the spread of pathogens, notably the 14th-century Black Death.'
+            ],
+            calloutLabel: 'KEY TRANS-EURASIAN CORRIDORS',
+            calloutCode: 'Chang’an → Dunhuang → Kashgar → Samarkand → Baghdad → Constantinople / Venice',
+            deepDiveTitle: 'Maritime Indian Ocean Complement',
+            deepDiveText: 'Seasonal monsoon winds enabled predictable round-trip sailing between East Africa, Arabia, India, and Southeast Asia—carrying bulk commodities like timber and grain that were too heavy for overland camels.',
+            keyConcepts: [
+              { title: 'Relay Commerce', body: 'Intermediary oasis cities linked East Asian producers with Mediterranean buyers.' },
+              { title: 'Cultural & Tech Flow', body: 'Transmitted papermaking, compasses, Buddhism, and Islam across Eurasia.' },
+              { title: 'Epidemic Pathways', body: 'Trade integration facilitated rapid cross-continental disease transmission.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 2: Magna Carta',
+            title: 'Part 2 — The Magna Carta (1215) & Constitutional Limits',
+            readTime: '3 min read',
+            paragraphs: [
+              'Following heavy taxation and military defeats in France, rebellious English barons forced King John to affix his royal seal to the Magna Carta ("Great Charter") at Runnymede in June 1215.',
+              'Although originally drafted to protect feudal baronial privileges rather than modern universal democracy, the charter established the enduring legal principle that even a monarch is subject to written law.'
+            ],
+            bullets: [
+              '<strong>Rule of Law:</strong> Restricted arbitrary royal seizure of property and required baronial consent for extraordinary taxation.',
+              '<strong>Due Process & Habeas Corpus Roots:</strong> Clause 39 guaranteed that no free man could be imprisoned or stripped of rights except by lawful judgment of his peers.',
+              '<strong>Long-Term Constitutional Legacy:</strong> Later invoked by English Parliamentarians and American colonists drafting the U.S. Bill of Rights.'
+            ],
+            calloutLabel: 'HISTORICAL MILESTONE',
+            calloutCode: 'June 15, 1215 • Runnymede, England • King John & The English Barons',
+            deepDiveTitle: 'From Feudal Charter to Parliamentary Evolution',
+            deepDiveText: 'Subsequent reissues under Henry III and Edward I embedded the charter into English statute law, laying institutional groundwork for representative Parliament.',
+            keyConcepts: [
+              { title: 'Signed in 1215', body: 'Sealed at Runnymede by King John under pressure from English barons.' },
+              { title: 'Rule of Law', body: 'Established that sovereign authority is bounded by legal custom and consent.' },
+              { title: 'Due Process', body: 'Inspired trial-by-jury protections in modern constitutional systems.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 3: Printing Press',
+            title: 'Part 3 — Gutenberg’s Printing Press & The Renaissance',
+            readTime: '3 min read',
+            paragraphs: [
+              'Around 1440 in Mainz, Germany, goldsmith Johannes Gutenberg combined metal movable type, an oil-based ink, and a screw press adapted from winemaking to mechanize book production.',
+              'Within five decades, printing workshops operated in over 250 European cities, producing millions of volumes at a fraction of the cost of hand-copied monastic manuscripts.'
+            ],
+            bullets: [
+              '<strong>Vernacular Literacy:</strong> Printers published Bibles, classical texts, and pamphlets in German, Italian, French, and English alongside Latin.',
+              '<strong>Scientific Standardization:</strong> Identical diagrams, star charts, and anatomical tables allowed scholars across Europe to verify and build upon shared data.',
+              '<strong>Reformation Catalyst:</strong> Rapid pamphlet circulation amplified debates led by Martin Luther and Renaissance humanists.'
+            ],
+            calloutLabel: 'INFORMATION REVOLUTION TIMELINE',
+            calloutCode: 'c. 1440 Mainz Press  →  1455 Gutenberg Bible  →  20+ Million Books Printed by 1500',
+            deepDiveTitle: 'Earlier East Asian Movable Type Pioneers',
+            deepDiveText: 'Bi Sheng invented ceramic movable type in Song Dynasty China around 1040 CE, and Korean artisans cast metal movable type for the Jikji in 1377—centuries before Gutenberg’s European adaptation.',
+            keyConcepts: [
+              { title: 'Movable Metal Type', body: 'Reusable cast letters slashed book production time from months to days.' },
+              { title: 'Vernacular Surge', body: 'Expanded literacy beyond clergy and aristocracy to urban merchants and artisans.' },
+              { title: 'Reproducible Science', body: 'Standardized editions eliminated scribal copying errors in technical treatises.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 4: Industrial Era',
+            title: 'Part 4 — The Industrial Revolution & Global Transformation',
+            readTime: '4 min read',
+            paragraphs: [
+              'Beginning in late-18th-century Britain, the Industrial Revolution replaced agrarian handcraft economies with steam-powered factories, mechanized textile mills, and iron-and-rail infrastructure.',
+              'Access to domestic coal deposits, navigable waterways, patent protections, and global raw-material networks propelled rapid urbanization and unprecedented productivity growth.'
+            ],
+            bullets: [
+              '<strong>Energy Transition:</strong> James Watt’s improved rotary steam engine freed factories from river-waterwheel locations.',
+              '<strong>Transport & Telegraphy:</strong> Steam locomotives and steamships compressed travel times, while electrical telegraphs enabled instant long-distance coordination.',
+              '<strong>Social Restructuring:</strong> Created an industrial working class, spurred labor union movements, and drove public health and compulsory education reforms.'
+            ],
+            calloutLabel: 'CORE INDUSTRIAL DRIVERS',
+            calloutCode: 'Coal & Steam Power + Mechanized Textiles + Railways = Rapid Urbanization',
+            deepDiveTitle: 'First vs. Second Industrial Revolution',
+            deepDiveText: 'The First Industrial Revolution (1760–1840) centered on coal, iron, and textiles; the Second (1870–1914) introduced Bessemer steel, electrification, chemical synthesis, and internal combustion.',
+            keyConcepts: [
+              { title: 'Steam & Coal', body: 'Unlocked concentrated mechanical power independent of seasonal wind or water.' },
+              { title: 'Factory System', body: 'Centralized specialized labor and interchangeable machine parts under one roof.' },
+              { title: 'Urban Shift', body: 'Transformed predominantly rural societies into dense industrial cities.' }
+            ]
+          }
+        ],
+        flashcards: [
+          { partIdx: 0, front: 'The Silk Road', back: 'Overland and maritime trade network linking East Asia with the Mediterranean world.' },
+          { partIdx: 1, front: 'Magna Carta (1215)', back: 'English royal charter signed by King John establishing that the monarch is subject to the rule of law.' },
+          { partIdx: 2, front: 'Johannes Gutenberg (c. 1440)', back: 'Inventor of the European movable-type printing press, catalyzing the Renaissance and Reformation.' },
+          { partIdx: 2, front: 'Rosetta Stone', back: 'Granodiorite stele inscribed in three scripts that enabled scholars to decipher Egyptian hieroglyphs.' },
+          { partIdx: 3, front: 'Industrial Revolution', back: 'Transition from agrarian handcraft to steam-powered factory manufacturing beginning in 18th-century Britain.' },
+          { partIdx: 3, front: 'Treaty of Westphalia (1648)', back: 'Ended the Thirty Years’ War and established modern principles of territorial state sovereignty.' }
+        ],
+        questions: [
+          {
+            partIdx: 0,
+            type: 'Fill in the Blank',
+            q: 'The ancient trade network connecting East Asia with the Mediterranean was known as the ____ Road.',
+            answer: 'Silk',
+            explanation: 'The Silk Road facilitated centuries of commercial, cultural, and technological exchange.'
+          },
+          {
+            partIdx: 0,
+            type: 'Multiple Choice',
+            q: 'Which Chinese technological innovation spread westward along the Silk Road to lower record-keeping costs?',
+            options: ['Papermaking', 'Bessemer steel', 'Electric telegraphy', 'Steam turbines'],
+            answer: 'Papermaking',
+            explanation: 'Papermaking traveled from Han China through Central Asia and Baghdad into medieval Europe.'
+          },
+          {
+            partIdx: 1,
+            type: 'True / False',
+            q: 'The Magna Carta was signed in England in the year 1215.',
+            options: ['True', 'False'],
+            answer: 'True',
+            explanation: 'King John sealed the Magna Carta at Runnymede in June 1215.'
+          },
+          {
+            partIdx: 2,
+            type: 'Multiple Choice',
+            q: 'Which invention by Johannes Gutenberg around 1440 revolutionized information spread in Europe?',
+            options: ['Movable-type printing press', 'Steam locomotive', 'Mechanical telegraph', 'Astrolabe'],
+            answer: 'Movable-type printing press',
+            explanation: 'Gutenberg’s movable-type press dramatically lowered book costs and accelerated the Renaissance.'
+          },
+          {
+            partIdx: 3,
+            type: 'Multiple Choice',
+            q: 'Where did the First Industrial Revolution begin in the late 18th century?',
+            options: ['Great Britain', 'Tokugawa Japan', 'Ottoman Empire', 'Brazil'],
+            answer: 'Great Britain',
+            explanation: 'Britain’s coal reserves, waterways, capital markets, and textile innovations sparked the Industrial Revolution.'
+          },
+          {
+            partIdx: 3,
+            type: 'True / False',
+            q: 'James Watt’s improved rotary steam engine allowed factories to operate away from rivers.',
+            options: ['True', 'False'],
+            answer: 'True',
+            explanation: 'Steam engines decoupled industrial machinery from river waterwheel locations.'
+          }
+        ]
+      },
+      {
+        id: 'physics',
+        name: 'Physics',
+        category: 'stem',
+        emoji: '⚛️',
+        color: '#FEF7DC',
+        topics: 'Newtonian Mechanics, Mechanical & EM Waves, Thermodynamics, and Circuits',
+        progress: 70,
+        chapters: [
+          {
+            shortLabel: 'Part 1: Mechanics',
+            title: 'Part 1 — Newton’s Laws of Motion & Dynamics',
+            readTime: '3 min read',
+            paragraphs: [
+              'Classical mechanics describes how forces govern the motion of macroscopic objects. Newton’s three laws connect net external force, inertial mass, and acceleration into a predictive framework.',
+              'Crucially, acceleration is caused only by unbalanced net force—an object moving at constant velocity in a straight line experiences zero net force.'
+            ],
+            bullets: [
+              '<strong>First Law (Inertia):</strong> An object remains at rest or in uniform straight-line motion unless acted upon by a net external force.',
+              '<strong>Second Law (F_net = m·a):</strong> Acceleration is directly proportional to net force and inversely proportional to mass.',
+              '<strong>Third Law (Action–Reaction):</strong> Whenever body A exerts a force on body B, body B exerts an equal and opposite force on body A.'
+            ],
+            calloutLabel: 'NEWTON’S SECOND LAW',
+            calloutCode: 'F_net = m · a    ⇒    a = F_net / m   (Units: 1 Newton = 1 kg·m/s²)',
+            deepDiveTitle: 'Worked Example: Doubling Net Force',
+            deepDiveText: 'If a 4 kg cart experiences 8 N of net force, a = 8 / 4 = 2 m/s². Doubling net force to 16 N while keeping mass at 4 kg yields a = 16 / 4 = 4 m/s²—exact doubling.',
+            keyConcepts: [
+              { title: 'Inertial Mass', body: 'Measures an object’s resistance to changes in its state of motion.' },
+              { title: 'Direct Proportionality', body: 'Doubling net force at constant mass doubles acceleration.' },
+              { title: 'Action–Reaction Pairs', body: 'Act on two different interacting bodies, so they never cancel on one object.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 2: Waves',
+            title: 'Part 2 — Mechanical Waves vs. Electromagnetic Radiation',
+            readTime: '3 min read',
+            paragraphs: [
+              'Waves transport energy and momentum across space without permanently transporting matter. All periodic waves obey the universal wave-speed relation v = f · λ, linking speed v, frequency f, and wavelength λ.',
+              'However, waves divide into two physical families based on whether they require a material medium to propagate.'
+            ],
+            bullets: [
+              '<strong>Mechanical Waves (Sound, Water, Seismic):</strong> Propagate via intermolecular collisions in solids, liquids, or gases—and therefore cannot travel through a vacuum.',
+              '<strong>Electromagnetic Waves (Light, Radio, X-Rays):</strong> Self-propagating oscillating electric and magnetic fields that travel through empty vacuum at c ≈ 3.00 × 10⁸ m/s.',
+              '<strong>Refraction:</strong> When a wave crosses into a medium with a different propagation speed, its wavelength shifts and its path bends while frequency stays constant.'
+            ],
+            calloutLabel: 'UNIVERSAL WAVE EQUATION',
+            calloutCode: 'v = f · λ     (Sound in air ≈ 343 m/s  |  Light in vacuum ≈ 3.0 × 10⁸ m/s)',
+            deepDiveTitle: 'Why Sound Travels Faster in Steel Than Air',
+            deepDiveText: 'Sound travels at ~343 m/s in air, ~1,480 m/s in water, and ~5,960 m/s in steel because stiffer atomic bonds restore displaced particles much faster.',
+            keyConcepts: [
+              { title: 'Medium Requirement', body: 'Sound is a longitudinal mechanical wave and cannot propagate in a vacuum.' },
+              { title: 'Light in Vacuum', body: 'Electromagnetic waves require no medium and travel at speed c in free space.' },
+              { title: 'Wave Refraction', body: 'Speed change across a boundary bends wave direction without altering frequency.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 3: Thermodynamics',
+            title: 'Part 3 — Conservation of Energy & Thermodynamics',
+            readTime: '3 min read',
+            paragraphs: [
+              'Thermodynamics governs heat transfer, mechanical work, and internal thermal energy across macroscopic systems. The First Law extends conservation of energy to include thermal processes.',
+              'The Second Law introduces entropy—explaining why heat flows spontaneously from hotter objects to colder objects and why no heat engine can achieve 100% thermal efficiency.'
+            ],
+            bullets: [
+              '<strong>First Law (ΔU = Q − W):</strong> The change in a system’s internal energy equals heat added (Q) minus work done by the system (W).',
+              '<strong>Second Law & Entropy:</strong> Total entropy (disorder) of an isolated system never decreases during spontaneous processes.',
+              '<strong>Heat Transfer Modes:</strong> Conduction (direct contact), convection (bulk fluid currents), and thermal radiation (infrared photons).'
+            ],
+            calloutLabel: 'FIRST LAW OF THERMODYNAMICS',
+            calloutCode: 'ΔU  =  Q  −  W     (Internal Energy = Heat Added − Work Done)',
+            deepDiveTitle: 'Adiabatic vs. Isothermal Expansion',
+            deepDiveText: 'In an isothermal expansion (constant temperature), ΔU = 0 so all heat added converts to work (Q = W). In an adiabatic expansion (no heat exchange, Q = 0), doing work cools the gas (ΔU = −W).',
+            keyConcepts: [
+              { title: 'Energy Conservation', body: 'Energy transforms between heat, work, and internal energy without loss.' },
+              { title: 'Arrow of Entropy', body: 'Spontaneous heat flow moves from high temperature to low temperature.' },
+              { title: 'Three Heat Modes', body: 'Conduction, convection, and electromagnetic radiation transfer thermal energy.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 4: Circuits',
+            title: 'Part 4 — Electric Current, Voltage & Ohm’s Law',
+            readTime: '3 min read',
+            paragraphs: [
+              'Electric circuits move charge carriers around closed conducting loops driven by electric potential difference (voltage, measured in volts). Electric current (measured in amperes) quantifies charge flow per second.',
+              'Electrical resistance (measured in ohms, Ω) opposes current flow by scattering moving electrons against atomic lattice ions, dissipating electrical energy as heat.'
+            ],
+            bullets: [
+              '<strong>Ohm’s Law (V = I · R):</strong> For ohmic conductors at constant temperature, current I is directly proportional to voltage V and inversely proportional to resistance R.',
+              '<strong>Series Circuits:</strong> Share identical current through every component; total resistance adds directly (R_total = R₁ + R₂).',
+              '<strong>Parallel Circuits:</strong> Share identical voltage across every branch; adding parallel branches lowers total equivalent resistance.'
+            ],
+            calloutLabel: 'OHM’S LAW & ELECTRICAL POWER',
+            calloutCode: 'V = I · R   (Volts = Amps × Ohms)     |     Power: P = I · V = I²R',
+            deepDiveTitle: 'Worked Example: Calculating Circuit Current',
+            deepDiveText: 'Connecting a 12 V battery across a 4 Ω resistor produces current I = V / R = 12 V / 4 Ω = 3 A, dissipating P = I·V = 36 Watts of thermal power.',
+            keyConcepts: [
+              { title: 'Ohm (Ω) Unit', body: 'The SI unit of electrical resistance, defined as 1 Volt per Ampere.' },
+              { title: 'Series vs. Parallel', body: 'Series shares current; parallel shares voltage across branches.' },
+              { title: 'Joule Heating', body: 'Resistive collisions convert electrical energy into thermal power P = I²R.' }
+            ]
+          }
+        ],
+        flashcards: [
+          { partIdx: 0, front: 'Newton’s Second Law', back: 'F_net = m·a — acceleration is proportional to net force and inversely proportional to mass.' },
+          { partIdx: 1, front: 'Why Sound Fails in Space', back: 'Sound is a mechanical wave requiring a material medium (air, liquid, or solid) to propagate.' },
+          { partIdx: 1, front: 'Refraction', back: 'Bending of a wave when it enters a medium where its propagation speed changes.' },
+          { partIdx: 2, front: 'First Law of Thermodynamics', back: 'Energy cannot be created or destroyed, only transformed (ΔU = Q − W).' },
+          { partIdx: 3, front: 'Ohm (Ω)', back: 'The SI unit of electrical resistance (R = V / I).' },
+          { partIdx: 3, front: 'Parallel Circuit Rule', back: 'Every parallel branch experiences the exact same potential difference (voltage).' }
+        ],
+        questions: [
+          {
+            partIdx: 0,
+            type: 'Multiple Choice',
+            q: 'According to Newton’s Second Law, if net force doubles while mass stays constant, acceleration:',
+            options: ['Doubles', 'Halves', 'Remains unchanged', 'Quadruples'],
+            answer: 'Doubles',
+            explanation: 'Since F = m·a, acceleration a = F/m is directly proportional to net force F.'
+          },
+          {
+            partIdx: 1,
+            type: 'True / False',
+            q: 'Sound waves can travel through a complete vacuum.',
+            options: ['True', 'False'],
+            answer: 'False',
+            explanation: 'Sound is a mechanical wave requiring a medium (air, liquid, or solid) to propagate.'
+          },
+          {
+            partIdx: 1,
+            type: 'Multiple Choice',
+            q: 'What happens when a light wave enters glass from air and slows down at an angle?',
+            options: ['It refracts (bends) while keeping the same frequency', 'Its frequency doubles', 'It becomes a longitudinal sound wave', 'It stops completely'],
+            answer: 'It refracts (bends) while keeping the same frequency',
+            explanation: 'Changing wave speed across a boundary alters wavelength and bends direction while frequency remains constant.'
+          },
+          {
+            partIdx: 2,
+            type: 'True / False',
+            q: 'The First Law of Thermodynamics states that total energy can be transformed between heat and work but never created or destroyed.',
+            options: ['True', 'False'],
+            answer: 'True',
+            explanation: 'ΔU = Q − W expresses conservation of energy for thermodynamic systems.'
+          },
+          {
+            partIdx: 3,
+            type: 'Fill in the Blank',
+            q: 'The SI unit of electrical resistance is the ___.',
+            answer: 'ohm',
+            explanation: 'Named after Georg Ohm, electrical resistance is measured in ohms (Ω).'
+          },
+          {
+            partIdx: 3,
+            type: 'Multiple Choice',
+            q: 'Using Ohm’s Law (V = I·R), how much current flows when 12 V is applied across a 4 Ω resistor?',
+            options: ['3 A', '48 A', '0.33 A', '8 A'],
+            answer: '3 A',
+            explanation: 'Solving I = V / R gives 12 V ÷ 4 Ω = 3 Amperes.'
+          }
+        ]
+      },
+      {
+        id: 'lit',
+        name: 'English & Literature',
+        category: 'humanities',
+        emoji: '📚',
+        color: '#FCE8F1',
+        topics: 'Figurative Devices, Poetic Meter & Sonnets, Dramatic Irony, and Narrative Arcs',
+        progress: 90,
+        chapters: [
+          {
+            shortLabel: 'Part 1: Figurative Devices',
+            title: 'Part 1 — Figurative Language & Rhetorical Devices',
+            readTime: '3 min read',
+            paragraphs: [
+              'Figurative language departs from literal dictionary definitions to evoke vivid sensory imagery, emotional resonance, and compressed conceptual insight.',
+              'Distinguishing closely related tropes—such as metaphor, simile, personification, and hyperbole—allows readers to analyze how authors shape tone and perspective.'
+            ],
+            bullets: [
+              '<strong>Personification:</strong> Grants human emotions, agency, or speech to inanimate objects, animals, or abstract ideas ("The wind whispered warnings").',
+              '<strong>Metaphor vs. Simile:</strong> A metaphor asserts direct identity ("Time is a thief"), whereas a simile links two distinct things using "like" or "as".',
+              '<strong>Hyperbole & Understatement:</strong> Hyperbole uses deliberate exaggeration for dramatic emphasis, while understatement intentionally downplays magnitude.'
+            ],
+            calloutLabel: 'CLOSE READING COMPARISON',
+            calloutCode: 'Simile: "Her voice was as sharp as glass."\nMetaphor: "Her voice was shattered glass."\nPersonification: "The ancient house groaned under winter’s weight."',
+            deepDiveTitle: 'Extended Metaphors (Conceits)',
+            deepDiveText: 'When an author sustains a single comparison across an entire stanza or chapter—such as Shakespeare’s "All the world’s a stage"—it functions as an extended metaphor.',
+            keyConcepts: [
+              { title: 'Personification', body: 'Endows non-human entities or natural forces with human traits.' },
+              { title: 'Direct Metaphor', body: 'Equates two unrelated concepts without using "like" or "as".' },
+              { title: 'Hyperbole', body: 'Intentional overstatement used to heighten emotion or humor.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 2: Poetic Form',
+            title: 'Part 2 — Poetic Meter, Rhyme & The Shakespearean Sonnet',
+            readTime: '3 min read',
+            paragraphs: [
+              'Poetic meter organizes stressed and unstressed syllables into repeating rhythmic units called feet. In English verse, iambic pentameter—five pairs of unstressed-followed-by-stressed syllables (da-DUM)—mirrors natural spoken cadence.',
+              'The English (Shakespearean) sonnet channels argument and emotional turn ("volta") within a strict 14-line architecture.'
+            ],
+            bullets: [
+              '<strong>Three Quatrains (ABAB CDCD EFEF):</strong> Develop a central image, question, or tension across three four-line stanzas.',
+              '<strong>The Volta (Turn):</strong> Typically arrives at Line 9 or Line 13, pivoting the poem’s perspective or emotional resolution.',
+              '<strong>Heroic Couplet (GG):</strong> Two final rhyming lines in iambic pentameter deliver a punchy epigrammatic conclusion.'
+            ],
+            calloutLabel: 'SHAKESPEAREAN SONNET STRUCTURE',
+            calloutCode: '14 Lines Total • Iambic Pentameter (10 syllables/line) • Rhyme: ABAB CDCD EFEF GG',
+            deepDiveTitle: 'Scanning a Line of Iambic Pentameter',
+            deepDiveText: 'Read aloud: "Shall I / com-PARE / thee TO / a SUM- / mer’s DAY?" Each slash marks one iambic foot (unstressed + stressed), totaling ten beats.',
+            keyConcepts: [
+              { title: '14-Line Sonnet', body: 'Structured into three alternating-rhyme quatrains and a closing couplet.' },
+              { title: 'Iambic Pentameter', body: 'Five unstressed-stressed syllable pairs per line (10 beats total).' },
+              { title: 'The Volta', body: 'Rhetorical shift that reframes the poem’s argument before the couplet.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 3: Irony & Perspective',
+            title: 'Part 3 — Irony, Point of View & Unreliable Narrators',
+            readTime: '3 min read',
+            paragraphs: [
+              'Irony arises from a deliberate gap between expectation and reality, or between surface statement and underlying truth. Mastering its three forms clarifies subtext in drama and fiction.',
+              'Narrative perspective—from omniscient third-person to biased first-person narrators—controls how much truth the reader can verify.'
+            ],
+            bullets: [
+              '<strong>Dramatic Irony:</strong> The audience knows a decisive secret that characters on stage or page do not (e.g., Romeo believing Juliet is dead).',
+              '<strong>Situational Irony:</strong> An outcome turns out sharply contrary to what characters or readers logically expected.',
+              '<strong>Verbal Irony:</strong> A speaker says the opposite of what they mean for witty, skeptical, or sarcastic effect.'
+            ],
+            calloutLabel: 'THREE MODES OF IRONY',
+            calloutCode: 'Dramatic: Audience knows more than character\nSituational: Outcome subverts expectation\nVerbal: Intended meaning opposes literal words',
+            deepDiveTitle: 'Spotting an Unreliable Narrator',
+            deepDiveText: 'When a first-person narrator contradicts established facts, rationalizes selfish behavior, or exhibits extreme bias (as in Poe’s "The Tell-Tale Heart"), readers must read between the lines.',
+            keyConcepts: [
+              { title: 'Dramatic Irony', body: 'Creates suspense when the audience holds vital knowledge hidden from characters.' },
+              { title: 'Situational Irony', body: 'Reverses expected outcomes to highlight fate, hubris, or paradox.' },
+              { title: 'Narrative Voice', body: 'First-person POV offers intimacy but requires evaluating narrator reliability.' }
+            ]
+          },
+          {
+            shortLabel: 'Part 4: Narrative Arcs',
+            title: 'Part 4 — Plot Architecture & Character Coming-of-Age',
+            readTime: '3 min read',
+            paragraphs: [
+              'Classical dramatic structure traces conflict from initial equilibrium through rising complications to a decisive climax and resolution. Alongside plot mechanics, character-driven genres examine inner psychological transformation.',
+              'The Bildungsroman ("novel of formation") specifically charts a protagonist’s moral and emotional maturation from youth into adulthood.'
+            ],
+            bullets: [
+              '<strong>Freytag’s Pyramid:</strong> Exposition → Inciting Incident → Rising Action → Climax → Falling Action → Denouement.',
+              '<strong>Internal vs. External Conflict:</strong> Internal conflict pits a character against conscience or fear; external conflict pits them against society, nature, or an antagonist.',
+              '<strong>Bildungsroman Tradition:</strong> Exemplified by works like Great Expectations, Jane Eyre, and The Catcher in the Rye.'
+            ],
+            calloutLabel: 'DRAMATIC ARC SEQUENCE',
+            calloutCode: 'Exposition  →  Inciting Incident  →  Rising Action  →  Climax  →  Denouement',
+            deepDiveTitle: 'Climax vs. Denouement',
+            deepDiveText: 'The climax is the point of highest narrative tension where the central conflict turns irreversibly; the denouement untangles remaining threads and establishes the new normal.',
+            keyConcepts: [
+              { title: 'Bildungsroman', body: 'Coming-of-age narrative tracing moral and psychological maturation.' },
+              { title: 'Turning Climax', body: 'Peak dramatic confrontation that determines the story’s outcome.' },
+              { title: 'Denouement', body: 'Post-climax resolution that brings closure to subplots and themes.' }
+            ]
+          }
+        ],
+        flashcards: [
+          { partIdx: 0, front: 'Personification', back: 'Literary device attributing human emotions, speech, or traits to non-human objects or nature.' },
+          { partIdx: 0, front: 'Metaphor vs. Simile', back: 'A metaphor makes a direct comparison; a simile compares using "like" or "as".' },
+          { partIdx: 0, front: 'Hyperbole', back: 'Intentional, exaggerated statement not meant to be taken literally.' },
+          { partIdx: 1, front: 'Shakespearean Sonnet', back: '14-line poem in iambic pentameter with rhyme scheme ABAB CDCD EFEF GG.' },
+          { partIdx: 2, front: 'Dramatic Irony', back: 'When the audience knows a crucial truth that the characters on stage or in the story do not.' },
+          { partIdx: 3, front: 'Bildungsroman', back: 'A literary genre focusing on the psychological and moral growth of the protagonist from youth to adulthood.' }
+        ],
+        questions: [
+          {
+            partIdx: 0,
+            type: 'Multiple Choice',
+            q: 'Which literary device attributes human emotions or traits to non-human objects or nature?',
+            options: ['Personification', 'Hyperbole', 'Onomatopoeia', 'Alliteration'],
+            answer: 'Personification',
+            explanation: 'Personification gives human qualities to animals, inanimate objects, or abstract ideas.'
+          },
+          {
+            partIdx: 0,
+            type: 'Fill in the Blank',
+            q: 'An exaggerated statement not meant to be taken literally is called _________.',
+            answer: 'hyperbole',
+            explanation: 'Hyperbole uses intentional exaggeration for emphasis or dramatic effect.'
+          },
+          {
+            partIdx: 1,
+            type: 'True / False',
+            q: 'A traditional Shakespearean sonnet consists of 14 lines written in iambic pentameter.',
+            options: ['True', 'False'],
+            answer: 'True',
+            explanation: 'Shakespearean sonnets contain three quatrains and a final rhyming couplet (14 lines total).'
+          },
+          {
+            partIdx: 2,
+            type: 'Multiple Choice',
+            q: 'When the audience knows a crucial secret that the characters on stage do not, what device is at work?',
+            options: ['Dramatic irony', 'Alliteration', 'Oxymoron', 'Pathetic fallacy'],
+            answer: 'Dramatic irony',
+            explanation: 'Dramatic irony creates tension through the knowledge gap between audience and characters.'
+          },
+          {
+            partIdx: 3,
+            type: 'Multiple Choice',
+            q: 'Which literary genre centers on the psychological and moral maturation of a protagonist from youth to adulthood?',
+            options: ['Bildungsroman', 'Epic pastoral', 'Soliloquy', 'Farce'],
+            answer: 'Bildungsroman',
+            explanation: 'A Bildungsroman traces a character’s coming-of-age journey toward self-understanding.'
+          },
+          {
+            partIdx: 3,
+            type: 'True / False',
+            q: 'In classical narrative structure, the denouement occurs after the climax to resolve remaining plot threads.',
+            options: ['True', 'False'],
+            answer: 'True',
+            explanation: 'The denouement follows the falling action to provide narrative closure.'
+          }
+        ]
+      }
+    ];
+
+    /* ================= 6. SESSION STATE ================= */
+    let currentUser = { name: 'Alex Rivera', email: 'alex.student@cognoscenti.ai' };
+    let activeSubjectId = 'cs';
+    let activeChapterIdx = 0;
+    let completedChapters = { cs: [0], math: [], bio: [0], history: [], physics: [], lit: [0] };
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    let fcAllSubjectScope = true; // Default shows all 6 cards, toggleable to current chapter
+    let currentFcIndex = 0;
+
+    let currentQIndex = 0;
+    let currentScore = 0;
+    let questionResults = []; // null | true | false per question
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    let historyLog = [
+      { subject: 'Biology', format: 'Practice (6 Qs)', score: '5 / 6 (83%)', date: 'Today, 8:50 PM', id: 'bio' },
+      { subject: 'Computer Science', format: 'Practice (6 Qs)', score: '5 / 6 (83%)', date: 'Yesterday', id: 'cs' }
+    ];
+
+    /* ================= 7. LOGIN / LOGOUT LOGIC ================= */
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const isRegister = tab.dataset.auth === 'register';
+        document.getElementById('name-field-group').style.display = isRegister ? 'block' : 'none';
+        document.getElementById('auth-heading').innerHTML = isRegister
+          ? 'Join <span>Cognoscenti</span>'
+          : 'Welcome to <span>Cognoscenti</span>';
+        document.getElementById('auth-submit-btn').firstChild.textContent = isRegister
+          ? 'Create Account & Enter '
+          : 'Enter Subject Dashboard ';
+      });
+    });
+
+    function completeLogin(name, email) {
+      currentUser.name = name || 'Alex Rivera';
+      currentUser.email = email || 'alex.student@cognoscenti.ai';
+      const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-display-name').textContent = currentUser.name;
+      document.getElementById('user-initials').textContent = initials || 'CG';
+
+      document.getElementById('view-login').classList.remove('active');
+      document.getElementById('app-navbar').style.display = 'block';
+      switchView('index');
+      renderSubjects();
+    }
+
+    function quickDemoLogin() {
+      completeLogin('Alex Rivera', 'alex.student@cognoscenti.ai');
+    }
+
+    document.getElementById('demo-login-top').addEventListener('click', quickDemoLogin);
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const rawName = document.getElementById('auth-name').value.trim();
+      const derivedName = rawName || email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      completeLogin(derivedName, email);
+    });
+
+    function logoutUser() {
+      clearInterval(timerInterval);
+      document.getElementById('app-navbar').style.display = 'none';
+      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-login').classList.add('active');
+    }
+
+    /* ================= 8. VIEW NAVIGATION ================= */
+    function switchView(viewName) {
+      clearInterval(timerInterval);
+      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById('view-' + viewName);
+      targetView.classList.add('active');
+
+      document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+      if (viewName === 'index') {
+        document.getElementById('nav-index').classList.add('active');
+        const banner = document.getElementById('index-hero-banner');
+        banner.style.animation = 'none';
+        void banner.offsetWidth;
+        banner.style.animation = '';
+        animateRollingNumbers(targetView);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= 9. DEEP SEARCH BAR & SUBJECT FILTERING ================= */
+    const heroSearchInput = document.getElementById('hero-search-input');
+    const heroSearchClear = document.getElementById('hero-search-clear');
+
+    function updateSearchQuery(val, shouldScroll = false) {
+      searchQuery = val.trim();
+      heroSearchClear.classList.toggle('visible', searchQuery.length > 0);
+      renderSubjects();
+      if (shouldScroll) {
+        document.getElementById('subjects-section-header').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    heroSearchInput.addEventListener('input', (e) => {
+      updateSearchQuery(e.target.value, false);
+    });
+
+    heroSearchClear.addEventListener('click', () => {
+      heroSearchInput.value = '';
+      updateSearchQuery('', false);
+      heroSearchInput.focus();
+    });
+
+    document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      updateSearchQuery(heroSearchInput.value, true);
+    });
+
+    function resetSearchAndFilters() {
+      heroSearchInput.value = '';
+      searchQuery = '';
+      heroSearchClear.classList.remove('visible');
+      activeCategory = 'all';
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === 'all');
+      });
+      renderSubjects();
+    }
+
+    function renderSubjects() {
+      const grid = document.getElementById('subjects-grid');
+      const q = searchQuery.toLowerCase();
+
+      const filtered = subjectsDB.filter(sub => {
+        const matchesCat = activeCategory === 'all' || sub.category === activeCategory;
+        const matchesSearch = !q ||
+          sub.name.toLowerCase().includes(q) ||
+          sub.topics.toLowerCase().includes(q) ||
+          sub.category.toLowerCase().includes(q) ||
+          sub.chapters.some(ch =>
+            ch.title.toLowerCase().includes(q) ||
+            ch.paragraphs.some(p => p.toLowerCase().includes(q)) ||
+            ch.bullets.some(b => b.toLowerCase().includes(q))
+          ) ||
+          sub.flashcards.some(fc => fc.front.toLowerCase().includes(q) || fc.back.toLowerCase().includes(q));
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-search-state">
+            <h3 style="font-size:1.15rem;margin-bottom:6px;">No subjects or chapters matched "${searchQuery}"</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;">Try searching for Big-O, Hash Collisions, Mitochondria, DNA, Chain Rule, Magna Carta, or Sonnets.</p>
+            <button type="button" class="btn btn-pink btn-sm" onclick="resetSearchAndFilters()">Reset Search</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(sub => {
+        // If user searched a specific chapter term, find the matching chapter index
+        let matchedChapterIdx = 0;
+        let matchBadge = `${sub.chapters.length} Parts • ${sub.questions.length} Qs`;
+        if (q) {
+          const foundIdx = sub.chapters.findIndex(ch =>
+            ch.title.toLowerCase().includes(q) ||
+            ch.paragraphs.some(p => p.toLowerCase().includes(q)) ||
+            ch.bullets.some(b => b.toLowerCase().includes(q))
+          );
+          if (foundIdx >= 0) {
+            matchedChapterIdx = foundIdx;
+            matchBadge = `Match in ${sub.chapters[foundIdx].shortLabel}`;
+          }
+        }
+
+        return `
+          <article class="subject-card">
+            <div class="subject-banner" style="background-color:${sub.color};">
+              <div class="subject-emoji-box">${sub.emoji}</div>
+              <span class="pill-tag">${matchBadge}</span>
+            </div>
+            <div class="subject-body">
+              <h3 class="subject-title">${sub.name}</h3>
+              <p class="subject-topics">${sub.topics}</p>
+              <div class="progress-wrap">
+                <div class="progress-meta">
+                  <span>Subject Mastery</span>
+                  <span><span class="roll-counter" data-target="${sub.progress}">0</span>%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-width="${sub.progress}%"></div>
+                </div>
+              </div>
+              <div class="subject-actions">
+                <button type="button" class="btn btn-lime btn-sm" onclick="openSubjectMode('${sub.id}', 'study', ${matchedChapterIdx})">
+                  1. Study
+                </button>
+                <button type="button" class="btn btn-pink btn-sm" onclick="openSubjectMode('${sub.id}', 'practice', 0)">
+                  2. Practice
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      animateRollingNumbers(grid);
+      requestAnimationFrame(() => {
+        grid.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderSubjects();
+      });
+    });
+
+    /* ================= 10. 2-MODE SUBJECT WORKSPACE (STUDY & PRACTICE) ================= */
+    function openSubjectMode(subjectId, mode = 'study', chapterIdx = 0) {
+      activeSubjectId = subjectId || activeSubjectId;
+      activeChapterIdx = chapterIdx || 0;
+      switchView('workspace');
+
+      document.getElementById('subject-mode-switcher').style.display = 'inline-flex';
+      document.getElementById('func-results').style.display = 'none';
+      document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-study').classList.add('active');
+
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      document.getElementById('workspace-subject-pill').textContent = `${subj.emoji} ${subj.name}`;
+
+      switchSubjectMode(mode);
+    }
+
+    function switchSubjectMode(mode) {
+      clearInterval(timerInterval);
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+
+      const studyTab = document.getElementById('tab-mode-study');
+      const practiceTab = document.getElementById('tab-mode-practice');
+      const studyPanel = document.getElementById('mode-study-panel');
+      const practicePanel = document.getElementById('mode-practice-panel');
+
+      studyTab.classList.remove('active-study');
+      practiceTab.classList.remove('active-practice');
+
+      if (mode === 'study') {
+        studyTab.classList.add('active-study');
+        studyPanel.style.display = 'block';
+        practicePanel.style.display = 'none';
+        renderStudyMode(subj);
+      } else {
+        practiceTab.classList.add('active-practice');
+        studyPanel.style.display = 'none';
+        practicePanel.style.display = 'block';
+        startPracticeSession(subj);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ----- MODE 1: MULTI-PART LONG-FORM STUDY GUIDE ----- */
+    function selectChapter(idx) {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      activeChapterIdx = Math.max(0, Math.min(subj.chapters.length - 1, idx));
+      currentFcIndex = 0;
+      renderStudyMode(subj);
+      document.getElementById('mode-study-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function stepChapter(delta) {
+      selectChapter(activeChapterIdx + delta);
+    }
+
+    function toggleChapterComplete(idx) {
+      if (!completedChapters[activeSubjectId]) completedChapters[activeSubjectId] = [];
+      const list = completedChapters[activeSubjectId];
+      const pos = list.indexOf(idx);
+      if (pos >= 0) {
+        list.splice(pos, 1);
+      } else {
+        list.push(idx);
+      }
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      renderStudyMode(subj);
+    }
+
+    function toggleDeepDiveDrawer() {
+      const drawer = document.getElementById('deepdive-drawer');
+      const btn = document.getElementById('deepdive-toggle-btn');
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle('open');
+      btn.textContent = isOpen ? '− Hide Worked Example & Deep Dive' : '+ Show Worked Example & Deep Dive';
+    }
+
+    function renderStudyMode(subj) {
+      const doneList = completedChapters[subj.id] || [];
+      document.getElementById('study-step-badge').textContent =
+        `STEP 1 • ${subj.chapters.length}-PART STUDY GUIDE (${doneList.length}/${subj.chapters.length} READ)`;
+      document.getElementById('study-subject-title').textContent = `${subj.name} — Study Guide`;
+
+      // Render Chapter Tabs
+      const tabsBar = document.getElementById('chapter-tabs-bar');
+      tabsBar.innerHTML = subj.chapters.map((ch, idx) => {
+        const isActive = idx === activeChapterIdx;
+        const isDone = doneList.includes(idx);
+        return `
+          <button type="button"
+            class="chapter-tab-btn ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}"
+            onclick="selectChapter(${idx})">
+            <span>${isDone ? '✓' : `${idx + 1}.`}</span>
+            <span>${ch.shortLabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Active Chapter Long-Form Article
+      const ch = subj.chapters[activeChapterIdx];
+      const isChDone = doneList.includes(activeChapterIdx);
+      const articleEl = document.getElementById('longform-article-container');
+
+      articleEl.innerHTML = `
+        <div class="article-meta-row">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill-tag" style="background:var(--pink-soft);color:var(--pink);">PART ${activeChapterIdx + 1} OF ${subj.chapters.length}</span>
+            <span class="pill-tag">Read time · ${ch.readTime}</span>
+          </div>
+          <button type="button" class="btn btn-sm ${isChDone ? 'btn-lime' : ''}" onclick="toggleChapterComplete(${activeChapterIdx})">
+            ${isChDone ? '✓ Part Completed' : 'Mark Part Read'}
+          </button>
+        </div>
+
+        <h3 class="article-chapter-title">${ch.title}</h3>
+
+        <div class="article-prose">
+          ${ch.paragraphs.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        <ul class="article-bullets">
+          ${ch.bullets.map(b => `<li>${b}</li>`).join('')}
+        </ul>
+
+        <div class="reference-callout">
+          <span class="reference-callout-label">${ch.calloutLabel}</span>
+          <code>${ch.calloutCode}</code>
+        </div>
+
+        <button type="button" class="deepdive-toggle" id="deepdive-toggle-btn" onclick="toggleDeepDiveDrawer()">
+          + Show Worked Example &amp; Deep Dive
+        </button>
+
+        <div class="deepdive-drawer" id="deepdive-drawer">
+          <strong style="display:block;margin-bottom:4px;">${ch.deepDiveTitle}</strong>
+          <span>${ch.deepDiveText}</span>
+        </div>
+      `;
+
+      // Render Key Concepts Summary Cards for this Part
+      document.getElementById('key-concepts-heading').textContent =
+        `KEY CONCEPTS IN PART ${activeChapterIdx + 1}`;
+      const notesGrid = document.getElementById('study-notes-grid');
+      notesGrid.innerHTML = ch.keyConcepts.map(note => `
+        <div class="study-note-card">
+          <h4>${note.title}</h4>
+          <p>${note.body}</p>
+        </div>
+      `).join('');
+
+      // Update Chapter Step Buttons
+      const prevBtn = document.getElementById('prev-part-btn');
+      const nextBtn = document.getElementById('next-part-btn');
+      prevBtn.disabled = activeChapterIdx === 0;
+      if (activeChapterIdx < subj.chapters.length - 1) {
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = `Next: ${subj.chapters[activeChapterIdx + 1].shortLabel} →`;
+      } else {
+        nextBtn.style.display = 'none';
+      }
+
+      renderFlashcard();
+    }
+
+    function getScopedFlashcards(subj) {
+      if (fcAllSubjectScope) return subj.flashcards;
+      const scoped = subj.flashcards.filter(c => c.partIdx === activeChapterIdx);
+      return scoped.length ? scoped : subj.flashcards;
+    }
+
+    function toggleFlashcardScope() {
+      fcAllSubjectScope = !fcAllSubjectScope;
+      currentFcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      const deck = getScopedFlashcards(subj);
+      if (currentFcIndex >= deck.length) currentFcIndex = 0;
+      const card = deck[currentFcIndex];
+      const box = document.getElementById('flashcard-box');
+
+      const scopeBtn = document.getElementById('fc-scope-toggle');
+      scopeBtn.textContent = fcAllSubjectScope
+        ? `Showing: Full Deck (${subj.flashcards.length} Cards)`
+        : `Showing: Part ${activeChapterIdx + 1} (${deck.length} Cards)`;
+
+      box.classList.remove('flipped');
+      document.getElementById('fc-side-tag').textContent = `PART ${card.partIdx + 1} • TERM / CONCEPT`;
+      document.getElementById('fc-card-text').textContent = card.front;
+      document.getElementById('fc-counter').textContent =
+        `Card ${currentFcIndex + 1} of ${deck.length}`;
+    }
+
+    function flipFlashcard() {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      const deck = getScopedFlashcards(subj);
+      const card = deck[currentFcIndex];
+      const box = document.getElementById('flashcard-box');
+      const isFlipped = box.classList.toggle('flipped');
+
+      document.getElementById('fc-side-tag').textContent = isFlipped
+        ? `PART ${card.partIdx + 1} • DEFINITION / ANSWER`
+        : `PART ${card.partIdx + 1} • TERM / CONCEPT`;
+      document.getElementById('fc-card-text').textContent = isFlipped ? card.back : card.front;
+    }
+
+    function stepFlashcard(dir) {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      const deck = getScopedFlashcards(subj);
+      currentFcIndex = (currentFcIndex + dir + deck.length) % deck.length;
+      renderFlashcard();
+    }
+
+    /* ----- MODE 2: LONGER PRACTICE MODE (6 QUESTIONS + QUESTION MAP) ----- */
+    function startPracticeSession(subj) {
+      currentQIndex = 0;
+      currentScore = 0;
+      questionResults = new Array(subj.questions.length).fill(null);
+      secondsElapsed = 0;
+
+      document.getElementById('quiz-active-panel').style.display = 'block';
+      document.getElementById('quiz-result-panel').style.display = 'none';
+      document.getElementById('quiz-timer').textContent = 'Time 00:00';
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+        const secs = String(secondsElapsed % 60).padStart(2, '0');
+        document.getElementById('quiz-timer').textContent = `Time ${mins}:${secs}`;
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function renderQuestionMap(subj) {
+      const mapEl = document.getElementById('quiz-question-map');
+      mapEl.innerHTML = subj.questions.map((_, idx) => {
+        const res = questionResults[idx];
+        let cls = 'q-map-pill';
+        if (idx === currentQIndex) cls += ' current';
+        else if (res === true) cls += ' done-ok';
+        else if (res === false) cls += ' done-bad';
+        return `<span class="${cls}">Q${idx + 1}</span>`;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      const qObj = subj.questions[currentQIndex];
+
+      renderQuestionMap(subj);
+      document.getElementById('quiz-chapter-tag').textContent = `PART ${qObj.partIdx + 1} • PRACTICE`;
+      document.getElementById('quiz-type-tag').textContent = qObj.type;
+      document.getElementById('quiz-progress-label').textContent =
+        `Question ${currentQIndex + 1} / ${subj.questions.length}`;
+
+      const qTitle = document.getElementById('quiz-question-text');
+      qTitle.style.animation = 'none';
+      void qTitle.offsetWidth;
+      qTitle.style.animation = '';
+      qTitle.textContent = qObj.q;
+
+      const expBox = document.getElementById('quiz-explanation');
+      expBox.classList.remove('show');
+      expBox.textContent = '';
+      document.getElementById('quiz-next-btn').style.display = 'none';
+
+      const optionsStack = document.getElementById('quiz-options-stack');
+      const blankWrap = document.getElementById('quiz-blank-wrap');
+
+      if (qObj.type === 'Fill in the Blank') {
+        optionsStack.innerHTML = '';
+        blankWrap.style.display = 'block';
+        const blankInput = document.getElementById('quiz-blank-input');
+        blankInput.value = '';
+        blankInput.disabled = false;
+        document.getElementById('quiz-blank-submit').disabled = false;
+      } else {
+        blankWrap.style.display = 'none';
+        optionsStack.innerHTML = qObj.options.map((opt, idx) => `
+          <button type="button" class="option-btn" data-val="${opt.replace(/"/g, '&quot;')}">
+            <span class="option-key">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        optionsStack.querySelectorAll('.option-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleChoiceAnswer(btn, qObj));
+        });
+      }
+    }
+
+    function handleChoiceAnswer(selectedBtn, qObj) {
+      const allBtns = document.querySelectorAll('#quiz-options-stack .option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const chosen = selectedBtn.dataset.val;
+      const isCorrect = chosen.toLowerCase() === qObj.answer.toLowerCase();
+      questionResults[currentQIndex] = isCorrect;
+
+      if (isCorrect) {
+        selectedBtn.classList.add('correct');
+        currentScore++;
+      } else {
+        selectedBtn.classList.add('wrong');
+        allBtns.forEach(b => {
+          if (b.dataset.val.toLowerCase() === qObj.answer.toLowerCase()) {
+            b.classList.add('correct');
+          }
+        });
+      }
+      revealExplanation(isCorrect, qObj);
+    }
+
+    document.getElementById('quiz-blank-submit').addEventListener('click', () => {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      const qObj = subj.questions[currentQIndex];
+      const inputEl = document.getElementById('quiz-blank-input');
+      const userVal = inputEl.value.trim();
+      if (!userVal) return;
+
+      inputEl.disabled = true;
+      document.getElementById('quiz-blank-submit').disabled = true;
+      const isCorrect = userVal.toLowerCase() === qObj.answer.toLowerCase();
+      questionResults[currentQIndex] = isCorrect;
+      if (isCorrect) currentScore++;
+      revealExplanation(isCorrect, qObj);
+    });
+
+    function revealExplanation(isCorrect, qObj) {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      renderQuestionMap(subj);
+
+      const expBox = document.getElementById('quiz-explanation');
+      expBox.innerHTML = `<strong>${isCorrect ? '✓ Correct!' : `✕ Answer: ${qObj.answer}`}</strong> — ${qObj.explanation}`;
+      expBox.classList.add('show');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = currentQIndex + 1 < subj.questions.length
+        ? 'Next Question →'
+        : 'Finish & See Score →';
+    }
+
+    document.getElementById('quiz-next-btn').addEventListener('click', () => {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      currentQIndex++;
+      if (currentQIndex < subj.questions.length) {
+        renderQuestion();
+      } else {
+        finishQuiz(subj);
+      }
+    });
+
+    function finishQuiz(subj) {
+      clearInterval(timerInterval);
+      document.getElementById('quiz-active-panel').style.display = 'none';
+      document.getElementById('quiz-result-panel').style.display = 'block';
+
+      const total = subj.questions.length;
+      const pct = Math.round((currentScore / total) * 100);
+      document.getElementById('result-score-headline').textContent =
+        `You scored ${currentScore} / ${total} (${pct}%)`;
+
+      subj.progress = Math.min(100, Math.max(subj.progress, pct));
+      renderSubjects();
+
+      historyLog.unshift({
+        subject: subj.name,
+        format: `Practice (${total} Qs)`,
+        score: `${currentScore} / ${total} (${pct}%)`,
+        date: 'Just now',
+        id: subj.id
+      });
+      const statQuizzes = document.getElementById('stat-quizzes');
+      statQuizzes.dataset.target = historyLog.length;
+      statQuizzes.textContent = historyLog.length;
+    }
+
+    document.getElementById('retry-quiz-btn').addEventListener('click', () => {
+      const subj = subjectsDB.find(s => s.id === activeSubjectId) || subjectsDB[0];
+      startPracticeSession(subj);
+    });
+
+    /* ================= 11. SCORE HISTORY VIEW ================= */
+    function openResultsView() {
+      switchView('workspace');
+      document.getElementById('subject-mode-switcher').style.display = 'none';
+      document.getElementById('mode-study-panel').style.display = 'none';
+      document.getElementById('mode-practice-panel').style.display = 'none';
+      document.getElementById('func-results').style.display = 'block';
+      document.getElementById('workspace-subject-pill').textContent = '📊 Score History';
+
+      document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-results').classList.add('active');
+
+      const tbody = document.getElementById('results-tbody');
+      tbody.innerHTML = historyLog.map(row => `
+        <tr>
+          <td><strong>${row.subject}</strong></td>
+          <td>${row.format}</td>
+          <td><span class="pill-tag" style="background:var(--lime-soft);">${row.score}</span></td>
+          <td style="color:var(--muted);">${row.date}</td>
+          <td style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sm btn-lime" onclick="openSubjectMode('${row.id}', 'study')">Study</button>
+            <button type="button" class="btn btn-sm btn-pink" onclick="openSubjectMode('${row.id}', 'practice')">Practice</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+  </script>
+<script>(function(){const root=document.documentElement;const media=window.matchMedia('(prefers-color-scheme: dark)');const buttons=[...document.querySelectorAll('[data-theme-toggle]')];let saved=null;try{saved=localStorage.getItem('cognoscenti-ui-theme')}catch(e){}let preference=!!saved;function apply(theme,persist){root.dataset.theme=theme;buttons.forEach(button=>{const dark=theme==='dark';button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');const icon=button.querySelector('[data-theme-icon]');const label=button.querySelector('[data-theme-label]');if(icon)icon.textContent=dark?'☼':'☾';if(label)label.textContent=dark?'Light mode':'Dark mode'});if(persist){preference=true;try{localStorage.setItem('cognoscenti-ui-theme',theme)}catch(e){}}}apply(saved==='dark'||saved==='light'?saved:(media.matches?'dark':'light'),false);buttons.forEach(button=>button.addEventListener('click',()=>apply(root.dataset.theme==='dark'?'light':'dark',true)));const sync=event=>{if(!preference)apply(event.matches?'dark':'light',false)};if(media.addEventListener)media.addEventListener('change',sync);else if(media.addListener)media.addListener(sync)})();</script>
+</body>
+</html>

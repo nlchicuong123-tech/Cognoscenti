@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognoscenti — Job Analysis (HRM1118E • Lesson 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;900&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       1. NEO-BRUTALIST COLOR TOKENS & DESIGN SYSTEM (ZERO WHITE SURFACES)
+       ===================================================================== */
+    :root {
+      --bg-grid: #FBF9F5;
+      --grid-line: #EFECE6;
+      --ink: #020202;
+      --white: #FFFFFF;
+
+      --yellow: #FDE047;
+      --yellow-soft: #FEF7DC;
+      --ribbon-yellow: #F7E695;
+
+      --pink: #BD3665;
+      --pink-soft: #FCE8F1;
+
+      --purple: #C084FC;
+      --purple-soft: #EDE9FE;
+
+      --cyan: #22D3EE;
+      --cyan-soft: #CFFAFE;
+
+      --lime: #BEF264;
+      --lime-soft: #EFF9DF;
+
+      --red-soft: #FEE2E2;
+      --muted: #4B4B55;
+
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 3px 3px 0px var(--ink);
+      --shadow-md: 6px 6px 0px var(--ink);
+      --shadow-lg: 8px 8px 0px var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* =====================================================================
+       2. KINETIC KEYFRAMES & MOTION CHOREOGRAPHY
+       ===================================================================== */
+    @keyframes gridDrift {
+      0% { background-position: 0px 0px, 0px 0px; }
+      100% { background-position: 36px 36px, 36px 36px; }
+    }
+
+    @keyframes floatShapeA {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-14px) rotate(12deg) scale(1.06); }
+    }
+
+    @keyframes floatShapeB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-14deg); }
+    }
+
+    @keyframes slideFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(44px) scale(0.97);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(-5px) scale(1.005);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0px) scale(1);
+      }
+    }
+
+    @keyframes slideFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-44px) scale(0.97);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(5px) scale(1.005);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0px) scale(1);
+      }
+    }
+
+    @keyframes kwPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.76) translateY(5px);
+      }
+      72% {
+        opacity: 1;
+        transform: scale(1.06) translateY(-1px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+      }
+    }
+
+    @keyframes subCardCascade {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      75% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+      }
+    }
+
+    @keyframes teacherEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scaleX(1.1) scaleY(0.86);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-8px) scaleX(0.95) scaleY(1.05);
+      }
+      80% {
+        transform: translateY(2px) scaleX(1.02) scaleY(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0px) scaleX(1) scaleY(1);
+      }
+    }
+
+    @keyframes teacherIdle {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scaleY(1);
+      }
+      50% {
+        transform: translateY(-4px) rotate(0.9deg) scaleY(1.012);
+      }
+    }
+
+    @keyframes teacherHop {
+      0% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-22px) rotate(-5deg) scale(1.05, 0.96); }
+      50% { transform: translateY(-8px) rotate(5deg) scale(0.97, 1.04); }
+      75% { transform: translateY(-14px) rotate(-3deg) scale(1.02); }
+      100% { transform: translateY(0px) rotate(0deg) scale(1); }
+    }
+
+    @keyframes armWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-13deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-10deg); }
+    }
+
+    @keyframes pointerPulse {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(4px, -6px) rotate(-6deg); }
+    }
+
+    @keyframes bookNod {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-2.5deg); }
+    }
+
+    @keyframes bubblePop {
+      0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(8px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.03) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+      }
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes correctBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.04) translateY(-4px); }
+      70% { transform: scale(0.99) translateY(1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    @keyframes particleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* =====================================================================
+       3. BASE PAGE & FLOATING BACKGROUND GEOMETRY
+       ===================================================================== */
+    body {
+      font-family:var(--gallery-font), -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--gallery-text);
+      background-color: var(--bg-grid);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      animation: gridDrift 22s linear infinite;
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-deco-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-shape {
+      position: absolute;
+      opacity: 0.85;
+    }
+    .bg-shape-1 { top: 96px; left: 24px; animation: floatShapeA 6.5s ease-in-out infinite; }
+    .bg-shape-2 { top: 112px; right: 28px; animation: floatShapeB 7.2s ease-in-out infinite; }
+    .bg-shape-3 { bottom: 38px; left: 32px; animation: floatShapeB 8s ease-in-out infinite; }
+    .bg-shape-4 { bottom: 44px; right: 34px; animation: floatShapeA 6.8s ease-in-out infinite; }
+
+    /* =====================================================================
+       4. TOP STICKY NAVBAR (COLORED --yellow-soft, NEVER WHITE)
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--yellow-soft);
+      border-bottom: 4px solid var(--ink);
+      padding: 12px 24px;
+    }
+    .navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color:var(--gallery-text);
+      transition: transform 0.15s ease;
+    }
+    .brand:hover { transform: translateY(-1px); }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--pink);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+    .nav-tabs { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-tab {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 3px solid var(--ink);
+      background: var(--purple-soft);
+      color:var(--gallery-text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.12s var(--spring), box-shadow 0.12s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab:hover { transform: translate(-1px, -2px); box-shadow: 4px 5px 0 var(--ink); }
+    .nav-tab:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .nav-tab.active { background: var(--yellow); }
+
+    .student-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 3px solid var(--ink);
+      background: var(--lime-soft);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+    .student-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+    }
+
+    /* =====================================================================
+       5. LAYOUT CONTAINER, BUTTONS, BADGES & STAGGERED KEYWORD PILLS
+       ===================================================================== */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 24px auto 68px;
+      padding: 0 20px;
+    }
+    .hidden { display: none !important; }
+
+    .nb-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      border: 3px solid var(--ink);
+      background: var(--yellow-soft);
+      color:var(--gallery-text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s var(--spring), box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .nb-btn:hover:not(:disabled) {
+      transform: translate(-1px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0 var(--ink);
+    }
+    .nb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .nb-btn-yellow { background: var(--yellow); }
+    .nb-btn-pink { background: var(--pink); color: var(--white); }
+    .nb-btn-lime { background: var(--lime); }
+    .nb-btn-cyan { background: var(--cyan); }
+    .nb-btn-purple { background: var(--purple); color: var(--white); }
+
+    .nb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      border: 3px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--yellow-soft);
+      color:var(--gallery-text);
+      white-space: nowrap;
+    }
+    .badge-yellow { background: var(--yellow); }
+    .badge-purple { background: var(--purple); color: var(--white); }
+    .badge-lime { background: var(--lime); }
+    .badge-cyan { background: var(--cyan); }
+    .badge-pink { background: var(--pink); color: var(--white); }
+    .badge-pink-soft { background: var(--pink-soft); }
+
+    /* Bordered Keyword <mark> Highlights with Pop-in & Hover Tilt Wiggle */
+    mark.kw {
+      display: inline-block;
+      padding: 1px 9px;
+      margin: 2px 2px;
+      border-radius: 8px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-weight: 800;
+      color:var(--gallery-text);
+      line-height: 1.45;
+      opacity: 0;
+      animation: kwPop 0.36s var(--spring) forwards;
+      animation-delay: var(--kw-delay, 60ms);
+      transition: transform 0.16s var(--spring), box-shadow 0.16s ease;
+    }
+    mark.kw:hover {
+      transform: translateY(-2px) rotate(-2deg) scale(1.04);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    mark.kw-yellow { background: var(--yellow); }
+    mark.kw-lime { background: var(--lime); }
+    mark.kw-cyan { background: var(--cyan); }
+    mark.kw-pink { background: var(--pink-soft); }
+    mark.kw-purple { background: var(--purple-soft); }
+
+    /* =====================================================================
+       6. FOCUSED SINGLE-CARD STUDY MODE + ANIMATED CHARACTER STAGE
+       ===================================================================== */
+    .study-stage-shell {
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 22px 26px 26px;
+      transition: background-color 0.28s ease;
+    }
+    .theme-ribbon { background: var(--ribbon-yellow); }
+    .theme-cyan { background: var(--cyan-soft); }
+    .theme-purple { background: var(--purple-soft); }
+    .theme-lime { background: var(--lime-soft); }
+    .theme-pink { background: var(--pink-soft); }
+
+    .study-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .study-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Animated Spring Progress Bar across the active Part */
+    .part-progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--yellow-soft);
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .part-progress-fill {
+      height: 100%;
+      background: var(--pink);
+      border-right: 3px solid var(--ink);
+      transition: width 0.42s var(--spring);
+    }
+
+    .study-part-title {
+      font-size: clamp(20px, 2.6vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .study-divider {
+      height: 4px;
+      background: var(--ink);
+      border: none;
+      margin-bottom: 18px;
+    }
+
+    /* Part Jump Pills */
+    .part-pills-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .part-pill-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid var(--ink);
+      background: var(--yellow-soft);
+      color:var(--gallery-text);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s var(--spring), background-color 0.15s ease;
+    }
+    .part-pill-btn:hover { transform: translateY(-2px); background: var(--yellow); }
+    .part-pill-btn.active { background: var(--ink); color: var(--white); }
+
+    /* Two-Column Focus Layout: Single Card + Animated Teacher Character */
+    .single-study-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(275px, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 880px) {
+      .single-study-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Single Info Card Box */
+    .focus-card {
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      will-change: transform, opacity;
+    }
+    .anim-slide-right {
+      animation: slideFromRight 0.36s var(--spring) forwards;
+    }
+    .anim-slide-left {
+      animation: slideFromLeft 0.36s var(--spring) forwards;
+    }
+
+    .card-bg-yellow { background: var(--yellow-soft); }
+    .card-bg-purple { background: var(--purple-soft); }
+    .card-bg-lime { background: var(--lime-soft); }
+    .card-bg-cyan { background: var(--cyan-soft); }
+    .card-bg-pink { background: var(--pink-soft); }
+
+    .focus-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .focus-card-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .focus-card-body {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
+    /* Staggered Nested Pastel Sub-Cards */
+    .mini-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .mini-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    @media (max-width: 680px) {
+      .mini-grid-2, .mini-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .mini-box {
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 15px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: subCardCascade 0.38s var(--spring) forwards;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mini-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 5px 6px 0 var(--ink);
+    }
+    .mini-box:nth-child(1) { animation-delay: 0ms; }
+    .mini-box:nth-child(2) { animation-delay: 70ms; }
+    .mini-box:nth-child(3) { animation-delay: 140ms; }
+    .mini-box:nth-child(4) { animation-delay: 210ms; }
+
+    .mini-box h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 8px 0 6px;
+    }
+
+    /* Neo-Brutalist Comparison Table */
+    .nb-table-wrap {
+      border: 3.5px solid var(--ink);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+      background: var(--yellow-soft);
+    }
+    table.nb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.nb-table th {
+      background: var(--cyan);
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid var(--ink);
+      border-right: 3px solid var(--ink);
+    }
+    table.nb-table td {
+      padding: 10px 14px;
+      font-weight: 600;
+      border-bottom: 2.5px solid var(--ink);
+      border-right: 3px solid var(--ink);
+      background: var(--yellow-soft);
+    }
+    table.nb-table tr:nth-child(even) td { background: var(--purple-soft); }
+    table.nb-table th:last-child, table.nb-table td:last-child { border-right: none; }
+    table.nb-table tr:last-child td { border-bottom: none; }
+
+    /* =====================================================================
+       7. TRUE 3D PERSPECTIVE FLIP FLASHCARD + SPARKLE BURST
+       ===================================================================== */
+    .flashcard-perspective {
+      perspective: 1100px;
+      width: 100%;
+      position: relative;
+    }
+    .flashcard-3d {
+      position: relative;
+      width: 100%;
+      min-height: 205px;
+      transform-style: preserve-3d;
+      transition: transform 0.58s cubic-bezier(0.34, 1.45, 0.64, 1);
+      cursor: pointer;
+    }
+    .flashcard-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .flashcard-front {
+      background: var(--cyan-soft);
+    }
+    .flashcard-back {
+      background: var(--lime-soft);
+      transform: rotateY(180deg);
+    }
+    .flashcard-q {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .flashcard-hint {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* =====================================================================
+       8. ANIMATED 4-TEACHER CHARACTER STAGE
+       ===================================================================== */
+    .teacher-stage {
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-lg);
+      background: var(--pink-soft);
+      background-image: radial-gradient(rgba(2, 2, 2, 0.11) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      box-shadow: var(--shadow-md);
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .teacher-selector {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      z-index: 3;
+    }
+    .teacher-chip-group { display: flex; gap: 5px; }
+    .teacher-chip {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid var(--ink);
+      background: var(--yellow-soft);
+      color:var(--gallery-text);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .teacher-chip:hover { transform: translateY(-1px); }
+    .teacher-chip.active { background: var(--pink); color: var(--white); }
+
+    .speech-bubble {
+      width: 100%;
+      background: var(--yellow-soft);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.48;
+      position: relative;
+      margin-bottom: 8px;
+      z-index: 3;
+      min-height: 82px;
+      animation: bubblePop 0.34s var(--spring) forwards;
+    }
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 16px;
+      height: 16px;
+      background: var(--yellow-soft);
+      border-right: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+    }
+    .speech-role {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple);
+      margin-bottom: 3px;
+    }
+    .typewriter-cursor {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--pink);
+      animation: cursorBlink 0.75s infinite;
+    }
+
+    .teacher-figure-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-top: 4px;
+      min-height: 262px;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+    .teacher-figure-inner {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      transform-origin: bottom center;
+      animation: teacherEnter 0.48s var(--spring) forwards;
+    }
+    .teacher-idle-loop {
+      transform-origin: bottom center;
+      animation: teacherIdle 3.4s ease-in-out infinite;
+    }
+    .teacher-hop-active {
+      animation: teacherHop 0.55s var(--spring) !important;
+    }
+    .teacher-figure-wrap svg {
+      height: 262px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(3px 0 0 rgba(2, 2, 2, 0.14));
+    }
+
+    /* Animated SVG limbs */
+    .svg-wave-arm {
+      transform-box: fill-box;
+      transform-origin: 85% 22%;
+      animation: armWave 1.9s ease-in-out infinite;
+    }
+    .svg-pointer-arm {
+      transform-box: fill-box;
+      transform-origin: 15% 85%;
+      animation: pointerPulse 1.7s ease-in-out infinite;
+    }
+    .svg-book-nod {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bookNod 2.6s ease-in-out infinite;
+    }
+
+    .tap-instructor-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Particle Burst Layer */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      font-weight: 800;
+      animation: particleBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Bottom Single-Card Stepper Controls */
+    .card-stepper-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .card-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: var(--yellow-soft);
+      cursor: pointer;
+      transition: transform 0.14s var(--spring), background-color 0.15s ease;
+    }
+    .card-dot:hover { transform: scale(1.22); }
+    .card-dot.active { background: var(--pink); transform: scale(1.28); }
+    .card-dot.done { background: var(--lime); }
+
+    /* =====================================================================
+       9. EXPLORE SUBJECTS VIEW
+       ===================================================================== */
+    .hero-banner {
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 780px) { .hero-banner { grid-template-columns: 1fr; } }
+    .hero-left { background: var(--pink); color: var(--white); padding: 28px 32px; }
+    .hero-left h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.15; margin: 12px 0 10px; }
+    .hero-left p { font-size: 15px; font-weight: 600; opacity: 0.96; }
+    .hero-right {
+      background: var(--yellow);
+      border-left: 4px solid var(--ink);
+      padding: 18px 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      gap: 8px;
+    }
+    @media (max-width: 780px) { .hero-right { border-left: none; border-top: 4px solid var(--ink); } }
+
+    .subject-card {
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background: var(--yellow-soft);
+    }
+    .subject-card-top {
+      background: var(--pink-soft);
+      border-bottom: 4px solid var(--ink);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .subject-card-body { padding: 24px; }
+    .chapter-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .chapter-chip {
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: var(--lime-soft);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.14s var(--spring), background-color 0.15s ease;
+    }
+    .chapter-chip:hover {
+      background: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       10. 3-STEP PRACTICE WIZARD & SCORE HISTORY
+       ===================================================================== */
+    .wizard-box {
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      background: var(--purple-soft);
+      animation: slideFromRight 0.34s var(--spring);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      background: var(--cyan-soft);
+      color:var(--gallery-text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.12s var(--spring), background-color 0.15s ease;
+    }
+    .quiz-option:hover:not(:disabled) {
+      transform: translateX(4px);
+    }
+    .quiz-option:nth-child(2) { background: var(--purple-soft); }
+    .quiz-option:nth-child(3) { background: var(--pink-soft); }
+    .quiz-option:nth-child(4) { background: var(--lime-soft); }
+    .quiz-option.correct {
+      background: var(--lime) !important;
+      animation: correctBounce 0.45s var(--spring);
+    }
+    .quiz-option.wrong {
+      background: var(--red-soft) !important;
+      animation: wrongShake 0.42s ease-in-out;
+    }
+
+    .nb-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 3.5px solid var(--ink);
+      background: var(--lime-soft);
+      color:var(--gallery-text);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+    }
+    .nb-input:focus {
+      background: var(--yellow-soft);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .nb-input.fitb-correct {
+      background: var(--lime) !important;
+      animation: correctBounce 0.45s var(--spring);
+    }
+    .nb-input.fitb-wrong {
+      background: var(--red-soft) !important;
+      animation: wrongShake 0.42s ease-in-out;
+    }
+
+
+    /* Cognoscenti visual system — aligned with Cog2 */
+    :root {
+      --bg-grid: #FFFFFF;
+      --grid-line: #FFFFFF;
+      --ink: #020202;
+      --white: #FFFFFF;
+      --pink: #BD3665;
+      --pink-soft: #FCE8F1;
+      --purple: #C084FC;
+      --purple-soft: #EDE9FE;
+      --yellow: #FDE047;
+      --yellow-soft: #FEF7DC;
+      --ribbon-yellow: #FEF7DC;
+      --lime: #BEF264;
+      --lime-soft: #EFF9DF;
+      --cyan: #17B5A5;
+      --cyan-soft: #E4F4F1;
+      --muted: #52525B;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 9999px;
+      --border: 2px solid var(--ink);
+      --border-thick: 3px solid var(--ink);
+      --shadow-sm: 4px 4px 0 var(--ink);
+      --shadow-md: 6px 6px 0 var(--ink);
+      --shadow-lg: 8px 8px 0 var(--ink);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family:var(--gallery-font), -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--gallery-text);
+      background:var(--gallery-surface);
+      background-image: none;
+      animation: none;
+    }
+
+    .bg-shape-1, .bg-shape-2, .bg-shape-3, .bg-shape-4 {
+      animation: none;
+      opacity: 0.18;
+    }
+    .navbar {
+      background:var(--gallery-surface);
+      border-bottom: var(--border);
+    }
+    .brand-icon { border: var(--border); border-radius: var(--radius-sm); }
+    .nav-tabs { gap: 6px; }
+    .nav-tab {
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+      transition: transform 140ms var(--spring), box-shadow 140ms var(--spring), background-color 140ms ease;
+    }
+    .nav-tab:hover { box-shadow: var(--shadow-md); }
+    .student-pill { border: var(--border); box-shadow: var(--shadow-sm); font-weight: 500; }
+
+    .nb-btn {
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+      transition: transform 140ms var(--spring), box-shadow 140ms var(--spring), background-color 140ms ease;
+    }
+    .nb-btn:hover:not(:disabled) { box-shadow: var(--shadow-md); }
+    .nb-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .nb-badge {
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    .nb-input, .quiz-option, .part-pill-btn, .teacher-chip, .chapter-chip {
+      border: var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .nb-input { background:var(--gallery-surface); font-weight: 400; }
+    .nb-input:focus { background:var(--gallery-surface); box-shadow: var(--shadow-sm); }
+    .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option { transition-duration: 140ms; transition-timing-function: var(--spring); }
+
+    .study-stage-shell.theme-ribbon, .study-stage-shell.theme-cyan,
+    .study-stage-shell.theme-purple, .study-stage-shell.theme-lime,
+    .study-stage-shell.theme-pink { background:var(--gallery-surface); }
+    .study-stage-shell, .focus-card, .teacher-stage, .hero-banner,
+    .subject-card, .wizard-box, .nb-table-wrap, .flashcard-face {
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .subject-card { background:var(--gallery-surface); }
+    .subject-card-top, .study-topbar, .card-stepper-bar { border-color:var(--gallery-text); }
+    .subject-card-top { border-bottom-width: 2px; }
+    .hero-right { border-left-width: 2px; }
+    .chapter-chip, .mini-box, .quiz-option, .nb-input { box-shadow: var(--shadow-sm); }
+    .mini-box { border: var(--border); border-radius: var(--radius-md); }
+    .nb-table-wrap { overflow: hidden; }
+    .speech-bubble { border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .speech-bubble::after { border-right-width: 2px; border-bottom-width: 2px; }
+    .teacher-stage { border-width: 2px; }
+    .teacher-idle-loop { animation: teacherIdle 800ms ease-out 1 both; }
+    .svg-wave-arm { animation: armWave 900ms ease-in-out 1 both; }
+    .svg-pointer-arm { animation: pointerPulse 800ms ease-in-out 1 both; }
+    .svg-book-nod { animation: bookNod 800ms ease-in-out 1 both; }
+    .teacher-hop-active { animation-timing-function: var(--spring) !important; }
+    .focus-card-title, .study-part-title, .hero-left h1 { font-weight: 700; }
+    .focus-card-body, .hero-left p { font-weight: 400; }
+
+    :where(button, a[href], input, select, textarea, [role="button"]):focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 3px;
+      position: relative;
+      z-index: 5;
+    }
+    button { min-height: 40px; }
+    @media (hover: none) {
+      .nav-tab:hover, .nb-btn:hover:not(:disabled), .part-pill-btn:hover,
+      .chapter-chip:hover, .card-dot:hover { transform: none; }
+    }
+  
+    /* Neo-Brutalism UI Gallery design tokens and theme */
+    :root {
+      color-scheme: light;
+      --gallery-font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --gallery-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --gallery-bg: oklch(96.2% .059 95.617);
+      --gallery-surface: #FFFFFF;
+      --gallery-surface-alt: #FEF7DC;
+      --gallery-raised: #FFFFFF;
+      --gallery-text: #000000;
+      --gallery-muted: #404040;
+      --gallery-outline: #000000;
+      --gallery-shadow: #000000;
+      --gallery-focus: #0891B2;
+      --gallery-yellow: #FDE047;
+      --gallery-pink: #F472B6;
+      --gallery-purple: #C084FC;
+      --gallery-cyan: #22D3EE;
+      --gallery-lime: #BEF264;
+      --gallery-red: #F87171;
+      --gallery-green: #4ADE80;
+      --pink: var(--gallery-pink);
+      --pink-soft: #FCE8F1;
+      --yellow: var(--gallery-yellow);
+      --yellow-soft: #FEF7DC;
+      --ribbon-yellow: #FEF7DC;
+      --purple: var(--gallery-purple);
+      --purple-soft: #F3E8FF;
+      --cyan: var(--gallery-cyan);
+      --cyan-soft: #CFFAFE;
+      --lime: var(--gallery-lime);
+      --lime-soft: #ECFCCB;
+      --red-soft: #FEE2E2;
+      --muted: var(--gallery-muted);
+      --bg-grid: var(--gallery-bg);
+      --grid-line: transparent;
+      --surface-alt: var(--gallery-surface-alt);
+      --border: 4px solid var(--gallery-outline);
+      --border-thick: 4px solid var(--gallery-outline);
+      --shadow-sm: 4px 4px 0 var(--gallery-shadow);
+      --shadow-md: 6px 6px 0 var(--gallery-shadow);
+      --shadow-lg: 8px 8px 0 var(--gallery-shadow);
+      --radius-sm: 0;
+      --radius-md: 0;
+      --radius-lg: 0;
+      --radius-pill: 0;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --gallery-bg: #581C87;
+      --gallery-surface: #111827;
+      --gallery-surface-alt: #1F2937;
+      --gallery-raised: #1F2937;
+      --gallery-text: #F9FAFB;
+      --gallery-muted: #D1D5DB;
+      --gallery-outline: #000000;
+      --gallery-shadow: #000000;
+      --gallery-focus: #22D3EE;
+      --gallery-yellow: #FBBF24;
+      --gallery-pink: #F472B6;
+      --gallery-purple: #A78BFA;
+      --gallery-cyan: #06B6D4;
+      --gallery-lime: #A3E635;
+      --gallery-red: #F87171;
+      --gallery-green: #22C55E;
+      --pink: var(--gallery-pink);
+      --pink-soft: #3B2433;
+      --yellow: var(--gallery-yellow);
+      --yellow-soft: #40351E;
+      --ribbon-yellow: #30263A;
+      --purple: var(--gallery-purple);
+      --purple-soft: #302544;
+      --cyan: var(--gallery-cyan);
+      --cyan-soft: #153642;
+      --lime: var(--gallery-lime);
+      --lime-soft: #29391F;
+      --red-soft: #4A2029;
+      --muted: var(--gallery-muted);
+      --bg-grid: var(--gallery-bg);
+      --grid-line: #4B5563;
+      --surface-alt: var(--gallery-surface-alt);
+      --border: 4px solid var(--gallery-outline);
+      --border-thick: 4px solid var(--gallery-outline);
+      --shadow-sm: 4px 4px 0 var(--gallery-shadow);
+      --shadow-md: 6px 6px 0 var(--gallery-shadow);
+      --shadow-lg: 8px 8px 0 var(--gallery-shadow);
+    }
+
+    html { background: var(--gallery-bg); color-scheme: light; }
+    :root[data-theme="dark"] html { color-scheme: dark; }
+    body {
+      color: var(--gallery-text);
+      background-color: var(--gallery-bg) !important;
+      background-image: none !important;
+      animation: none !important;
+      font-family: var(--gallery-font), sans-serif;
+    }
+    button, input, select, textarea { font-family: var(--gallery-font), sans-serif; }
+    h1, h2, h3, h4, h5, h6, .brand-title, .subject-title, .focus-card-title { font-weight: 900; }
+    .app-header, .navbar {
+      background: var(--gallery-surface) !important;
+      border-bottom: 4px solid var(--gallery-outline) !important;
+      box-shadow: 0 4px 0 var(--gallery-shadow);
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn) {
+      border: 4px solid var(--gallery-outline) !important;
+      border-radius: 0 !important;
+      box-shadow: 4px 4px 0 var(--gallery-shadow) !important;
+      font-family: var(--gallery-font), sans-serif;
+      font-weight: 700;
+      transition: transform 120ms var(--spring), box-shadow 120ms var(--spring), background-color 120ms ease;
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn):hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--gallery-shadow) !important;
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn):active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--gallery-shadow) !important;
+    }
+    :is(.pill-tag, .nb-badge, .sticker-badge, .badge) {
+      border: 4px solid var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+      font-family: var(--gallery-font), sans-serif;
+      letter-spacing: 0;
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .teacher-stage,
+      .hero-banner, .wizard-box, .nb-table-wrap, .mini-box, .flashcard-face,
+      .login-form-side, .login-art-side, .subject-card-body, .subject-card-top,
+      .speech-bubble, .study-note-card, .results-panel) {
+      border-color: var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .wizard-box,
+      .nb-table-wrap, .mini-box, .flashcard-face, .login-form-side, .login-art-side,
+      .subject-card-body, .study-note-card, .results-panel) {
+      background-color: var(--gallery-surface);
+      color: var(--gallery-text);
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .teacher-stage,
+      .hero-banner, .wizard-box, .nb-table-wrap, .mini-box, .flashcard-face,
+      .login-form-side, .login-art-side, .subject-card-body, .study-note-card, .results-panel) {
+      border-width: 4px;
+    }
+    :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-input, .nb-input) {
+      color: var(--gallery-text);
+      background: var(--gallery-surface);
+      border: 4px solid var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+    }
+    :is(.btn-pink, .btn-lime, .btn-yellow, .btn-purple, .btn-cyan, .badge-yellow, .badge-lime,
+      .badge-pink, .badge-purple, .badge-cyan, .nb-btn-pink, .nb-btn-lime, .nb-btn-yellow,
+      .nb-btn-purple, .nb-btn-cyan, .nav-pill-btn.active, .nav-tab.active, .filter-pill.active, .auth-tab.active, .mode-step-btn.active-study, .mode-step-btn.active-practice, .teacher-chip.active, .hero-left, .hero-left *, [style*="var(--pink)"],
+      [style*="var(--yellow)"], [style*="var(--lime)"], [style*="var(--purple)"], [style*="var(--cyan)"]) {
+      color: #000000 !important;
+    }
+    :is(.btn-pink, .btn-lime, .btn-yellow, .btn-purple, .btn-cyan, .nav-pill-btn.active,
+      .nav-tab.active, .mode-step-btn.active-study, .mode-step-btn.active-practice,
+      .nb-btn-pink, .nb-btn-lime, .nb-btn-yellow, .nb-btn-purple, .nb-btn-cyan) {
+      border-color: var(--gallery-outline);
+    }
+    .brand-icon { border: 4px solid var(--gallery-outline); border-radius: 0; box-shadow: 4px 4px 0 var(--gallery-shadow); }
+    .brand-title, .brand-sub, .user-chip, .user-display-name { color: var(--gallery-text); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
+      color: #000;
+      background: var(--gallery-yellow);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    :where(button, a[href], input, select, textarea, [role="button"]):focus-visible {
+      outline: 3px solid var(--gallery-focus);
+      outline-offset: 3px;
+      position: relative;
+      z-index: 5;
+    }
+    .corner-ribbon-wrap, .bg-deco-layer { display: none !important; }
+    * { animation-iteration-count: 1; }
+    @media (hover: none) {
+      button:hover:not(:disabled) { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+</style>
+<script>try{const t=localStorage.getItem('cognoscenti-ui-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}</script>
+</head>
+<body>
+
+  <!-- Floating Neo-Brutalist Background Geometry -->
+  <div class="bg-deco-layer" aria-hidden="true">
+    <!-- Top-Left 4-Point Star -->
+    <svg class="bg-shape bg-shape-1" width="44" height="44" viewBox="0 0 44 44">
+      <path d="M22 2 L27 17 L42 22 L27 27 L22 42 L17 27 L2 22 L17 17 Z" fill="#FDE047" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <!-- Top-Right Diamond -->
+    <svg class="bg-shape bg-shape-2" width="40" height="40" viewBox="0 0 40 40">
+      <rect x="9" y="9" width="22" height="22" rx="4" transform="rotate(45 20 20)" fill="#22D3EE" stroke="#020202" stroke-width="3"/>
+    </svg>
+    <!-- Bottom-Left Mini Pill -->
+    <svg class="bg-shape bg-shape-3" width="56" height="28" viewBox="0 0 56 28">
+      <rect x="3" y="3" width="50" height="22" rx="11" fill="#BD3665" stroke="#020202" stroke-width="3"/>
+    </svg>
+    <!-- Bottom-Right 4-Point Star -->
+    <svg class="bg-shape bg-shape-4" width="42" height="42" viewBox="0 0 42 42">
+      <path d="M21 2 L26 16 L40 21 L26 26 L21 40 L16 26 L2 21 L16 16 Z" fill="#BEF264" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Top Sticky Navigation -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" onclick="switchTab('study')">
+        <div class="brand-icon" aria-hidden="true">★</div>
+        <div>
+          <div class="brand-title">Cognoscenti</div>
+          <div class="brand-sub">HRM1118E • Job Analysis &amp; Design</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="nav-tab" id="tab-subjects" onclick="switchTab('subjects')">Subjects</button>
+        <button class="nav-tab active" id="tab-study" onclick="switchTab('study')">Study Cards</button>
+        <button class="nav-tab" id="tab-practice" onclick="switchTab('practice')">Practice</button>
+        <button class="nav-tab" id="tab-history" onclick="switchTab('history')">History</button>
+      </nav>
+
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button><div class="student-pill">
+        <span class="student-dot"></span>
+        <span>Lesson 1 • 27 Focus Cards</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 1: FOCUSED SINGLE-CARD STUDY MODE + TEACHER CHARACTER     -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="view-study">
+      <div id="study-shell" class="study-stage-shell theme-ribbon">
+        <div class="study-topbar">
+          <div class="study-badges">
+            <span class="nb-badge badge-pink-soft" id="badge-part">PART 1 OF 6</span>
+            <span class="nb-badge badge-cyan" id="badge-card-count">CARD 1 OF 5</span>
+            <span class="nb-badge badge-yellow">HRM1118E</span>
+          </div>
+          <button class="nb-btn" onclick="switchTab('subjects')">← All Subjects</button>
+        </div>
+
+        <!-- Animated Spring Progress Bar across the Part -->
+        <div class="part-progress-wrap" aria-label="Part reading progress">
+          <div class="part-progress-fill" id="part-progress-fill" style="width: 20%;"></div>
+        </div>
+
+        <h1 class="study-part-title" id="study-part-heading">Part 1 — Nature &amp; Strategic Role of Job Analysis</h1>
+        <hr class="study-divider" />
+
+        <!-- Quick Jump Part Pills -->
+        <div class="part-pills-bar" id="part-pills-bar"></div>
+
+        <!-- Single Card + Animated Teacher Character Stage -->
+        <div class="single-study-layout">
+          <!-- Left: Only ONE info-card box shown at a time -->
+          <div id="focus-card-slot"></div>
+
+          <!-- Right: Animated 4-Teacher Character Stage -->
+          <aside class="teacher-stage">
+            <div class="teacher-selector">
+              <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Instructor</span>
+              <div class="teacher-chip-group" id="teacher-chips">
+                <button class="teacher-chip" onclick="setTeacher(0)">#1</button>
+                <button class="teacher-chip" onclick="setTeacher(1)">#2</button>
+                <button class="teacher-chip" onclick="setTeacher(2)">#3</button>
+                <button class="teacher-chip" onclick="setTeacher(3)">#4</button>
+              </div>
+            </div>
+
+            <div class="speech-bubble" id="speech-bubble-box">
+              <span class="speech-role" id="teacher-name">Ms. Mai — HR Strategy Lecturer</span>
+              <span id="teacher-tip"></span><span class="typewriter-cursor">|</span>
+            </div>
+
+            <div class="teacher-figure-wrap" onclick="interactWithTeacher(event)" title="Click instructor for an extra exam tip!">
+              <div class="teacher-figure-inner" id="teacher-figure-enter">
+                <div class="teacher-idle-loop" id="teacher-figure-slot"></div>
+              </div>
+              <span class="tap-instructor-hint">Tap Instructor</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bottom Single-Card Stepper -->
+        <div class="card-stepper-bar">
+          <button class="nb-btn" id="btn-prev-card" onclick="prevCard()">← Previous Card</button>
+          <div class="card-dots" id="card-dots"></div>
+          <button class="nb-btn nb-btn-yellow" id="btn-next-card" onclick="nextCard()">Next Card →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 2: EXPLORE SUBJECTS INDEX                                 -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="view-subjects" class="hidden">
+      <div class="hero-banner">
+        <div class="hero-left">
+          <span class="nb-badge badge-yellow">HRM1118E • LESSON 1</span>
+          <h1>Fundamentals of Job Analysis &amp; Design</h1>
+          <p>Master 27 focused study cards across 6 Parts with your 4 animated HR lecturers, bordered keyword highlights, 3D flip flashcards, and interactive exam practice.</p>
+          <div style="margin-top:16px;max-width:420px;">
+            <input type="text" id="subject-search" class="nb-input" placeholder="Filter parts (e.g., KSAO, MPS, FreshBite, KPI)..." oninput="renderSubjects()" />
+          </div>
+        </div>
+        <div class="hero-right">
+          <div id="hero-teacher-preview" class="teacher-idle-loop" style="height:175px;display:flex;align-items:flex-end;"></div>
+          <span class="nb-badge badge-cyan" style="margin-bottom:14px;">27 Bite-Size Study Cards</span>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-card-top">
+          <div>
+            <span class="nb-badge badge-purple">CORE MODULE</span>
+            <h2 style="font-size:22px;font-weight:800;margin-top:8px;">Job Analysis &amp; Work Design (Lecturer: Nguyen Van Thoa)</h2>
+          </div>
+          <button class="nb-btn nb-btn-yellow" onclick="switchTab('study')">Resume Study Cards →</button>
+        </div>
+        <div class="subject-card-body">
+          <p style="font-weight:600;">Select any Part below to jump directly to its first focused study card:</p>
+          <div class="chapter-list-grid" id="subjects-part-list"></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="nb-btn nb-btn-pink" onclick="quizStep=1;switchTab('practice')">Start 14-Question Practice</button>
+            <button class="nb-btn nb-btn-cyan" onclick="switchTab('history')">View Score History</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 3: 3-STEP PRACTICE MODE                                   -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="view-practice" class="hidden">
+      <div class="wizard-box" id="practice-container"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 4: SCORE HISTORY                                          -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="view-history" class="hidden">
+      <div class="wizard-box" id="history-container"></div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. THE 4 ANIMATED TEACHER CHARACTERS (INSPIRED BY 3776134.jpg)
+       ===================================================================== */
+    const TEACHERS = [
+      {
+        name: "Ms. Mai — HR Strategy Lecturer",
+        extraTips: [
+          "Exam Alert: Always distinguish Job Analysis (process) from Job Description (work output) and Job Specification (human KSAOs)!",
+          "Pro Tip: When legal compliance is tested, valid Job Analysis is the #1 defense for selection criteria.",
+          "Memory Hook: JD = the Desk/Duties; JS = the Specialist's KSAOs!"
+        ],
+        svg: `<svg viewBox="0 0 210 410" xmlns="http://www.w3.org/2000/svg" aria-label="Ms. Mai waving">
+          <path d="M74 52 C56 64 46 95 45 106 C64 114 95 114 134 106 C133 90 124 64 108 52 Z" fill="#0B0D12"/>
+          <g class="svg-wave-arm">
+            <path d="M62 136 L34 176 L14 136 L26 128 L42 154 L56 128 Z" fill="#D85A43"/>
+            <path d="M14 136 C8 128 6 116 10 112 C13 110 16 118 18 122 C17 112 18 106 21 106 C24 106 24 116 24 120 C25 111 27 107 30 108 C32 109 30 119 29 123 C32 117 35 115 37 117 C39 119 33 130 27 137 Z" fill="#F4A87E"/>
+          </g>
+          <rect x="83" y="88" width="16" height="32" rx="6" fill="#F4A87E"/>
+          <ellipse cx="90" cy="64" rx="22" ry="26" fill="#F4A87E"/>
+          <path d="M68 58 C68 38 112 36 113 58 C102 52 82 52 68 58 Z" fill="#0B0D12"/>
+          <circle cx="81" cy="63" r="8.5" fill="none" stroke="#1E1E1E" stroke-width="2"/>
+          <circle cx="99" cy="63" r="8.5" fill="none" stroke="#1E1E1E" stroke-width="2"/>
+          <line x1="89.5" y1="63" x2="90.5" y2="63" stroke="#1E1E1E" stroke-width="2"/>
+          <circle cx="81" cy="63" r="2.2" fill="#0B0D12"/>
+          <circle cx="99" cy="63" r="2.2" fill="#0B0D12"/>
+          <path d="M86 76 Q91 80 96 75" fill="none" stroke="#0B0D12" stroke-width="2" stroke-linecap="round"/>
+          <path d="M64 214 L72 378 L88 378 L93 262 L118 378 L135 378 L116 214 Z" fill="#103B82"/>
+          <rect x="64" y="206" width="52" height="9" fill="#0B0D12"/>
+          <path d="M72 378 L54 398 L88 398 L88 378 Z" fill="#231212"/>
+          <path d="M118 378 L118 398 L154 398 L135 378 Z" fill="#231212"/>
+          <path d="M68 120 L114 120 L116 206 L64 206 Z" fill="#FFFFFF"/>
+          <path d="M64 118 L82 118 L80 218 L56 214 Z" fill="#D85A43"/>
+          <path d="M100 118 L118 118 L128 214 L102 218 Z" fill="#D85A43"/>
+          <path d="M116 124 L144 168 L114 184 L108 172 L126 162 L106 134 Z" fill="#D85A43"/>
+          <circle cx="110" cy="178" r="7" fill="#F4A87E"/>
+        </svg>`
+      },
+      {
+        name: "Prof. Thoa — Senior HRM Chair",
+        extraTips: [
+          "From Lecture 1: Never omit an infrequent task if failure has high consequences—like emergency safety protocols!",
+          "Watch out for the MPS equation: Autonomy and Feedback are multipliers, so zero in either means zero total MPS.",
+          "In FreshBite's case, field observation revealed missing handheld POS tasks before any job redesign began."
+        ],
+        svg: `<svg viewBox="0 0 190 410" xmlns="http://www.w3.org/2000/svg" aria-label="Prof. Thoa holding textbook">
+          <rect x="86" y="84" width="16" height="32" rx="6" fill="#F4A87E"/>
+          <ellipse cx="94" cy="60" rx="22" ry="26" fill="#F4A87E"/>
+          <path d="M72 52 C70 30 116 28 116 50 C106 42 84 42 72 52 Z" fill="#FFFFFF"/>
+          <path d="M80 73 Q94 67 108 73 Q102 79 94 76 Q86 79 80 73 Z" fill="#FFFFFF"/>
+          <rect x="75" y="54" width="16" height="12" rx="2" fill="none" stroke="#1E1E1E" stroke-width="2.2"/>
+          <rect x="95" y="54" width="16" height="12" rx="2" fill="none" stroke="#1E1E1E" stroke-width="2.2"/>
+          <line x1="91" y1="59" x2="95" y2="59" stroke="#1E1E1E" stroke-width="2.2"/>
+          <circle cx="83" cy="60" r="2.2" fill="#0B0D12"/>
+          <circle cx="103" cy="60" r="2.2" fill="#0B0D12"/>
+          <path d="M66 206 L64 382 L84 382 L94 256 L104 382 L124 382 L122 206 Z" fill="#172B36"/>
+          <path d="M62 382 L62 398 L94 398 L84 382 Z" fill="#0B0D12"/>
+          <path d="M104 382 L104 398 L138 398 L124 382 Z" fill="#0B0D12"/>
+          <path d="M64 114 L124 114 L126 206 L62 206 Z" fill="#FFFFFF"/>
+          <polygon points="94,116 89,144 94,152 99,144" fill="#103B82"/>
+          <path d="M70 114 L84 114 L94 140 L104 114 L118 114 L122 206 L66 206 Z" fill="#7A4326"/>
+          <path d="M118 118 L142 186 L128 192 L110 136 Z" fill="#FFFFFF"/>
+          <path d="M130 190 C132 202 142 206 146 198 L142 186 Z" fill="#F4A87E"/>
+          <g class="svg-book-nod">
+            <g transform="rotate(16 74 162)">
+              <rect x="46" y="128" width="46" height="62" rx="3" fill="#172B36" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="56" y="144" width="26" height="8" fill="#FFFFFF"/>
+            </g>
+            <path d="M66 120 L46 174 L86 184 L88 170 L64 164 L74 132 Z" fill="#FFFFFF"/>
+            <circle cx="90" cy="177" r="8" fill="#F4A87E"/>
+          </g>
+        </svg>`
+      },
+      {
+        name: "Ms. Lan — Organizational Design Tutor",
+        extraTips: [
+          "Compare Climate vs. Culture: Climate is how the weather feels today; Culture is the deep climate zone over decades!",
+          "In JCM, Skill Variety + Task Identity + Task Significance are averaged (divided by 3) to form Meaningfulness.",
+          "Check the 7 New Hire Sales Rep KPIs—ramp-up time to first deal is a classic multiple-choice question."
+        ],
+        svg: `<svg viewBox="0 0 190 410" xmlns="http://www.w3.org/2000/svg" aria-label="Ms. Lan reading open book">
+          <circle cx="66" cy="68" r="14" fill="#0B0D12"/>
+          <rect x="84" y="84" width="15" height="30" rx="6" fill="#D9825B"/>
+          <ellipse cx="94" cy="60" rx="21" ry="25" fill="#D9825B"/>
+          <path d="M73 54 C72 32 116 32 115 54 C104 46 84 46 73 54 Z" fill="#0B0D12"/>
+          <circle cx="86" cy="59" r="2.2" fill="#0B0D12"/>
+          <circle cx="103" cy="59" r="2.2" fill="#0B0D12"/>
+          <path d="M90 71 Q95 75 100 71" fill="none" stroke="#0B0D12" stroke-width="2" stroke-linecap="round"/>
+          <path d="M66 196 L64 382 L84 382 L94 248 L114 382 L134 382 L118 196 Z" fill="#103B82"/>
+          <path d="M64 382 L48 398 L84 398 L84 382 Z" fill="#0B0D12"/>
+          <path d="M114 382 L114 398 L150 398 L134 382 Z" fill="#0B0D12"/>
+          <path d="M66 112 L122 112 L120 196 L68 196 Z" fill="#D48FBE"/>
+          <polygon points="82,112 94,126 106,112" fill="#FFFFFF"/>
+          <path d="M68 118 L44 166 L82 162 L82 150 L62 152 L76 128 Z" fill="#D9825B"/>
+          <g class="svg-book-nod">
+            <polygon points="84,138 134,134 122,188 72,192" fill="#172B36"/>
+            <polygon points="84,138 134,134 138,128 88,132" fill="#FFFFFF"/>
+            <rect x="94" y="150" width="24" height="6" fill="#FFFFFF"/>
+            <circle cx="128" cy="166" r="8" fill="#D9825B"/>
+          </g>
+        </svg>`
+      },
+      {
+        name: "Mr. Nam — Competency & KSAO Coach",
+        extraTips: [
+          "Spot all 4 WA parts every time: [Tool] + [Action Verb] + [Outcome] + [Level of Discretion]!",
+          "Skills are directly observable on the job (like coding or drafting a JD), whereas Abilities are inferred.",
+          "Horizontal loading = Job Enlargement (more peer tasks). Vertical loading = Job Enrichment (more autonomy)!"
+        ],
+        svg: `<svg viewBox="0 0 210 410" xmlns="http://www.w3.org/2000/svg" aria-label="Mr. Nam pointing upward">
+          <rect x="82" y="84" width="16" height="32" rx="6" fill="#F4A87E"/>
+          <ellipse cx="90" cy="60" rx="21" ry="25" fill="#F4A87E"/>
+          <path d="M69 54 C68 30 112 28 111 52 C100 44 80 44 69 54 Z" fill="#8C4828"/>
+          <circle cx="83" cy="59" r="2.3" fill="#0B0D12"/>
+          <circle cx="100" cy="59" r="2.3" fill="#0B0D12"/>
+          <path d="M86 71 Q91 75 96 71" fill="none" stroke="#0B0D12" stroke-width="2" stroke-linecap="round"/>
+          <g class="svg-pointer-arm">
+            <path d="M114 120 L144 146 L174 102 L186 110 L148 166 L112 138 Z" fill="#172B36"/>
+            <path d="M174 102 L188 82 L193 85 L184 100 L196 98 L196 108 L184 112 Z" fill="#F4A87E"/>
+          </g>
+          <path d="M64 206 L52 382 L74 382 L90 248 L96 382 L118 382 L118 206 Z" fill="#0B0D12"/>
+          <path d="M52 382 L46 398 L82 398 L74 382 Z" fill="#0B0D12"/>
+          <path d="M96 382 L96 398 L134 398 L118 382 Z" fill="#0B0D12"/>
+          <line x1="46" y1="396" x2="82" y2="396" stroke="#FFFFFF" stroke-width="3"/>
+          <line x1="96" y1="396" x2="134" y2="396" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M64 114 L118 114 L120 206 L62 206 Z" fill="#FFFFFF"/>
+          <path d="M62 114 L82 114 L92 164 L98 114 L118 114 L122 206 L60 206 Z" fill="#172B36"/>
+          <polygon points="82,114 92,164 98,114" fill="#FFFFFF"/>
+          <g class="svg-book-nod">
+            <g transform="rotate(20 82 168)">
+              <rect x="58" y="136" width="46" height="62" rx="3" fill="#DC9626" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="68" y="152" width="26" height="8" fill="#FFFFFF"/>
+            </g>
+            <path d="M64 118 L38 168 L80 186 L84 174 L56 162 L72 130 Z" fill="#172B36"/>
+            <circle cx="85" cy="180" r="8" fill="#F4A87E"/>
+          </g>
+        </svg>`
+      }
+    ];
+
+    /* =====================================================================
+       2. COMPLETE LESSON 1 CURRICULUM (ALL 6 PARTS = 27 STUDY CARDS)
+       ===================================================================== */
+    const STUDY_PARTS = [
+      {
+        id: 1,
+        title: "Part 1 — Nature & Strategic Role of Job Analysis",
+        theme: "theme-ribbon",
+        cards: [
+          {
+            badge: "CORE DEFINITION",
+            badgeClass: "badge-yellow",
+            bgClass: "card-bg-yellow",
+            teacherIdx: 0,
+            tip: "Start here! Job Analysis examines the role itself—never the individual employee currently sitting in it.",
+            title: "What is Job Analysis?",
+            html: `<p><mark class="kw kw-yellow">Job Analysis (JA)</mark> is a systematic investigative process for collecting, analyzing, and organizing information about a job’s <mark class="kw kw-yellow">Tasks &amp; Duties</mark>, <mark class="kw kw-yellow">Required Competencies (KSAOs)</mark>, <mark class="kw kw-yellow">Performance Criteria</mark>, and <mark class="kw kw-yellow">Work Context</mark>.</p>`
+          },
+          {
+            badge: "FRAMEWORK BREAKDOWN",
+            badgeClass: "badge-purple",
+            bgClass: "card-bg-purple",
+            teacherIdx: 1,
+            tip: "Exams love asking for the 6 Core Data Categories collected during Job Analysis. Group them into these 4 pairs!",
+            title: "The 6 Core Data Categories of Job Analysis",
+            html: `<div class="mini-grid-2">
+              <div class="mini-box card-bg-yellow">
+                <span class="nb-badge badge-yellow">1 &amp; 2 • BEHAVIORS</span>
+                <h4>Job- &amp; Worker-Oriented Behaviors</h4>
+                <p>Captures <mark class="kw kw-yellow">1. Job-oriented behaviors</mark> (tasks &amp; procedures) and <mark class="kw kw-yellow">2. Worker-oriented behaviors</mark> (decision-making &amp; supervision).</p>
+              </div>
+              <div class="mini-box card-bg-lime">
+                <span class="nb-badge badge-lime">3 • TOOLS &amp; MATERIALS</span>
+                <h4>Machines, Materials &amp; Equipment</h4>
+                <p>Documents <mark class="kw kw-lime">3. Interactions with machines, materials &amp; tools</mark>—identifying software, machinery, and gear operated.</p>
+              </div>
+              <div class="mini-box card-bg-cyan">
+                <span class="nb-badge badge-cyan">4 • EVALUATION</span>
+                <h4>Performance Evaluation Methods</h4>
+                <p>Establishes <mark class="kw kw-cyan">4. Performance evaluation methods</mark> including productivity quotas, quality standards, and error thresholds.</p>
+              </div>
+              <div class="mini-box card-bg-pink">
+                <span class="nb-badge badge-pink">5 &amp; 6 • CONTEXT &amp; KSAO</span>
+                <h4>Job Context &amp; Personnel Requirements</h4>
+                <p>Records <mark class="kw kw-pink">5. Job context</mark> (working conditions &amp; pay) and <mark class="kw kw-pink">6. Personnel requirements</mark> (skills, abilities &amp; traits).</p>
+              </div>
+            </div>`
+          },
+          {
+            badge: "COMPARISON MATRIX",
+            badgeClass: "badge-cyan",
+            bgClass: "card-bg-cyan",
+            teacherIdx: 2,
+            tip: "Remember the golden pair of JA outputs: Job Description covers the role; Job Specification covers the human.",
+            title: "Job Description (JD) vs. Job Specification (JS)",
+            html: `<div class="nb-table-wrap"><table class="nb-table">
+              <thead><tr><th>Dimension</th><th>Job Description (JD)</th><th>Job Specification (JS)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Core Focus</strong></td><td><mark class="kw kw-cyan">What the job entails</mark> (tasks, duties, reporting lines)</td><td><mark class="kw kw-yellow">What the person needs</mark> (minimum KSAOs)</td></tr>
+                <tr><td><strong>Orientation</strong></td><td>Work- &amp; task-oriented</td><td>Worker- &amp; attribute-oriented</td></tr>
+                <tr><td><strong>Primary HR Use</strong></td><td>Workforce planning, KPIs &amp; job grading</td><td>Resume screening, testing &amp; selection</td></tr>
+              </tbody>
+            </table></div>`
+          },
+          {
+            badge: "WORKED EXAMPLE",
+            badgeClass: "badge-lime",
+            bgClass: "card-bg-lime",
+            teacherIdx: 3,
+            tip: "Job Analysis is the single source of truth feeding every downstream HR function!",
+            title: "Strategic HR Functions Powered by Job Analysis",
+            html: `<p>Accurate JA directly drives <mark class="kw kw-lime">Recruitment &amp; Selection</mark> (valid interview rubrics), <mark class="kw kw-yellow">Training &amp; Development</mark> (closing skill gaps), <mark class="kw kw-cyan">Performance Appraisal</mark> (objective KPIs), <mark class="kw kw-pink">Compensation &amp; Job Evaluation</mark> (internal pay equity), and <mark class="kw kw-purple">Legal Compliance</mark> (job-related hiring standards).</p>`
+          },
+          {
+            badge: "QUICK RECALL CHECK",
+            badgeClass: "badge-pink",
+            bgClass: "card-bg-pink",
+            teacherIdx: 0,
+            tip: "Tap the 3D flashcard below to flip it and test your recall before advancing to Part 2!",
+            title: "Active Recall — Part 1 Check",
+            flashcard: {
+              q: "What is the key difference between a Job Description (JD) and a Job Specification (JS)?",
+              a: "A Job Description (JD) defines the role's tasks, duties, responsibilities, and working conditions, whereas a Job Specification (JS) defines the minimum human KSAOs (Knowledge, Skills, Abilities, Other Characteristics) required to perform that role."
+            }
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Part 2 — Work Activities (WA) & the KSAO / Big Five Framework",
+        theme: "theme-cyan",
+        cards: [
+          {
+            badge: "CORE DEFINITION",
+            badgeClass: "badge-yellow",
+            bgClass: "card-bg-yellow",
+            teacherIdx: 3,
+            tip: "Every single Work Activity statement must include all 4 structural parts!",
+            title: "Work Activity (WA) & Its 4 Structural Parts",
+            html: `<p>A <mark class="kw kw-yellow">Work Activity (WA)</mark> is the smallest unit into which work can be divided without analyzing separate physical motions or mental processes. Every well-written WA statement contains: <mark class="kw kw-lime">Action Verb</mark>, <mark class="kw kw-yellow">Tools/Equipment</mark>, <mark class="kw kw-cyan">Outcome</mark>, and <mark class="kw kw-pink">Level of Discretion</mark>.</p>`
+          },
+          {
+            badge: "FRAMEWORK BREAKDOWN",
+            badgeClass: "badge-purple",
+            bgClass: "card-bg-purple",
+            teacherIdx: 1,
+            tip: "KSAO translates observable work tasks into measurable human attributes.",
+            title: "The KSAO Competency Model",
+            html: `<div class="mini-grid-2">
+              <div class="mini-box card-bg-yellow">
+                <span class="nb-badge badge-yellow">K • KNOWLEDGE</span>
+                <h4>Organized Factual &amp; Procedural Info</h4>
+                <p><mark class="kw kw-yellow">Knowledge</mark> is inferred cognitive mastery of rules, concepts, and procedures (e.g., labor law, accounting standards).</p>
+              </div>
+              <div class="mini-box card-bg-lime">
+                <span class="nb-badge badge-lime">S • SKILLS</span>
+                <h4>Learned Task Proficiency</h4>
+                <p><mark class="kw kw-lime">Skills</mark> are directly observable, practiced capabilities to perform specific tasks (e.g., SQL querying, drafting a JD).</p>
+              </div>
+              <div class="mini-box card-bg-cyan">
+                <span class="nb-badge badge-cyan">A • ABILITIES</span>
+                <h4>Enduring Cognitive &amp; Physical Capacity</h4>
+                <p><mark class="kw kw-cyan">Abilities</mark> are broad, stable capacities applied across many tasks (e.g., deductive reasoning, spatial orientation).</p>
+              </div>
+              <div class="mini-box card-bg-pink">
+                <span class="nb-badge badge-pink">O • OTHER (OCEAN)</span>
+                <h4>Personality, Values &amp; Interests</h4>
+                <p><mark class="kw kw-pink">Other Characteristics</mark> include personality traits (Big Five OCEAN), certifications, and work preferences.</p>
+              </div>
+            </div>`
+          },
+          {
+            badge: "RULES & TAXONOMIES",
+            badgeClass: "badge-lime",
+            bgClass: "card-bg-lime",
+            teacherIdx: 2,
+            tip: "Never drop an infrequent task if failure has catastrophic consequences—like emergency response!",
+            title: "Evaluating Work Activities & Big Five (OCEAN)",
+            html: `<div class="mini-grid-2">
+              <div class="mini-box card-bg-yellow">
+                <span class="nb-badge badge-yellow">WA RATING RULE</span>
+                <h4>Importance × Frequency</h4>
+                <p>WAs are rated on <mark class="kw kw-yellow">Importance</mark> to job success and <mark class="kw kw-lime">Frequency</mark> of execution. Infrequent but high-consequence tasks must still be kept.</p>
+              </div>
+              <div class="mini-box card-bg-pink">
+                <span class="nb-badge badge-pink">BIG FIVE OCEAN</span>
+                <h4>Personality Predictors</h4>
+                <p>Openness, <mark class="kw kw-pink">Conscientiousness</mark> (strongest predictor in detail-oriented roles), <mark class="kw kw-cyan">Extraversion</mark> (vital in customer-facing roles), Agreeableness, and Neuroticism.</p>
+              </div>
+            </div>`
+          },
+          {
+            badge: "COMPARISON MATRIX",
+            badgeClass: "badge-cyan",
+            bgClass: "card-bg-cyan",
+            teacherIdx: 0,
+            tip: "Notice the contrast: Skills are directly observable on the job; Abilities are inferred!",
+            title: "Skill vs. Ability Comparison",
+            html: `<div class="nb-table-wrap"><table class="nb-table">
+              <thead><tr><th>Criteria</th><th>Skill</th><th>Ability</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Definition</strong></td><td>Learned proficiency in a specific task</td><td>General capacity to perform a wide range of tasks</td></tr>
+                <tr><td><strong>Development</strong></td><td>Acquired via training, practice &amp; experience</td><td>Often innate or developed broadly over time</td></tr>
+                <tr><td><strong>Observability</strong></td><td><mark class="kw kw-lime">Directly observable</mark> on the job</td><td><mark class="kw kw-yellow">Indirectly observed</mark> &amp; inferred</td></tr>
+                <tr><td><strong>Example</strong></td><td>Drafting a JD, coding in Python</td><td>Analytical reasoning, strategic problem-solving</td></tr>
+              </tbody>
+            </table></div>`
+          },
+          {
+            badge: "WORKED EXAMPLE",
+            badgeClass: "badge-pink",
+            bgClass: "card-bg-pink",
+            teacherIdx: 3,
+            tip: "Check all 4 tags in this classic exam sentence!",
+            title: "Worked WA Statement Breakdown",
+            html: `<p style="font-size:17px;line-height:1.85;">“Clerical staff uses secret key storage device <mark class="kw kw-yellow">[Tool]</mark> to CREATE <mark class="kw kw-lime">[Action]</mark> a digital signature <mark class="kw kw-cyan">[Outcome]</mark> when approved <mark class="kw kw-pink">[Discretion]</mark>.”</p>`
+          },
+          {
+            badge: "QUICK RECALL CHECK",
+            badgeClass: "badge-yellow",
+            bgClass: "card-bg-yellow",
+            teacherIdx: 1,
+            tip: "Flip the 3D card to verify your Big Five OCEAN recall!",
+            title: "Active Recall — Part 2 Check",
+            flashcard: {
+              q: "Which Big Five trait is the strongest predictor for detail-oriented audit/compliance roles, and which is vital for customer-facing sales roles?",
+              a: "Conscientiousness is the strongest predictor in detail-oriented/compliance roles, while Extraversion is vital in customer-facing and sales roles."
+            }
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Part 3 — Workplace Characteristics & Performance Indicators",
+        theme: "theme-purple",
+        cards: [
+          {
+            badge: "CORE DEFINITION",
+            badgeClass: "badge-yellow",
+            bgClass: "card-bg-yellow",
+            teacherIdx: 2,
+            tip: "Even two identical job descriptions perform differently depending on the workplace environment!",
+            title: "What Are Workplace Characteristics?",
+            html: `<p><mark class="kw kw-yellow">Workplace Characteristics</mark> are the social, psychological, and cultural conditions surrounding a job—shaped by <mark class="kw kw-yellow">Norms</mark>, <mark class="kw kw-cyan">Climate</mark>, and <mark class="kw kw-pink">Organizational Culture</mark>—that govern how work is actually executed.</p>`
+          },
+          {
+            badge: "FRAMEWORK BREAKDOWN",
+            badgeClass: "badge-purple",
+            bgClass: "card-bg-purple",
+            teacherIdx: 0,
+            tip: "Compare the depth and time horizon of Norms, Climate, and Culture!",
+            title: "The 3 Pillars of Workplace Characteristics",
+            html: `<div class="mini-grid-3">
+              <div class="mini-box card-bg-yellow">
+                <span class="nb-badge badge-yellow">1 • NORMS</span>
+                <h4>Unwritten Behavioral Rules</h4>
+                <p><mark class="kw kw-yellow">Norms</mark> are informal group standards dictating day-to-day conduct (e.g., response times, dress code, meeting etiquette).</p>
+              </div>
+              <div class="mini-box card-bg-cyan">
+                <span class="nb-badge badge-cyan">2 • CLIMATE</span>
+                <h4>Shared Current Perceptions</h4>
+                <p><mark class="kw kw-cyan">Climate</mark> reflects employees’ immediate collective mood and perception of policies, fairness, and safety.</p>
+              </div>
+              <div class="mini-box card-bg-pink">
+                <span class="nb-badge badge-pink">3 • CULTURE</span>
+                <h4>Deep Underlying Values</h4>
+                <p><mark class="kw kw-pink">Culture</mark> consists of enduring core assumptions, beliefs, and rituals built over years that define organizational identity.</p>
+              </div>
+            </div>`
+          },
+          {
+            badge: "COMPARISON MATRIX",
+            badgeClass: "badge-cyan",
+            bgClass: "card-bg-cyan",
+            teacherIdx: 1,
+            tip: "All 7 KPIs below are standard benchmarks for evaluating a New Hire Sales Representative!",
+            title: "7 Performance Indicators for a New Hire Sales Rep",
+            html: `<div class="nb-table-wrap"><table class="nb-table">
+              <thead><tr><th>#</th><th>Performance Indicator (KPI)</th><th>What It Measures</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td><mark class="kw kw-yellow">Sales Revenue / Quota Attainment</mark></td><td>Total closed deal value vs. monthly/quarterly target</td></tr>
+                <tr><td><strong>2</strong></td><td><mark class="kw kw-lime">Lead-to-Close Conversion Rate</mark></td><td>Percentage of qualified prospects converted into paying customers</td></tr>
+                <tr><td><strong>3</strong></td><td><mark class="kw kw-cyan">Outbound Activity Volume</mark></td><td>Daily calls, product demos, and client meetings completed</td></tr>
+                <tr><td><strong>4</strong></td><td><mark class="kw kw-pink">Ramp-Up Time to First Deal</mark></td><td>Days from onboarding to closing the first independent sale</td></tr>
+                <tr><td><strong>5</strong></td><td><mark class="kw kw-purple">Pipeline Coverage Ratio</mark></td><td>Value of active opportunities relative to sales quota</td></tr>
+                <tr><td><strong>6</strong></td><td><mark class="kw kw-yellow">Customer Satisfaction / Retention</mark></td><td>Post-sale client NPS and early renewal rate</td></tr>
+                <tr><td><strong>7</strong></td><td><mark class="kw kw-lime">CRM Hygiene &amp; Forecast Accuracy</mark></td><td>Timely deal logging and accuracy of projected close dates</td></tr>
+              </tbody>
+            </table></div>`
+          },
+          {
+            badge: "QUICK RECALL CHECK",
+            badgeClass: "badge-lime",
+            bgClass: "card-bg-lime",
+            teacherIdx: 2,
+            tip: "Test yourself on Climate vs. Culture before moving to Part 4!",
+            title: "Active Recall — Part 3 Check",
+            flashcard: {
+              q: "How does Organizational Climate differ from Organizational Culture?",
+              a: "Climate is the current, surface-level shared perception of policies and work atmosphere (which can shift quickly), whereas Culture is the deep, enduring system of core values and assumptions built over years."
+            }
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Part 4 — Job Design & Job Redesign Strategies",
+        theme: "theme-lime",
+        cards: [
+          {
+            badge: "CORE DEFINITION",
+            badgeClass: "badge-yellow",
+            bgClass: "card-bg-yellow",
+            teacherIdx: 0,
+            tip: "Job Design structures tasks to maximize both organizational efficiency and employee motivation.",
+            title: "What is Job Design?",
+            html: `<p><mark class="kw kw-yellow">Job Design</mark> is the deliberate structuring of <mark class="kw kw-lime">Work Tasks</mark>, <mark class="kw kw-cyan">Responsibilities</mark>, <mark class="kw kw-pink">Autonomy</mark>, and <mark class="kw kw-purple">Workflow Relationships</mark> to align operational productivity with employee motivation and well-being.</p>`
+          },
+          {
+            badge: "FRAMEWORK BREAKDOWN",
+            badgeClass: "badge-purple",
+            bgClass: "card-bg-purple",
+            teacherIdx: 3,
+            tip: "Distinguish carefully between Horizontal Loading (Enlargement) and Vertical Loading (Enrichment)!",
+            title: "The 3 Core Job Redesign Approaches",
+            html: `<div class="mini-grid-3">
+              <div class="mini-box card-bg-cyan">
+                <span class="nb-badge badge-cyan">1 • ROTATION</span>
+                <h4>Job Rotation</h4>
+                <p>Periodically shifting workers across <mark class="kw kw-cyan">peer-level roles</mark> to reduce boredom, prevent repetitive strain, and build cross-training.</p>
+              </div>
+              <div class="mini-box card-bg-yellow">
+                <span class="nb-badge badge-yellow">2 • HORIZONTAL LOADING</span>
+                <h4>Job Enlargement</h4>
+                <p>Adding <mark class="kw kw-yellow">more tasks of the same difficulty</mark> (expanding task variety horizontally without adding decision authority).</p>
+              </div>
+              <div class="mini-box card-bg-lime">
+                <span class="nb-badge badge-lime">3 • VERTICAL LOADING</span>
+                <h4>Job Enrichment</h4>
+                <p>Adding <mark class="kw kw-lime">planning, autonomy &amp; control</mark> vertically—giving employees ownership over how work is done.</p>
+              </div>
+            </div>`
+          },
+          {
+            badge: "COMPARISON MATRIX",
+            badgeClass: "badge-cyan",
+            bgClass: "card-bg-cyan",
+            teacherIdx: 1,
+            tip: "See how a Customer Service Rep role transforms when vertically enriched!",
+            title: "Case Transformation: Customer Service Rep (Before vs. After)",
+            html: `<div class="nb-table-wrap"><table class="nb-table">
+              <thead><tr><th>Dimension</th><th>Before Redesign (Narrow Role)</th><th>After Vertical Enrichment</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Refund Authority</strong></td><td>Must escalate any refund over $10 to supervisor</td><td><mark class="kw kw-lime">Empowered up to $150</mark> without approval</td></tr>
+                <tr><td><strong>Case Ownership</strong></td><td>Transfers billing/shipping tickets across 3 silos</td><td><mark class="kw kw-cyan">End-to-end single-point ownership</mark></td></tr>
+                <tr><td><strong>Feedback Loop</strong></td><td>Only sees monthly supervisor scorecard</td><td><mark class="kw kw-yellow">Real-time post-call CSAT dashboard</mark></td></tr>
+              </tbody>
+            </table></div>`
+          },
+          {
+            badge: "QUICK RECALL CHECK",
+            badgeClass: "badge-pink",
+            bgClass: "card-bg-pink",
+            teacherIdx: 3,
+            tip: "Horizontal = more tasks at the same level; Vertical = deeper autonomy and ownership!",
+            title: "Active Recall — Part 4 Check",
+            flashcard: {
+              q: "Why does Job Enrichment generally produce stronger intrinsic motivation than Job Enlargement?",
+              a: "Job Enlargement only adds horizontal tasks of the same complexity, whereas Job Enrichment adds vertical responsibility, decision-making autonomy, and direct performance feedback."
+            }
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Part 5 — Hackman & Oldham’s Job Characteristics Model (JCM)",
+        theme: "theme-pink",
+        cards: [
+          {
+            badge: "CORE DEFINITION",
+            badgeClass: "badge-yellow",
+            bgClass: "card-bg-yellow",
+            teacherIdx: 1,
+            tip: "JCM links 5 core job dimensions through 3 psychological states to 4 positive work outcomes!",
+            title: "Hackman & Oldham’s Job Characteristics Model (JCM)",
+            html: `<p>The <mark class="kw kw-yellow">Job Characteristics Model (JCM)</mark> states that five core job dimensions—<mark class="kw kw-yellow">Skill Variety</mark>, <mark class="kw kw-yellow">Task Identity</mark>, <mark class="kw kw-yellow">Task Significance</mark>, <mark class="kw kw-lime">Autonomy</mark>, and <mark class="kw kw-cyan">Feedback</mark>—trigger three critical psychological states that drive high intrinsic motivation and low turnover.</p>`
+          },
+          {
+            badge: "FRAMEWORK BREAKDOWN",
+            badgeClass: "badge-purple",
+            bgClass: "card-bg-purple",
+            teacherIdx: 2,
+            tip: "Notice how the first 3 dimensions combine to create Meaningfulness, while Autonomy and Feedback each map 1-to-1!",
+            title: "The 5 Core Dimensions → 3 Psychological States → Outcomes",
+            html: `<div class="mini-grid-2">
+              <div class="mini-box card-bg-yellow">
+                <span class="nb-badge badge-yellow">STATE 1 • MEANINGFULNESS</span>
+                <h4>Skill Variety + Task Identity + Task Significance</h4>
+                <p>Driven by <mark class="kw kw-yellow">Skill Variety</mark> (diverse talents), <mark class="kw kw-yellow">Task Identity</mark> (whole piece of work), and <mark class="kw kw-yellow">Task Significance</mark> (impact on others).</p>
+              </div>
+              <div class="mini-box card-bg-lime">
+                <span class="nb-badge badge-lime">STATE 2 • RESPONSIBILITY</span>
+                <h4>Driven by Autonomy</h4>
+                <p><mark class="kw kw-lime">Autonomy</mark> (freedom in scheduling &amp; methods) creates experienced responsibility for work outcomes.</p>
+              </div>
+              <div class="mini-box card-bg-cyan">
+                <span class="nb-badge badge-cyan">STATE 3 • KNOWLEDGE OF RESULTS</span>
+                <h4>Driven by Feedback</h4>
+                <p><mark class="kw kw-cyan">Feedback</mark> from the job itself gives direct, clear data on performance effectiveness.</p>
+              </div>
+              <div class="mini-box card-bg-pink">
+                <span class="nb-badge badge-pink">STAGE 4 • WORK OUTCOMES</span>
+                <h4>Moderated by Growth Need Strength</h4>
+                <p>Produces <mark class="kw kw-pink">High Intrinsic Motivation</mark>, <mark class="kw kw-pink">High Quality Performance</mark>, <mark class="kw kw-pink">High Satisfaction</mark>, and <mark class="kw kw-pink">Low Absenteeism/Turnover</mark>.</p>
+              </div>
+            </div>`
+          },
+          {
+            badge: "WORKED EXAMPLE",
+            badgeClass: "badge-lime",
+            bgClass: "card-bg-lime",
+            teacherIdx: 3,
+            tip: "Pay close attention to multiplication! If Autonomy = 0 or Feedback = 0, the entire MPS drops to ZERO!",
+            title: "Motivating Potential Score (MPS) Formula",
+            html: `<p style="font-size:17px;margin-bottom:10px;"><strong>Formula:</strong> <mark class="kw kw-yellow">MPS = [(Skill Variety + Task Identity + Task Significance) ÷ 3] × Autonomy × Feedback</mark></p>
+            <p>Because <mark class="kw kw-lime">Autonomy</mark> and <mark class="kw kw-cyan">Feedback</mark> are multiplied, a score of <strong>0</strong> on either one reduces the entire MPS to <strong>0</strong>, even if Skill Variety, Task Identity, and Task Significance are at maximum!</p>`
+          },
+          {
+            badge: "QUICK RECALL CHECK",
+            badgeClass: "badge-cyan",
+            bgClass: "card-bg-cyan",
+            teacherIdx: 0,
+            tip: "Calculate it mentally—watch out for the zero multiplier!",
+            title: "Active Recall — Part 5 Check",
+            flashcard: {
+              q: "If a job scores 7 on Skill Variety, 7 on Task Identity, 7 on Task Significance, 6 on Autonomy, and 0 on Feedback, what is its MPS?",
+              a: "MPS = 0! Because [(7 + 7 + 7) / 3] × 6 × 0 = 7 × 6 × 0 = 0. Both Autonomy and Feedback are multiplicative multipliers in the MPS equation."
+            }
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Part 6 — Applied Case: FreshBite FMCG & Candidate Selection",
+        theme: "theme-ribbon",
+        cards: [
+          {
+            badge: "CORE DEFINITION",
+            badgeClass: "badge-yellow",
+            bgClass: "card-bg-yellow",
+            teacherIdx: 1,
+            tip: "Let's synthesize Parts 1–5 in a real FMCG case study: FreshBite!",
+            title: "FreshBite FMCG — Diagnostic Context",
+            html: `<p><mark class="kw kw-yellow">FreshBite FMCG</mark> suffered <mark class="kw kw-pink">38% annual turnover</mark> and <mark class="kw kw-cyan">22% order-fulfillment errors</mark> among Route Sales &amp; Merchandising Reps because outdated Job Descriptions omitted modern handheld POS tools and over-micromanaged store displays.</p>`
+          },
+          {
+            badge: "FRAMEWORK BREAKDOWN",
+            badgeClass: "badge-purple",
+            bgClass: "card-bg-purple",
+            teacherIdx: 0,
+            tip: "Follow the 4-step HR intervention sequence from JA diagnosis to measurable 6-month ROI!",
+            title: "FreshBite 4-Step Job Analysis & Redesign Intervention",
+            html: `<div class="mini-grid-2">
+              <div class="mini-box card-bg-yellow">
+                <span class="nb-badge badge-yellow">1 • JA DIAGNOSIS</span>
+                <h4>Field Observation &amp; SME Interviews</h4>
+                <p>Conducted ride-alongs and critical-incident interviews to uncover missing <mark class="kw kw-yellow">POS inventory tasks</mark>.</p>
+              </div>
+              <div class="mini-box card-bg-cyan">
+                <span class="nb-badge badge-cyan">2 • WA &amp; KSAOs</span>
+                <h4>Updated JD &amp; JS Rubrics</h4>
+                <p>Added <mark class="kw kw-cyan">tablet data-sync skills</mark>, <mark class="kw kw-pink">Conscientiousness</mark> (stock accuracy), and <mark class="kw kw-lime">Extraversion</mark> (retailer negotiation).</p>
+              </div>
+              <div class="mini-box card-bg-lime">
+                <span class="nb-badge badge-lime">3 • JCM REDESIGN</span>
+                <h4>Boosted Autonomy &amp; Feedback</h4>
+                <p>Granted <mark class="kw kw-lime">promo-display autonomy</mark> and real-time mobile commission/sell-through dashboards.</p>
+              </div>
+              <div class="mini-box card-bg-pink">
+                <span class="nb-badge badge-pink">4 • 6-MONTH IMPACT</span>
+                <h4>Measurable Business ROI</h4>
+                <p>Turnover dropped from <mark class="kw kw-pink">38% → 16%</mark> and fulfillment errors fell from <mark class="kw kw-cyan">22% → 5%</mark>.</p>
+              </div>
+            </div>`
+          },
+          {
+            badge: "COMPARISON MATRIX",
+            badgeClass: "badge-cyan",
+            bgClass: "card-bg-cyan",
+            teacherIdx: 3,
+            tip: "Match candidate KSAOs directly against the Job Specification—never hire on flashiness over role fit!",
+            title: "Digital Marketing Officer Selection: Candidate A vs. Candidate B",
+            html: `<div class="nb-table-wrap"><table class="nb-table">
+              <thead><tr><th>JS Requirement</th><th>Candidate A</th><th>Candidate B</th></tr></thead>
+              <tbody>
+                <tr><td><strong>GA4 &amp; Paid Ads Skill</strong></td><td>4 yrs hands-on ROAS optimization</td><td>1 yr social posting, no GA4 attribution</td></tr>
+                <tr><td><strong>Conscientiousness</strong></td><td><mark class="kw kw-lime">High (92nd pct)</mark> — zero-defect A/B tracking</td><td>Moderate (58th pct) — creative but misses deadlines</td></tr>
+                <tr><td><strong>Selection Verdict</strong></td><td><mark class="kw kw-lime">HIRE — Strongest KSAO Match</mark></td><td><mark class="kw kw-pink">Hold — Better suited for Brand Creative</mark></td></tr>
+              </tbody>
+            </table></div>`
+          },
+          {
+            badge: "QUICK RECALL CHECK",
+            badgeClass: "badge-lime",
+            bgClass: "card-bg-lime",
+            teacherIdx: 2,
+            tip: "Final recall check across the entire Lesson 1 module!",
+            title: "Active Recall — Part 6 Mastery Check",
+            flashcard: {
+              q: "In the FreshBite case, which two JCM multipliers were increased to raise Motivating Potential Score (MPS)?",
+              a: "Autonomy (allowing reps to customize in-store promo displays) and Feedback (giving real-time mobile sell-through and commission tracking)."
+            }
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       3. PRACTICE MODE QUESTION BANK (14 QUESTIONS: MCQ, T/F & FILL-IN-BLANK)
+       ===================================================================== */
+    const QUESTIONS = [
+      { part: 1, type: "mcq", q: "Which document specifies the minimum human KSAOs required to perform a job?", opts: ["Job Description (JD)", "Job Specification (JS)", "Work Activity Log", "Organizational Chart"], ans: 1, exp: "A Job Specification (JS) defines the minimum human Knowledge, Skills, Abilities, and Other Characteristics required." },
+      { part: 1, type: "tf", q: "True or False: Job Analysis evaluates the personal performance of the employee currently holding the position.", opts: ["True", "False"], ans: 1, exp: "False — Job Analysis examines the job itself (tasks, KSAOs, context), not individual employee appraisal." },
+      { part: 1, type: "fitb", q: "Fill in the blank: A comprehensive Job Analysis gathers information across how many Core Data Categories? (Enter a number)", accept: ["6", "six"], displayAns: "6", exp: "The 6 Core Data Categories cover job-oriented behaviors, worker-oriented behaviors, machines/tools, evaluation methods, job context, and personnel requirements." },
+      { part: 2, type: "mcq", q: "Which structural element is missing from: 'Analyst uses Python [Tool] to CLEAN [Action] customer datasets [Outcome]'?", opts: ["Action Verb", "Outcome", "Level of Discretion", "Tools/Equipment"], ans: 2, exp: "Every complete Work Activity statement requires Action Verb, Tools/Equipment, Outcome, and Level of Discretion." },
+      { part: 2, type: "fitb", q: "Fill in the blank: In the Big Five (OCEAN) model, which personality trait is the strongest predictor of success in detail-oriented roles?", accept: ["conscientiousness"], displayAns: "Conscientiousness", exp: "Conscientiousness reflects dependability, thoroughness, and rule adherence." },
+      { part: 2, type: "tf", q: "True or False: Infrequent tasks should always be deleted from a Job Description to keep it concise.", opts: ["True", "False"], ans: 1, exp: "False — Infrequent but high-consequence tasks (e.g., emergency shutdowns) must always be retained." },
+      { part: 2, type: "mcq", q: "How do Skills differ from Abilities in the KSAO model?", opts: ["Skills are innate; Abilities are learned", "Skills are directly observable task proficiencies; Abilities are broader inferred capacities", "Abilities only apply to physical jobs", "They are identical terms"], ans: 1, exp: "Skills are learned, directly observable proficiencies; Abilities are broad, enduring capacities inferred from performance." },
+      { part: 3, type: "mcq", q: "Which workplace characteristic reflects deep, enduring core values built over years?", opts: ["Organizational Climate", "Organizational Culture", "Team Norms", "Shift Schedule"], ans: 1, exp: "Culture consists of deep underlying values and assumptions, whereas Climate reflects current perceptions." },
+      { part: 3, type: "tf", q: "True or False: Ramp-up time to first closed deal is a valid KPI for evaluating a New Hire Sales Representative.", opts: ["True", "False"], ans: 0, exp: "True — Ramp-up time measures how quickly a newly onboarded sales rep reaches independent productivity." },
+      { part: 4, type: "mcq", q: "Adding more tasks of the SAME difficulty level without increasing decision authority is called:", opts: ["Job Enrichment", "Job Enlargement", "Job Rotation", "Vertical Loading"], ans: 1, exp: "Job Enlargement expands task variety horizontally at the same complexity level." },
+      { part: 4, type: "mcq", q: "Empowering a Customer Service Rep to approve refunds up to $150 without supervisor sign-off is an example of:", opts: ["Job Enrichment (Vertical Loading)", "Job Enlargement", "Job Rotation", "Job Simplification"], ans: 0, exp: "Granting decision-making autonomy vertically enriches the role." },
+      { part: 5, type: "mcq", q: "In Hackman & Oldham’s JCM, which three core dimensions combine to produce Experienced Meaningfulness?", opts: ["Autonomy, Feedback, Skill Variety", "Skill Variety, Task Identity, Task Significance", "Task Identity, Autonomy, Feedback", "Skill Variety, Feedback, Growth Need"], ans: 1, exp: "Skill Variety + Task Identity + Task Significance jointly determine Experienced Meaningfulness." },
+      { part: 5, type: "fitb", q: "Calculate the Motivating Potential Score (MPS) if Skill Variety = 7, Task Identity = 7, Task Significance = 7, Autonomy = 6, and Feedback = 0.", accept: ["0", "zero"], displayAns: "0", exp: "Because Feedback is multiplied in the MPS formula, Feedback = 0 makes the entire MPS = 0." },
+      { part: 6, type: "mcq", q: "In the FreshBite FMCG case, which two interventions lowered turnover from 38% to 16%?", opts: ["Cutting base pay and adding quotas", "Updating JD/JS for handheld POS KSAOs and increasing JCM Autonomy & Feedback", "Eliminating field visits", "Replacing interviews with random selection"], ans: 1, exp: "FreshBite updated its JD/JS requirements and enriched rep autonomy and real-time feedback." }
+    ];
+
+    /* =====================================================================
+       4. APPLICATION STATE & MOTION HELPERS
+       ===================================================================== */
+    let currentTab = "study";
+    let activePartIdx = 0;
+    let activeCardIdx = 0;
+    let slideDirection = "right";
+    let overrideTeacherIdx = null;
+    let extraTipCycle = 0;
+    let flashcardFlipped = false;
+    let typewriterTimer = null;
+
+    // Practice state
+    let quizStep = 1;
+    let selectedParts = [1, 2, 3, 4, 5, 6];
+    let quizCount = 8;
+    let activeQuiz = [];
+    let quizCursor = 0;
+    let userAnswers = [];
+
+    function loadHistorySafe() {
+      try {
+        const raw = localStorage.getItem("cognoscenti_hrm1118e_history");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (err) {
+        // Fallback when storage is restricted
+      }
+      return [
+        { date: "2026-11-22 19:40", parts: "All 6 Parts", score: "9 / 10 (90%)", badge: "badge-lime" }
+      ];
+    }
+
+    function saveHistorySafe(list) {
+      try {
+        localStorage.setItem("cognoscenti_hrm1118e_history", JSON.stringify(list));
+      } catch (err) {
+        // Ignore storage quota / iframe sandbox errors
+      }
+    }
+
+    let scoreHistory = loadHistorySafe();
+
+    /* Celebratory Neo-Brutalist Star/Confetti Particle Burst */
+    function spawnSparkleBurst(x, y, count = 12) {
+      const symbols = ["★", "✦", "◆", "●", "✧"];
+      const colors = ["#FDE047", "#BD3665", "#22D3EE", "#BEF264", "#C084FC"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "sparkle-particle";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.color = colors[i % colors.length];
+        el.style.textShadow = "1.5px 1.5px 0 #020202";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+        const dist = 48 + Math.random() * 68;
+        el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--dy", `${Math.sin(angle) * dist - 18}px`);
+        el.style.setProperty("--rot", `${Math.round(Math.random() * 260 - 130)}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      }
+    }
+
+    /* Smooth Typewriter Streaming for Lecturer Speech Bubble */
+    function streamSpeechText(fullText) {
+      clearInterval(typewriterTimer);
+      const tipEl = document.getElementById("teacher-tip");
+      const bubbleEl = document.getElementById("speech-bubble-box");
+      if (!tipEl || !bubbleEl) return;
+
+      // Retrigger speech bubble pop animation
+      bubbleEl.style.animation = "none";
+      void bubbleEl.offsetWidth;
+      bubbleEl.style.animation = "";
+
+      tipEl.textContent = "";
+      let idx = 0;
+      typewriterTimer = setInterval(() => {
+        if (idx < fullText.length) {
+          tipEl.textContent += fullText.charAt(idx);
+          idx++;
+        } else {
+          clearInterval(typewriterTimer);
+        }
+      }, 15);
+    }
+
+    /* Navigation Tabs */
+    function switchTab(tab) {
+      currentTab = tab;
+      ["study", "subjects", "practice", "history"].forEach(id => {
+        document.getElementById("view-" + id).classList.toggle("hidden", id !== tab);
+        document.getElementById("tab-" + id).classList.toggle("active", id === tab);
+      });
+      if (tab === "study") renderStudyCard(true);
+      if (tab === "subjects") renderSubjects();
+      if (tab === "practice") renderPractice();
+      if (tab === "history") renderHistory();
+    }
+
+    /* Instructor Controls */
+    function setTeacher(idx) {
+      overrideTeacherIdx = idx;
+      extraTipCycle = 0;
+      renderStudyCard(false, true);
+    }
+
+    function interactWithTeacher(ev) {
+      const enterWrap = document.getElementById("teacher-figure-enter");
+      if (enterWrap) {
+        enterWrap.classList.remove("teacher-hop-active");
+        void enterWrap.offsetWidth;
+        enterWrap.classList.add("teacher-hop-active");
+      }
+
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const cx = ev.clientX || rect.left + rect.width / 2;
+      const cy = ev.clientY || rect.top + rect.height / 2;
+      spawnSparkleBurst(cx, cy, 14);
+
+      const part = STUDY_PARTS[activePartIdx];
+      const card = part.cards[activeCardIdx];
+      const tIdx = overrideTeacherIdx !== null ? overrideTeacherIdx : card.teacherIdx;
+      const teacher = TEACHERS[tIdx];
+      const tipText = teacher.extraTips[extraTipCycle % teacher.extraTips.length];
+      extraTipCycle++;
+      streamSpeechText(tipText);
+    }
+
+    /* Card Navigation */
+    function jumpToPart(pIdx) {
+      slideDirection = pIdx >= activePartIdx ? "right" : "left";
+      activePartIdx = pIdx;
+      activeCardIdx = 0;
+      overrideTeacherIdx = null;
+      extraTipCycle = 0;
+      flashcardFlipped = false;
+      renderStudyCard(true, true);
+    }
+
+    function jumpToCard(cIdx) {
+      slideDirection = cIdx >= activeCardIdx ? "right" : "left";
+      activeCardIdx = cIdx;
+      overrideTeacherIdx = null;
+      extraTipCycle = 0;
+      flashcardFlipped = false;
+      renderStudyCard(true, true);
+    }
+
+    function prevCard() {
+      slideDirection = "left";
+      if (activeCardIdx > 0) {
+        activeCardIdx--;
+      } else if (activePartIdx > 0) {
+        activePartIdx--;
+        activeCardIdx = STUDY_PARTS[activePartIdx].cards.length - 1;
+      } else {
+        return;
+      }
+      overrideTeacherIdx = null;
+      extraTipCycle = 0;
+      flashcardFlipped = false;
+      renderStudyCard(true, true);
+    }
+
+    function nextCard() {
+      slideDirection = "right";
+      const part = STUDY_PARTS[activePartIdx];
+      if (activeCardIdx < part.cards.length - 1) {
+        activeCardIdx++;
+      } else if (activePartIdx < STUDY_PARTS.length - 1) {
+        activePartIdx++;
+        activeCardIdx = 0;
+      } else {
+        quizStep = 1;
+        switchTab("practice");
+        return;
+      }
+      overrideTeacherIdx = null;
+      extraTipCycle = 0;
+      flashcardFlipped = false;
+      renderStudyCard(true, true);
+    }
+
+    /* 3D Flashcard Flip + Particle Burst */
+    function toggleFlashcard(ev) {
+      flashcardFlipped = !flashcardFlipped;
+      const card3d = document.getElementById("active-flashcard-3d");
+      if (card3d) {
+        card3d.classList.toggle("is-flipped", flashcardFlipped);
+      }
+      if (flashcardFlipped && ev) {
+        const rect = ev.currentTarget.getBoundingClientRect();
+        spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+      }
+    }
+
+    /* Render Single Focused Study Card + Teacher Stage */
+    function renderStudyCard(animateCard = true, animateTeacher = true) {
+      const part = STUDY_PARTS[activePartIdx];
+      const card = part.cards[activeCardIdx];
+      const shell = document.getElementById("study-shell");
+      shell.className = "study-stage-shell " + part.theme;
+
+      document.getElementById("badge-part").textContent = `PART ${part.id} OF ${STUDY_PARTS.length}`;
+      document.getElementById("badge-card-count").textContent = `CARD ${activeCardIdx + 1} OF ${part.cards.length}`;
+      document.getElementById("study-part-heading").textContent = part.title;
+
+      // Update animated spring progress bar
+      const pct = Math.round(((activeCardIdx + 1) / part.cards.length) * 100);
+      document.getElementById("part-progress-fill").style.width = `${pct}%`;
+
+      // Part jump pills
+      document.getElementById("part-pills-bar").innerHTML = STUDY_PARTS.map((p, idx) =>
+        `<button class="part-pill-btn ${idx === activePartIdx ? 'active' : ''}" onclick="jumpToPart(${idx})">Part ${p.id}</button>`
+      ).join("");
+
+      // Build Card Content (either rich HTML or 3D perspective flip card)
+      let bodyContent = card.html || "";
+      if (card.flashcard) {
+        bodyContent = `
+          <div class="flashcard-perspective" onclick="toggleFlashcard(event)">
+            <div class="flashcard-3d ${flashcardFlipped ? 'is-flipped' : ''}" id="active-flashcard-3d">
+              <div class="flashcard-face flashcard-front">
+                <span class="nb-badge badge-cyan" style="align-self:flex-start;">TAP CARD TO REVEAL ANSWER</span>
+                <div class="flashcard-q">${card.flashcard.q}</div>
+                <div class="flashcard-hint">3D Active Recall Card • Click to flip</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="nb-badge badge-lime" style="align-self:flex-start;">✓ MODEL ANSWER</span>
+                <div class="flashcard-q">${card.flashcard.a}</div>
+                <div class="flashcard-hint">Click again to flip back to question</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      const slideCls = animateCard
+        ? (slideDirection === "left" ? "anim-slide-left" : "anim-slide-right")
+        : "";
+
+      const slot = document.getElementById("focus-card-slot");
+      slot.innerHTML = `
+        <article class="focus-card ${card.bgClass} ${slideCls}">
+          <div>
+            <div class="focus-card-header">
+              <h2 class="focus-card-title">${card.title}</h2>
+              <span class="nb-badge ${card.badgeClass}">${card.badge}</span>
+            </div>
+            <div class="focus-card-body" style="margin-top:16px;">${bodyContent}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--muted);padding-top:8px;">
+            <span>Step ${activeCardIdx + 1} of ${part.cards.length} in Part ${part.id}</span>
+            <span>Use ← / → arrow keys</span>
+          </div>
+        </article>`;
+
+      // Apply staggered pop-in animation delays to every <mark class="kw"> pill inside the card
+      slot.querySelectorAll("mark.kw").forEach((el, idx) => {
+        el.style.setProperty("--kw-delay", `${60 + idx * 55}ms`);
+      });
+
+      // Render Teacher Character Stage
+      const tIdx = overrideTeacherIdx !== null ? overrideTeacherIdx : card.teacherIdx;
+      const teacher = TEACHERS[tIdx];
+      document.getElementById("teacher-name").textContent = teacher.name;
+
+      const figureSlot = document.getElementById("teacher-figure-slot");
+      const enterWrap = document.getElementById("teacher-figure-enter");
+      if (animateTeacher && enterWrap) {
+        enterWrap.style.animation = "none";
+        void enterWrap.offsetWidth;
+        enterWrap.style.animation = "";
+      }
+      figureSlot.innerHTML = teacher.svg;
+
+      document.querySelectorAll("#teacher-chips .teacher-chip").forEach((el, i) => {
+        el.classList.toggle("active", i === tIdx);
+      });
+
+      streamSpeechText(card.tip);
+
+      // Render Dots & Prev/Next Buttons
+      document.getElementById("card-dots").innerHTML = part.cards.map((_, i) =>
+        `<button class="card-dot ${i === activeCardIdx ? 'active' : (i < activeCardIdx ? 'done' : '')}" aria-label="Go to card ${i + 1}" onclick="jumpToCard(${i})"></button>`
+      ).join("");
+
+      document.getElementById("btn-prev-card").disabled = (activePartIdx === 0 && activeCardIdx === 0);
+      const isLastOverall = (activePartIdx === STUDY_PARTS.length - 1 && activeCardIdx === part.cards.length - 1);
+      const isLastInPart = (activeCardIdx === part.cards.length - 1);
+      document.getElementById("btn-next-card").textContent = isLastOverall
+        ? "Start Practice Quiz"
+        : (isLastInPart ? `Next: Part ${part.id + 1} →` : "Next Card →");
+    }
+
+    /* =====================================================================
+       5. EXPLORE SUBJECTS VIEW
+       ===================================================================== */
+    function renderSubjects() {
+      document.getElementById("hero-teacher-preview").innerHTML = TEACHERS[3].svg;
+      const query = (document.getElementById("subject-search")?.value || "").trim().toLowerCase();
+
+      const filtered = STUDY_PARTS.filter(p => {
+        if (!query) return true;
+        const blob = (p.title + " " + p.cards.map(c => c.title + " " + (c.html || "")).join(" ")).toLowerCase();
+        return blob.includes(query);
+      });
+
+      const listEl = document.getElementById("subjects-part-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="mini-box card-bg-pink" style="grid-column:1/-1;">No matching study parts found for "<strong>${query}</strong>". Try searching <em>KSAO</em>, <em>MPS</em>, <em>KPI</em>, or <em>FreshBite</em>.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const realIdx = STUDY_PARTS.findIndex(item => item.id === p.id);
+        return `
+          <div class="chapter-chip" onclick="switchTab('study'); jumpToPart(${realIdx});">
+            <span>${p.title}</span>
+            <span class="nb-badge badge-yellow">${p.cards.length} cards</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =====================================================================
+       6. 3-STEP PRACTICE MODE (MCQ, T/F & FILL-IN-THE-BLANK) + SCORE HISTORY
+       ===================================================================== */
+    function renderPractice() {
+      const box = document.getElementById("practice-container");
+      if (quizStep === 1) {
+        box.style.background = "var(--purple-soft)";
+        box.innerHTML = `
+          <span class="nb-badge badge-purple">STEP 1 OF 3 • SELECT PARTS</span>
+          <h2 style="font-size:24px;font-weight:800;margin:12px 0;">Choose Study Parts to Practice</h2>
+          <div style="margin-bottom:14px;">
+            <button class="nb-btn nb-btn-yellow" onclick="selectedParts=[1,2,3,4,5,6];renderPractice();">Select All 6 Parts</button>
+          </div>
+          <div class="chapter-list-grid">
+            ${STUDY_PARTS.map(p => {
+              const checked = selectedParts.includes(p.id);
+              return `<label class="chapter-chip" style="background:${checked ? 'var(--lime-soft)' : 'var(--yellow-soft)'};">
+                <span><input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePartSelect(${p.id})" style="margin-right:8px;transform:scale(1.2);"> ${p.title}</span>
+              </label>`;
+            }).join("")}
+          </div>
+          <button class="nb-btn nb-btn-pink" ${selectedParts.length === 0 ? 'disabled' : ''} onclick="quizStep=2;renderPractice();">Continue to Step 2 →</button>
+        `;
+      } else if (quizStep === 2) {
+        box.style.background = "var(--cyan-soft)";
+        box.innerHTML = `
+          <span class="nb-badge badge-cyan">STEP 2 OF 3 • QUESTION COUNT</span>
+          <h2 style="font-size:24px;font-weight:800;margin:12px 0;">How Many Questions?</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px;">
+            ${[5, 8, 14].map(cnt => `
+              <button class="nb-btn ${quizCount === cnt ? 'nb-btn-yellow' : ''}" onclick="quizCount=${cnt};renderPractice();">
+                ${cnt} Questions ${cnt === 5 ? '(Quick)' : cnt === 8 ? '(Standard)' : '(Full Module)'}
+              </button>
+            `).join("")}
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="nb-btn" onclick="quizStep=1;renderPractice();">← Back</button>
+            <button class="nb-btn nb-btn-lime" onclick="startQuiz()">Launch Practice</button>
+          </div>
+        `;
+      } else if (quizStep === 3) {
+        box.style.background = "var(--yellow-soft)";
+        const q = activeQuiz[quizCursor];
+        const picked = userAnswers[quizCursor];
+        const isAnswered = picked !== undefined;
+
+        let answerAreaHTML = "";
+        if (q.type === "fitb") {
+          const isRight = isAnswered && picked.isCorrect;
+          const inputCls = isAnswered ? (isRight ? "nb-input fitb-correct" : "nb-input fitb-wrong") : "nb-input";
+          answerAreaHTML = `
+            <form onsubmit="event.preventDefault(); submitFitb(event);" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <input type="text" id="fitb-answer-input" class="${inputCls}" style="max-width:380px;" placeholder="Type your answer..." value="${isAnswered ? picked.raw : ''}" ${isAnswered ? 'disabled' : ''} autocomplete="off" />
+              ${!isAnswered ? `<button type="submit" class="nb-btn nb-btn-cyan">Check Answer</button>` : ''}
+            </form>
+          `;
+        } else {
+          answerAreaHTML = q.opts.map((opt, idx) => {
+            let cls = "quiz-option";
+            if (isAnswered) {
+              if (idx === q.ans) cls += " correct";
+              else if (idx === picked.idx) cls += " wrong";
+            }
+            return `<button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${idx}, event)"><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</button>`;
+          }).join("");
+        }
+
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <span class="nb-badge badge-yellow">QUESTION ${quizCursor + 1} OF ${activeQuiz.length}</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="nb-badge badge-cyan">${q.type === 'fitb' ? 'FILL IN THE BLANK' : q.type === 'tf' ? 'TRUE / FALSE' : 'MULTIPLE CHOICE'}</span>
+              <span class="nb-badge badge-purple">PART ${q.part}</span>
+            </div>
+          </div>
+          <h2 style="font-size:20px;font-weight:800;margin-bottom:18px;">${q.q}</h2>
+          <div>${answerAreaHTML}</div>
+          ${isAnswered ? `
+            <div class="mini-box ${picked.isCorrect ? 'card-bg-lime' : 'card-bg-pink'}" style="margin:14px 0;opacity:1;">
+              <strong>${picked.isCorrect ? '✓ Spot On!' : `✗ Correct Answer: ${q.type === 'fitb' ? q.displayAns : q.opts[q.ans]}`}</strong><br/>
+              <span style="font-weight:600;">${q.exp}</span>
+            </div>
+          ` : ''}
+          <div style="display:flex;justify-content:space-between;margin-top:18px;flex-wrap:wrap;gap:10px;">
+            <button class="nb-btn" onclick="quizStep=1;renderPractice();">Quit</button>
+            <button class="nb-btn nb-btn-pink" ${!isAnswered ? 'disabled' : ''} onclick="advanceQuiz()">
+              ${quizCursor === activeQuiz.length - 1 ? 'Finish & View Score' : 'Next Question →'}
+            </button>
+          </div>
+        `;
+
+        if (q.type === "fitb" && !isAnswered) {
+          const inp = document.getElementById("fitb-answer-input");
+          if (inp) inp.focus();
+        }
+      } else {
+        box.style.background = "var(--lime-soft)";
+        const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+        const pct = Math.round((correctCount / activeQuiz.length) * 100);
+        box.innerHTML = `
+          <span class="nb-badge badge-lime">PRACTICE COMPLETE</span>
+          <h2 style="font-size:30px;font-weight:800;margin:12px 0;">You Scored ${correctCount} / ${activeQuiz.length} (<span id="animated-score-pct">0</span>%)</h2>
+          <p style="font-weight:600;margin-bottom:20px;">Your attempt has been saved to Score History.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="nb-btn nb-btn-yellow" onclick="quizStep=1;renderPractice();">Practice Again</button>
+            <button class="nb-btn nb-btn-cyan" onclick="switchTab('study')">Back to Study Cards</button>
+            <button class="nb-btn nb-btn-purple" onclick="switchTab('history')">View Score History</button>
+          </div>
+        `;
+        animateCounter("animated-score-pct", pct);
+        if (pct >= 70) {
+          const rect = box.getBoundingClientRect();
+          spawnSparkleBurst(rect.left + rect.width / 2, rect.top + 90, 22);
+        }
+      }
+    }
+
+    function animateCounter(elId, targetPct) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      let current = 0;
+      const step = Math.max(1, Math.ceil(targetPct / 24));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= targetPct) {
+          el.textContent = targetPct;
+          clearInterval(timer);
+        } else {
+          el.textContent = current;
+        }
+      }, 22);
+    }
+
+    function togglePartSelect(id) {
+      if (selectedParts.includes(id)) selectedParts = selectedParts.filter(x => x !== id);
+      else selectedParts.push(id);
+      renderPractice();
+    }
+
+    function startQuiz() {
+      const pool = QUESTIONS.filter(q => selectedParts.includes(q.part));
+      activeQuiz = pool.slice(0, Math.min(quizCount, pool.length));
+      quizCursor = 0;
+      userAnswers = [];
+      quizStep = 3;
+      renderPractice();
+    }
+
+    function answerQuiz(idx, ev) {
+      if (userAnswers[quizCursor] !== undefined) return;
+      const q = activeQuiz[quizCursor];
+      const isCorrect = idx === q.ans;
+      userAnswers[quizCursor] = { idx, isCorrect };
+      renderPractice();
+      if (isCorrect && ev) {
+        const rect = ev.currentTarget.getBoundingClientRect();
+        spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+      }
+    }
+
+    function submitFitb(ev) {
+      if (userAnswers[quizCursor] !== undefined) return;
+      const inp = document.getElementById("fitb-answer-input");
+      const raw = (inp?.value || "").trim();
+      if (!raw) return;
+      const q = activeQuiz[quizCursor];
+      const norm = raw.toLowerCase().replace(/\s+/g, "");
+      const isCorrect = q.accept.some(a => a.toLowerCase().replace(/\s+/g, "") === norm);
+      userAnswers[quizCursor] = { raw, isCorrect };
+      renderPractice();
+      if (isCorrect && ev) {
+        const rect = ev.currentTarget.getBoundingClientRect();
+        spawnSparkleBurst(rect.left + 160, rect.top + 20, 14);
+      }
+    }
+
+    function advanceQuiz() {
+      if (quizCursor < activeQuiz.length - 1) {
+        quizCursor++;
+        renderPractice();
+      } else {
+        const correctCount = userAnswers.filter(a => a && a.isCorrect).length;
+        const pct = Math.round((correctCount / activeQuiz.length) * 100);
+        const now = new Date();
+        const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        scoreHistory.unshift({
+          date: stamp,
+          parts: selectedParts.length === 6 ? "All 6 Parts" : "Parts " + [...selectedParts].sort().join(", "),
+          score: `${correctCount} / ${activeQuiz.length} (${pct}%)`,
+          badge: pct >= 75 ? "badge-lime" : "badge-yellow"
+        });
+        saveHistorySafe(scoreHistory);
+        quizStep = 4;
+        renderPractice();
+      }
+    }
+
+    function renderHistory() {
+      const box = document.getElementById("history-container");
+      box.style.background = "var(--purple-soft)";
+      box.innerHTML = `
+        <span class="nb-badge badge-yellow">PERFORMANCE LOG</span>
+        <h2 style="font-size:24px;font-weight:800;margin:12px 0 18px;">Practice Score History</h2>
+        <div class="nb-table-wrap"><table class="nb-table">
+          <thead><tr><th>Timestamp</th><th>Covered Scope</th><th>Score</th></tr></thead>
+          <tbody>
+            ${scoreHistory.map(row => `
+              <tr>
+                <td>${row.date}</td>
+                <td>${row.parts}</td>
+                <td><span class="nb-badge ${row.badge}">${row.score}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table></div>
+      `;
+    }
+
+    // Keyboard shortcuts (ignore when typing in an input)
+    document.addEventListener("keydown", e => {
+      if (currentTab !== "study") return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight") nextCard();
+      if (e.key === "ArrowLeft") prevCard();
+    });
+
+    // Initial render
+    renderStudyCard(true, true);
+  </script>
+<script>(function(){const root=document.documentElement;const media=window.matchMedia('(prefers-color-scheme: dark)');const buttons=[...document.querySelectorAll('[data-theme-toggle]')];let saved=null;try{saved=localStorage.getItem('cognoscenti-ui-theme')}catch(e){}let preference=!!saved;function apply(theme,persist){root.dataset.theme=theme;buttons.forEach(button=>{const dark=theme==='dark';button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');const icon=button.querySelector('[data-theme-icon]');const label=button.querySelector('[data-theme-label]');if(icon)icon.textContent=dark?'☼':'☾';if(label)label.textContent=dark?'Light mode':'Dark mode'});if(persist){preference=true;try{localStorage.setItem('cognoscenti-ui-theme',theme)}catch(e){}}}apply(saved==='dark'||saved==='light'?saved:(media.matches?'dark':'light'),false);buttons.forEach(button=>button.addEventListener('click',()=>apply(root.dataset.theme==='dark'?'light':'dark',true)));const sync=event=>{if(!preference)apply(event.matches?'dark':'light',false)};if(media.addEventListener)media.addEventListener('change',sync);else if(media.addListener)media.addListener(sync)})();</script>
+</body>
+</html>

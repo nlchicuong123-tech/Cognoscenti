@@ -1,0 +1,3873 @@
+
+
+
+HTML icon
+cognoscenti-job-analysis
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognoscenti — Subject → Lesson → Parts (Job Analysis)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #F472B6;
+      --pink-soft: #FCE8F1;
+      --white: #FFFFFF;
+      --black: #020202;
+      --lime: #BEF264;
+      --lime-soft: #EFF9DF;
+      --yellow: #FDE047;
+      --yellow-soft: #FEF7DC;
+      --purple: #C084FC;
+      --purple-soft: #EDE9FE;
+      --muted: #52525B;
+      --surface-alt: #F8F8FA;
+
+      --border: 1.5px solid #020202;
+      --border-thick: 2px solid #020202;
+      --shadow-sm: 2px 3px 0px #020202;
+      --shadow-md: 4px 5px 0px #020202;
+      --shadow-lg: 6px 8px 0px #020202;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 9999px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family:var(--gallery-font), -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--gallery-text);
+      background:var(--gallery-surface);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .hatch-strip {
+      background: repeating-linear-gradient(
+        -45deg,
+        #020202,
+        #020202 2px,
+        #FFFFFF 2px,
+        #FFFFFF 7px
+      );
+    }
+
+    /* =====================================================================
+       KEYFRAME MOTION CHOREOGRAPHY
+       ===================================================================== */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes emblemPop {
+      0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes bannerUnfold {
+      0% {
+        transform: scaleX(0.14) scaleY(0.92);
+        opacity: 0;
+      }
+      45% {
+        opacity: 1;
+      }
+      100% {
+        transform: scaleX(1) scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes cardSpringIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes stickerSlap {
+      0% {
+        opacity: 0;
+        transform: scale(1.85) rotate(-18deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(0.92) rotate(-4deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-6deg);
+      }
+    }
+
+    @keyframes btnPillGrow {
+      0% {
+        opacity: 0;
+        transform: scale(0.68);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes starBurstIn {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-65deg);
+      }
+      75% {
+        opacity: 1;
+        transform: scale(1.18) rotate(10deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes textWipeIn {
+      0% {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0.2;
+      }
+      100% {
+        clip-path: inset(0 0% 0 0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pencilWiggle {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(-9deg); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.18) rotate(14deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .anim-bob { animation: floatBob 3.2s ease-in-out infinite; }
+    .anim-pencil { transform-origin: 135px 150px; animation: pencilWiggle 2.4s ease-in-out infinite; }
+    .anim-star { transform-box: fill-box; transform-origin: center; animation: starPulse 2.5s ease-in-out infinite; }
+    .anim-eye { transform-box: fill-box; transform-origin: center; animation: eyeBlink 4s infinite; }
+
+    /* ================= SPLASH LOADING SCREEN ================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background:var(--gallery-surface);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color:var(--gallery-text);
+    }
+
+    .loader-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--pink);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      animation: emblemPop 0.5s var(--spring) forwards;
+    }
+
+    .loader-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.15em;
+      background: var(--pink);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blinkCursor 0.65s infinite;
+    }
+
+    .loader-bar-track {
+      width: 220px;
+      height: 10px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background:var(--gallery-surface);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.08s linear;
+    }
+
+    /* ================= DECORATIVE TOP RIBBON ================= */
+    .corner-ribbon-wrap {
+      position: fixed;
+      top: -20px;
+      right: -60px;
+      width: 500px;
+      height: 360px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    /* ================= SHARED UI ELEMENTS ================= */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color:var(--gallery-text);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--pink);
+      border: var(--border);
+      box-shadow: 2px 2px 0 #020202;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .brand:hover .brand-icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s var(--spring), box-shadow 0.16s ease, background 0.14s ease;
+      box-shadow: var(--shadow-sm);
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 5px 0px #020202;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0px #020202;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .btn-pink:hover:not(:disabled) {
+      background: #d85189;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color:var(--gallery-text);
+    }
+
+    .btn-lime:hover:not(:disabled) {
+      background: #84be28;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color:var(--gallery-text);
+    }
+
+    .btn-black {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 7px 15px;
+      font-size: 0.78rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+    }
+
+    .sticker-badge {
+      background: var(--black);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 16px;
+      border-radius: 6px;
+      transform: rotate(-6deg);
+      display: inline-block;
+      box-shadow: 3px 3px 0 rgba(2, 2, 2, 0.18);
+      position: relative;
+      opacity: 0;
+      animation: stickerSlap 0.52s var(--spring) 0.42s forwards;
+    }
+
+    .sticker-badge::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      border-radius: 4px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .circular-badge {
+      width: 84px;
+      height: 84px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+
+    .circular-badge svg.ring-text {
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    .circular-badge .badge-center {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+    }
+
+    /* ================= STEP-BY-STEP JOURNEY STEPPER BAR ================= */
+    .journey-stepper-wrap {
+      padding: 18px 0 4px;
+    }
+
+    .journey-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+    }
+
+    .journey-steps-track {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .journey-step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background:var(--gallery-surface);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--spring);
+    }
+
+    .journey-step-chip:hover:not(:disabled) {
+      color:var(--gallery-text);
+      transform: translateY(-1px);
+    }
+
+    .journey-step-chip:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .journey-step-chip.done {
+      background: var(--lime-soft);
+      color:var(--gallery-text);
+    }
+
+    .journey-step-chip.current {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .journey-step-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color:var(--gallery-text);
+      border: 1.5px solid #020202;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .journey-step-chip.current .journey-step-badge {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .journey-step-chip.done .journey-step-badge {
+      background: var(--lime);
+      color:var(--gallery-text);
+    }
+
+    .journey-arrow {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ================= VIEW 1: LOGIN PAGE ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 0 32px;
+    }
+
+    .login-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .login-card-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background:var(--gallery-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-width: 980px;
+      margin: 26px auto;
+      width: 100%;
+      opacity: 0;
+      animation: cardSpringIn 0.6s var(--spring) 0.1s forwards;
+    }
+
+    .login-form-side {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      margin-bottom: 22px;
+      align-self: flex-start;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .auth-tab.active {
+      background: var(--pink);
+      color: var(--white);
+      box-shadow: 1px 2px 0 #020202;
+    }
+
+    .login-title {
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      animation: textWipeIn 0.7s ease 0.25s both;
+    }
+
+    .login-title span {
+      background: var(--lime);
+      padding: 1px 11px;
+      border-radius: 8px;
+      border: var(--border);
+      display: inline-block;
+    }
+
+    .login-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 11px 16px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+      color:var(--gallery-text);
+      background:var(--gallery-surface);
+      outline: none;
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      box-shadow: 3px 3px 0px var(--pink);
+      transform: translate(-1px, -1px);
+    }
+
+    .form-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 18px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--pink);
+      width: 15px;
+      height: 15px;
+    }
+
+    .divider-text {
+      text-align: center;
+      position: relative;
+      margin: 18px 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .divider-text::before, .divider-text::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 34%;
+      height: 1.5px;
+      background: #E4E4E7;
+    }
+
+    .divider-text::before { left: 0; }
+    .divider-text::after { right: 0; }
+
+    .login-art-side {
+      background-color: var(--pink);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-left: var(--border-thick);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .login-art-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .login-quote-card {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 13px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.55s forwards;
+    }
+
+    /* ================= SHARED APP NAVBAR ================= */
+    .app-header {
+      padding: 16px 0;
+      border-bottom: var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill-btn {
+      background: transparent;
+      border: 1.5px solid transparent;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s var(--spring);
+    }
+
+    .nav-pill-btn:hover {
+      color:var(--gallery-text);
+      background: var(--surface-alt);
+    }
+
+    .nav-pill-btn.active {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border-color:var(--gallery-text);
+      box-shadow: 2px 2px 0 #020202;
+      transform: translateY(-1px);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--lime-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+    }
+
+    /* ================= VIEW 2 & 3: SUBJECTS INDEX & LESSONS INDEX ================= */
+    .index-hero {
+      padding: 18px 0 12px;
+    }
+
+    .index-banner {
+      background: var(--pink);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 30px 34px;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center center;
+      animation: bannerUnfold 0.62s var(--spring) forwards;
+    }
+
+    .index-banner.subject-detail-banner {
+      background: var(--purple);
+    }
+
+    .banner-corner-star {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 4;
+      opacity: 0;
+      animation: starBurstIn 0.55s var(--spring) 0.45s forwards;
+    }
+
+    .index-banner h1 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 10px;
+      animation: textWipeIn 0.65s ease 0.28s both;
+    }
+
+    .index-banner h1 mark {
+      background: var(--lime);
+      color:var(--gallery-text);
+      padding: 1px 11px;
+      border-radius: 8px;
+      border: var(--border);
+    }
+
+    .index-banner p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 18px;
+      max-width: 500px;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.36s forwards;
+    }
+
+    .hero-search-bar {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 5px 5px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      max-width: 500px;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.44s forwards;
+    }
+
+    .hero-search-bar svg.search-icon {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .hero-search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color:var(--gallery-text);
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-clear-btn {
+      display: none;
+      border: none;
+      background: var(--surface-alt);
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn.visible {
+      display: grid;
+    }
+
+    .hero-search-bar button[type="submit"] {
+      animation: btnPillGrow 0.45s var(--spring) 0.55s both;
+    }
+
+    .hero-mini-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: cardSpringIn 0.5s var(--spring) 0.52s forwards;
+    }
+
+    .hero-stat-pill {
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .hero-char2-card {
+      background-color: var(--yellow);
+      background-image:
+        linear-gradient(to right, rgba(2, 2, 2, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 2, 2, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      aspect-ratio: 1.08 / 1;
+      max-width: 340px;
+      width: 100%;
+      margin-left: auto;
+      position: relative;
+      opacity: 0;
+      animation: cardSpringIn 0.6s var(--spring) 0.35s forwards;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 26px 0 18px;
+    }
+
+    .block-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background:var(--gallery-surface);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s var(--spring);
+    }
+
+    .filter-pill.active {
+      background: var(--black);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      padding-bottom: 64px;
+    }
+
+    .subjects-grid.two-col-subjects {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subject-card {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: cardSpringIn 0.55s var(--spring) forwards;
+      transition: transform 0.18s var(--spring), box-shadow 0.18s ease;
+    }
+
+    .subject-card:nth-child(1) { animation-delay: 0.06s; }
+    .subject-card:nth-child(2) { animation-delay: 0.12s; }
+    .subject-card:nth-child(3) { animation-delay: 0.18s; }
+    .subject-card:nth-child(4) { animation-delay: 0.24s; }
+    .subject-card:nth-child(5) { animation-delay: 0.30s; }
+    .subject-card:nth-child(6) { animation-delay: 0.36s; }
+    .subject-card:nth-child(7) { animation-delay: 0.42s; }
+    .subject-card:nth-child(8) { animation-delay: 0.48s; }
+
+    .subject-card:not(.lesson-locked):hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 8px 0px #020202;
+    }
+
+    .subject-card.lesson-locked {
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    .subject-card.future-subject-card {
+      border-style: dashed;
+      background: var(--surface-alt);
+    }
+
+    .subject-card.lesson-locked .subject-banner {
+      opacity: 0.78;
+    }
+
+    .subject-banner {
+      padding: 16px 20px;
+      border-bottom: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(to right, rgba(2, 2, 2, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 2, 2, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .subject-emoji-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background:var(--gallery-surface);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .subject-card:not(.lesson-locked):hover .subject-emoji-box {
+      transform: scale(1.12) rotate(6deg);
+    }
+
+    .subject-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .subject-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .subject-topics {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #F4F4F5;
+      border: 1.5px solid #020202;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .subject-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .subject-actions.single-action {
+      grid-template-columns: 1fr;
+    }
+
+    .subject-actions .btn {
+      animation: btnPillGrow 0.45s var(--spring) 0.3s both;
+      padding: 8px 12px;
+    }
+
+    .empty-search-state {
+      grid-column: 1 / -1;
+      background: var(--surface-alt);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: var(--black);
+      color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 12px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast-banner.show {
+      display: inline-flex;
+      animation: cardSpringIn 0.32s var(--spring) forwards;
+    }
+
+    /* ================= VIEW 4: 2-MODE LESSON PARTS WORKSPACE ================= */
+    .workspace-container {
+      max-width: 920px;
+      margin: 18px auto 72px;
+    }
+
+    .workspace-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mode-switcher-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: var(--border-thick);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
+      gap: 4px;
+    }
+
+    .mode-step-btn {
+      border: 1.5px solid transparent;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s var(--spring);
+    }
+
+    .mode-step-btn:hover {
+      color:var(--gallery-text);
+    }
+
+    .mode-step-btn.active-study {
+      background: var(--lime);
+      color:var(--gallery-text);
+      border-color:var(--gallery-text);
+      box-shadow: 2px 2px 0 #020202;
+    }
+
+    .mode-step-btn.active-practice {
+      background: var(--pink);
+      color: var(--white);
+      border-color:var(--gallery-text);
+      box-shadow: 2px 2px 0 #020202;
+    }
+
+    .mode-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background:var(--gallery-surface);
+      color:var(--gallery-text);
+      border: 1.5px solid #020202;
+      font-size: 0.7rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .workspace-box {
+      background:var(--gallery-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 34px 38px;
+      animation: cardSpringIn 0.45s var(--spring) forwards;
+    }
+
+    /* Study Guide Header */
+    .study-header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid #E4E4E7;
+      margin-bottom: 20px;
+    }
+
+    /* Multi-Part Chapter Tabs for Long Content */
+    .chapter-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .chapter-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background:var(--gallery-surface);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--spring);
+    }
+
+    .chapter-tab-btn:hover {
+      color:var(--gallery-text);
+      transform: translateY(-1px);
+    }
+
+    .chapter-tab-btn.active {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .chapter-tab-btn.completed:not(.active) {
+      background: var(--lime-soft);
+      color:var(--gallery-text);
+    }
+
+    /* Long-Form Reading Article Container */
+    .longform-article {
+      background:var(--gallery-surface);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .article-chapter-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .article-prose {
+      font-size: 0.94rem;
+      line-height: 1.74;
+      color: #18181B;
+      max-width: 72ch;
+    }
+
+    .article-prose p {
+      margin-bottom: 14px;
+    }
+
+    .article-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-bullets {
+      margin: 14px 0 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.91rem;
+      line-height: 1.65;
+    }
+
+    .article-bullets li strong {
+      color:var(--gallery-text);
+    }
+
+    /* Formula / Framework Callout */
+    .reference-callout {
+      margin: 16px 0;
+      padding: 15px 18px;
+      background: var(--yellow-soft);
+      border: var(--border);
+      border-left: 5px solid var(--black);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+
+    .reference-callout-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .reference-callout code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color:var(--gallery-text);
+      white-space: pre-wrap;
+    }
+
+    /* Expandable Deep-Dive Drawer */
+    .deepdive-toggle {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: var(--border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .deepdive-toggle:hover {
+      background: var(--pink-soft);
+    }
+
+    .deepdive-drawer {
+      display: none;
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      background: var(--surface-alt);
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+
+    .deepdive-drawer.open {
+      display: block;
+      animation: cardSpringIn 0.28s var(--spring) forwards;
+    }
+
+    /* Key Concepts Summary Cards */
+    .study-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .study-note-card {
+      background: var(--surface-alt);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      animation: cardSpringIn 0.42s var(--spring) forwards;
+    }
+
+    .study-note-card:nth-child(1) { animation-delay: 0.06s; background: var(--lime-soft); }
+    .study-note-card:nth-child(2) { animation-delay: 0.14s; background: var(--yellow-soft); }
+    .study-note-card:nth-child(3) { animation-delay: 0.22s; background: var(--pink-soft); }
+
+    .study-note-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .study-note-card p {
+      font-size: 0.79rem;
+      color:var(--gallery-text);
+      line-height: 1.48;
+    }
+
+    /* Flashcards inside Study Mode */
+    .flashcard-stage {
+      margin: 14px 0 18px;
+      perspective: 1000px;
+    }
+
+    .flashcard {
+      min-height: 210px;
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      background: var(--lime-soft);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.35s var(--spring);
+    }
+
+    .flashcard.flipped {
+      background: var(--pink-soft);
+      transform: rotateY(6deg) scale(1.01);
+    }
+
+    .flashcard:hover {
+      transform: translateY(-3px);
+    }
+
+    .study-cta-footer {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1.5px solid #E4E4E7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Practice Mode */
+    .quiz-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #E4E4E7;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question-map {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .q-map-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: var(--border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+    }
+
+    .q-map-pill.current {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .q-map-pill.done-ok {
+      background: var(--lime);
+      color:var(--gallery-text);
+    }
+
+    .q-map-pill.done-bad {
+      background: #FCA5A5;
+      color:var(--gallery-text);
+    }
+
+    .quiz-question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      animation: textWipeIn 0.4s ease both;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background:var(--gallery-surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      animation: cardSpringIn 0.38s var(--spring) forwards;
+      transition: transform 0.14s var(--spring), background 0.15s;
+    }
+
+    .option-btn:nth-child(1) { animation-delay: 0.05s; }
+    .option-btn:nth-child(2) { animation-delay: 0.11s; }
+    .option-btn:nth-child(3) { animation-delay: 0.17s; }
+    .option-btn:nth-child(4) { animation-delay: 0.23s; }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--pink-soft);
+      transform: translate(-2px, -2px);
+    }
+
+    .option-btn.correct {
+      background: var(--lime-soft);
+      border-color:var(--gallery-text);
+    }
+
+    .option-btn.wrong {
+      background: #FEE2E2;
+      border-color:var(--gallery-text);
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: var(--border);
+      background: var(--yellow-soft);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      background: var(--yellow-soft);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+      animation: cardSpringIn 0.35s var(--spring) forwards;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.84rem;
+    }
+
+    .results-table th, .results-table td {
+      padding: 12px 14px;
+      border-bottom: 1.5px solid #E4E4E7;
+      text-align: left;
+    }
+
+    .results-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 920px) {
+      .login-card-grid,
+      .index-banner {
+        grid-template-columns: 1fr;
+      }
+      .login-art-side {
+        border-left: none;
+        border-top: var(--border-thick);
+      }
+      .hero-char2-card {
+        margin: 0 auto;
+      }
+      .subjects-grid,
+      .subjects-grid.two-col-subjects,
+      .study-notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .subjects-grid,
+      .subjects-grid.two-col-subjects,
+      .study-notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .login-form-side,
+      .workspace-box {
+        padding: 26px 20px;
+      }
+      .longform-article {
+        padding: 20px 18px;
+      }
+      .nav-pills {
+        display: none;
+      }
+    }
+  
+    /* Neo-Brutalism UI Gallery design tokens and theme */
+    :root {
+      color-scheme: light;
+      --gallery-font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --gallery-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --gallery-bg: oklch(96.2% .059 95.617);
+      --gallery-surface: #FFFFFF;
+      --gallery-surface-alt: #FEF7DC;
+      --gallery-raised: #FFFFFF;
+      --gallery-text: #000000;
+      --gallery-muted: #404040;
+      --gallery-outline: #000000;
+      --gallery-shadow: #000000;
+      --gallery-focus: #0891B2;
+      --gallery-yellow: #FDE047;
+      --gallery-pink: #F472B6;
+      --gallery-purple: #C084FC;
+      --gallery-cyan: #22D3EE;
+      --gallery-lime: #BEF264;
+      --gallery-red: #F87171;
+      --gallery-green: #4ADE80;
+      --pink: var(--gallery-pink);
+      --pink-soft: #FCE8F1;
+      --yellow: var(--gallery-yellow);
+      --yellow-soft: #FEF7DC;
+      --ribbon-yellow: #FEF7DC;
+      --purple: var(--gallery-purple);
+      --purple-soft: #F3E8FF;
+      --cyan: var(--gallery-cyan);
+      --cyan-soft: #CFFAFE;
+      --lime: var(--gallery-lime);
+      --lime-soft: #ECFCCB;
+      --red-soft: #FEE2E2;
+      --muted: var(--gallery-muted);
+      --bg-grid: var(--gallery-bg);
+      --grid-line: transparent;
+      --surface-alt: var(--gallery-surface-alt);
+      --border: 4px solid var(--gallery-outline);
+      --border-thick: 4px solid var(--gallery-outline);
+      --shadow-sm: 4px 4px 0 var(--gallery-shadow);
+      --shadow-md: 6px 6px 0 var(--gallery-shadow);
+      --shadow-lg: 8px 8px 0 var(--gallery-shadow);
+      --radius-sm: 0;
+      --radius-md: 0;
+      --radius-lg: 0;
+      --radius-pill: 0;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --gallery-bg: #581C87;
+      --gallery-surface: #111827;
+      --gallery-surface-alt: #1F2937;
+      --gallery-raised: #1F2937;
+      --gallery-text: #F9FAFB;
+      --gallery-muted: #D1D5DB;
+      --gallery-outline: #000000;
+      --gallery-shadow: #000000;
+      --gallery-focus: #22D3EE;
+      --gallery-yellow: #FBBF24;
+      --gallery-pink: #F472B6;
+      --gallery-purple: #A78BFA;
+      --gallery-cyan: #06B6D4;
+      --gallery-lime: #A3E635;
+      --gallery-red: #F87171;
+      --gallery-green: #22C55E;
+      --pink: var(--gallery-pink);
+      --pink-soft: #3B2433;
+      --yellow: var(--gallery-yellow);
+      --yellow-soft: #40351E;
+      --ribbon-yellow: #30263A;
+      --purple: var(--gallery-purple);
+      --purple-soft: #302544;
+      --cyan: var(--gallery-cyan);
+      --cyan-soft: #153642;
+      --lime: var(--gallery-lime);
+      --lime-soft: #29391F;
+      --red-soft: #4A2029;
+      --muted: var(--gallery-muted);
+      --bg-grid: var(--gallery-bg);
+      --grid-line: #4B5563;
+      --surface-alt: var(--gallery-surface-alt);
+      --border: 4px solid var(--gallery-outline);
+      --border-thick: 4px solid var(--gallery-outline);
+      --shadow-sm: 4px 4px 0 var(--gallery-shadow);
+      --shadow-md: 6px 6px 0 var(--gallery-shadow);
+      --shadow-lg: 8px 8px 0 var(--gallery-shadow);
+    }
+
+    html { background: var(--gallery-bg); color-scheme: light; }
+    :root[data-theme="dark"] html { color-scheme: dark; }
+    body {
+      color: var(--gallery-text);
+      background-color: var(--gallery-bg) !important;
+      background-image: none !important;
+      animation: none !important;
+      font-family: var(--gallery-font), sans-serif;
+    }
+    button, input, select, textarea { font-family: var(--gallery-font), sans-serif; }
+    h1, h2, h3, h4, h5, h6, .brand-title, .subject-title, .focus-card-title { font-weight: 900; }
+    .app-header, .navbar {
+      background: var(--gallery-surface) !important;
+      border-bottom: 4px solid var(--gallery-outline) !important;
+      box-shadow: 0 4px 0 var(--gallery-shadow);
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn) {
+      border: 4px solid var(--gallery-outline) !important;
+      border-radius: 0 !important;
+      box-shadow: 4px 4px 0 var(--gallery-shadow) !important;
+      font-family: var(--gallery-font), sans-serif;
+      font-weight: 700;
+      transition: transform 120ms var(--spring), box-shadow 120ms var(--spring), background-color 120ms ease;
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn):hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--gallery-shadow) !important;
+    }
+    :is(.btn, .auth-tab, .filter-pill, .nav-pill-btn, .mode-step-btn, .chapter-tab-btn, .option-btn,
+      .nb-btn, .nav-tab, .part-pill-btn, .teacher-chip, .chapter-chip, .quiz-option, .card-dot,
+      .theme-toggle, .search-clear-btn):active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--gallery-shadow) !important;
+    }
+    :is(.pill-tag, .nb-badge, .sticker-badge, .badge) {
+      border: 4px solid var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+      font-family: var(--gallery-font), sans-serif;
+      letter-spacing: 0;
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .teacher-stage,
+      .hero-banner, .wizard-box, .nb-table-wrap, .mini-box, .flashcard-face,
+      .login-form-side, .login-art-side, .subject-card-body, .subject-card-top,
+      .speech-bubble, .study-note-card, .results-panel) {
+      border-color: var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .wizard-box,
+      .nb-table-wrap, .mini-box, .flashcard-face, .login-form-side, .login-art-side,
+      .subject-card-body, .study-note-card, .results-panel) {
+      background-color: var(--gallery-surface);
+      color: var(--gallery-text);
+    }
+    :is(.subject-card, .workspace-box, .study-stage-shell, .focus-card, .teacher-stage,
+      .hero-banner, .wizard-box, .nb-table-wrap, .mini-box, .flashcard-face,
+      .login-form-side, .login-art-side, .subject-card-body, .study-note-card, .results-panel) {
+      border-width: 4px;
+    }
+    :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-input, .nb-input) {
+      color: var(--gallery-text);
+      background: var(--gallery-surface);
+      border: 4px solid var(--gallery-outline);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--gallery-shadow);
+    }
+    :is(.btn-pink, .btn-lime, .btn-yellow, .btn-purple, .btn-cyan, .badge-yellow, .badge-lime,
+      .badge-pink, .badge-purple, .badge-cyan, .nb-btn-pink, .nb-btn-lime, .nb-btn-yellow,
+      .nb-btn-purple, .nb-btn-cyan, .nav-pill-btn.active, .nav-tab.active, .filter-pill.active, .auth-tab.active, .mode-step-btn.active-study, .mode-step-btn.active-practice, .teacher-chip.active, .hero-left, .hero-left *, [style*="var(--pink)"],
+      [style*="var(--yellow)"], [style*="var(--lime)"], [style*="var(--purple)"], [style*="var(--cyan)"]) {
+      color: #000000 !important;
+    }
+    :is(.btn-pink, .btn-lime, .btn-yellow, .btn-purple, .btn-cyan, .nav-pill-btn.active,
+      .nav-tab.active, .mode-step-btn.active-study, .mode-step-btn.active-practice,
+      .nb-btn-pink, .nb-btn-lime, .nb-btn-yellow, .nb-btn-purple, .nb-btn-cyan) {
+      border-color: var(--gallery-outline);
+    }
+    .brand-icon { border: 4px solid var(--gallery-outline); border-radius: 0; box-shadow: 4px 4px 0 var(--gallery-shadow); }
+    .brand-title, .brand-sub, .user-chip, .user-display-name { color: var(--gallery-text); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
+      color: #000;
+      background: var(--gallery-yellow);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    :where(button, a[href], input, select, textarea, [role="button"]):focus-visible {
+      outline: 3px solid var(--gallery-focus);
+      outline-offset: 3px;
+      position: relative;
+      z-index: 5;
+    }
+    .corner-ribbon-wrap, .bg-deco-layer { display: none !important; }
+    * { animation-iteration-count: 1; }
+    @media (hover: none) {
+      button:hover:not(:disabled) { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+</style>
+<script>try{const t=localStorage.getItem('cognoscenti-ui-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}</script>
+</head>
+<body>
+
+  <!-- =====================================================================
+       SPLASH PRELOADER
+       ===================================================================== -->
+  <div id="preloader">
+    <div class="loader-row">
+      <div class="loader-emblem">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div><span id="loader-text"></span><span class="loader-cursor" id="loader-cursor"></span></div>
+    </div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Decorative Top-Right Curved Marquee Ribbon -->
+  <div class="corner-ribbon-wrap" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 520 380" fill="none">
+      <defs>
+        <path id="ribbonCurve" d="M -20,-10 C 140,85 330,105 425,210 C 485,275 495,340 530,395" />
+      </defs>
+      <use href="#ribbonCurve" stroke="#F4F4F5" stroke-width="34" stroke-linecap="round"/>
+      <use href="#ribbonCurve" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round"/>
+      <text fill="#71717A" font-size="11.5" font-weight="700" letter-spacing="1.2">
+        <textPath id="ribbon-textpath" href="#ribbonCurve" startOffset="0%">
+          Cognoscenti &nbsp;&nbsp; 1. Subject (JA) &nbsp;&nbsp; 2. Lessons (1–8) &nbsp;&nbsp; 3. Parts (1–6) &nbsp;&nbsp; Study &amp; Practice &nbsp;&nbsp; Cognoscenti
+        </textPath>
+      </text>
+    </svg>
+  </div>
+
+  <!-- Toast Notice for Upcoming Lessons / Subjects -->
+  <div class="toast-banner" id="locked-toast">
+    <span style="color:var(--yellow);">🔒</span>
+    <span id="locked-toast-text">Lesson 2 is Coming Soon — Lesson 1 is available now!</span>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: LOGIN / REGISTER PAGE
+       ===================================================================== -->
+  <main id="view-login" class="view-section active">
+    <div class="container login-wrapper">
+      <div class="login-topbar">
+        <div class="brand" onclick="replayPreloader()">
+          <span class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+              <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Cognoscenti
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-sm" onclick="replayPreloader()">
+            ↻ Replay Loader
+          </button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button><button type="button" class="btn btn-sm btn-lime" id="demo-login-top">
+            Instant Demo Login →
+          </button>
+        </div>
+      </div>
+
+      <div class="login-card-grid">
+        <div class="login-form-side">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-auth="login">Sign In</button>
+            <button type="button" class="auth-tab" data-auth="register">Create Account</button>
+          </div>
+
+          <h1 class="login-title" id="auth-heading">
+            Welcome to <span>Cognoscenti</span>
+          </h1>
+          <p class="login-subtitle" id="auth-subtext">
+            Navigate step by step: choose your <strong>Subject (Job Analysis)</strong>, select a <strong>Lesson (1–8)</strong>, and master every <strong>Part</strong>.
+          </p>
+
+          <form id="login-form">
+            <div class="form-group" id="name-field-group" style="display:none;">
+              <label class="form-label" for="auth-name">Full Name</label>
+              <input class="form-input" type="text" id="auth-name" placeholder="Alex Rivera" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="auth-email">Email Address</label>
+              <input class="form-input" type="email" id="auth-email" value="alex.student@cognoscenti.ai" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="auth-password">Password</label>
+              <input class="form-input" type="password" id="auth-password" value="••••••••••••" required />
+            </div>
+
+            <div class="form-row-between">
+              <label class="checkbox-label">
+                <input type="checkbox" checked /> Remember session
+              </label>
+              <span style="color:var(--pink);font-weight:700;cursor:pointer;" onclick="quickDemoLogin()">Use demo credentials</span>
+            </div>
+
+            <button type="submit" class="btn btn-pink btn-block" id="auth-submit-btn">
+              Start Step 1: Choose Subject
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6l6 6-6 6"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="divider-text">OR CONTINUE WITH</div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button type="button" class="btn btn-sm" onclick="quickDemoLogin()">
+              <strong style="color:#F472B6;">G</strong> Google Student
+            </button>
+            <button type="button" class="btn btn-sm" onclick="quickDemoLogin()">
+              <strong>⌘</strong> Campus SSO
+            </button>
+          </div>
+        </div>
+
+        <div class="login-art-side">
+          <div class="login-art-header">
+            <span class="sticker-badge">Subject → Lesson → Parts</span>
+            <div class="circular-badge" style="width:78px;height:78px;">
+              <svg class="ring-text" viewBox="0 0 100 100">
+                <defs>
+                  <path id="loginRing" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                </defs>
+                <text fill="#FFFFFF" font-size="8.2" font-weight="700" letter-spacing="1.6">
+                  <textPath href="#loginRing">SUBJECT • LESSON • PARTS •</textPath>
+                </text>
+              </svg>
+              <div class="badge-center">
+                <svg width="15" height="15" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#F472B6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exact Original Character Illustration 1 -->
+          <div style="max-width:290px;margin:4px auto;">
+            <svg viewBox="0 0 400 365" width="100%" height="100%" fill="none">
+              <path class="anim-star" d="M338 38L341.2 45.2L348.8 43.2L345.4 50.2L351.4 55L343.8 56.8L344 64.6L338 59.6L332 64.6L332.2 56.8L324.6 55L330.6 50.2L327.2 43.2L334.8 45.2L338 38Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <g class="anim-bob">
+                <path d="M132 128C124 88 152 44 206 42C258 40 296 72 298 118C310 132 308 158 294 172C302 192 290 218 264 222H150C128 214 120 188 132 168C122 154 124 138 132 128Z" fill="#5237B8" stroke="#020202" stroke-width="3"/>
+                <path d="M188 228V274H242V228" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <path d="M88 365C98 296 140 266 214 266C288 266 330 296 340 365H88Z" fill="#17B5A5" stroke="#020202" stroke-width="3"/>
+                <path d="M104 328C148 314 278 314 324 328" stroke="#5237B8" stroke-width="20"/>
+                <path d="M108 318C150 304 276 304 320 318" stroke="#FDE047" stroke-width="4.5"/>
+                <path d="M104 328C148 314 278 314 324 328" stroke="#020202" stroke-width="2.6"/>
+                <path d="M168 266C180 294 248 294 260 266" fill="#5237B8" stroke="#020202" stroke-width="3"/>
+                <path d="M188 270L184 286M214 273V289M240 270L244 286" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M148 148C132 144 122 158 128 176C133 190 148 192 154 184" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <path d="M278 148C294 144 304 158 298 176C293 190 278 192 272 184" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <path d="M148 134C148 92 178 72 214 72C250 72 280 96 280 148C280 202 250 238 214 238C178 238 148 202 148 148V134Z" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <ellipse cx="168" cy="176" rx="14" ry="9" fill="#F472B6" fill-opacity="0.55"/>
+                <ellipse cx="256" cy="176" rx="14" ry="9" fill="#F472B6" fill-opacity="0.55"/>
+                <path d="M144 126C152 84 190 66 236 72C264 76 282 96 286 122C264 108 238 104 214 110C188 116 166 126 144 126Z" fill="#5237B8" stroke="#020202" stroke-width="3"/>
+                <circle cx="180" cy="150" r="27" fill="#FFFFFF" fill-opacity="0.35" stroke="#020202" stroke-width="3.6"/>
+                <circle cx="244" cy="150" r="27" fill="#FFFFFF" fill-opacity="0.35" stroke="#020202" stroke-width="3.6"/>
+                <path d="M207 148H217M271 148L284 143" stroke="#020202" stroke-width="3.6"/>
+                <circle class="anim-eye" cx="182" cy="148" r="4.8" fill="#020202"/>
+                <circle class="anim-eye" cx="242" cy="148" r="4.8" fill="#020202"/>
+                <path d="M212 152L206 170L216 173" stroke="#020202" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M192 188C206 198 226 198 238 186" stroke="#020202" stroke-width="3" stroke-linecap="round"/>
+                <rect x="206" y="191" width="8" height="8" rx="2" fill="#FFFFFF" stroke="#020202" stroke-width="2.2"/>
+                <rect x="214" y="191" width="8" height="8" rx="2" fill="#FFFFFF" stroke="#020202" stroke-width="2.2"/>
+                <path d="M210 198C210 215 230 217 232 195" fill="#F472B6" stroke="#020202" stroke-width="2.6"/>
+                <g class="anim-pencil">
+                  <rect x="64" y="128" width="88" height="16" rx="4" fill="#DC3545" stroke="#020202" stroke-width="2.8"/>
+                  <line x1="64" y1="134" x2="152" y2="134" stroke="#020202" stroke-width="1.6"/>
+                  <polygon points="64,128 42,136 64,144" fill="#FDE68A" stroke="#020202" stroke-width="2.8"/>
+                  <polygon points="49,133.5 42,136 49,138.5" fill="#020202"/>
+                  <rect x="148" y="128" width="14" height="16" rx="3" fill="#F472B6" stroke="#020202" stroke-width="2.8"/>
+                </g>
+                <path d="M98 310L116 254L156 266L144 322" fill="#17B5A5" stroke="#020202" stroke-width="3"/>
+                <rect x="112" y="232" width="44" height="36" rx="14" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+                <rect x="116" y="220" width="38" height="16" rx="8" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="login-quote-card">
+            <span class="pill-tag" style="background:var(--lime);flex-shrink:0;">3-STEP FLOW</span>
+            <span><strong>Step 1:</strong> Subject (JA) → <strong>Step 2:</strong> Lesson (1–8) → <strong>Step 3:</strong> Parts (Study &amp; Practice).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hatch-strip" style="height:8px;border:var(--border);border-radius:999px;max-width:980px;margin:0 auto;width:100%;"></div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       SHARED APP NAVBAR
+       ===================================================================== -->
+  <header id="app-navbar" class="app-header" style="display:none;">
+    <div class="container nav-inner">
+      <div class="brand" onclick="switchView('subjects')">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        Cognoscenti
+      </div>
+
+      <nav class="nav-pills">
+        <button type="button" class="nav-pill-btn active" id="nav-subjects" onclick="switchView('subjects')">1. Subjects</button>
+        <button type="button" class="nav-pill-btn" id="nav-lessons" onclick="openSubjectLessons('ja')">2. JA Lessons (1–8)</button>
+        <button type="button" class="nav-pill-btn" id="nav-study" onclick="openLessonParts('ja', 'lesson-1', 'study')">3. Lesson 1 Parts</button>
+        <button type="button" class="nav-pill-btn" id="nav-results" onclick="openResultsView()">Score History</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn btn-sm" onclick="replayPreloader()" title="Replay Loading Screen">↻</button>
+        <div class="user-chip">
+          <span class="user-avatar" id="user-initials">AR</span>
+          <span id="user-display-name">Alex Rivera</span>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button><button type="button" class="btn btn-sm btn-black" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       STEP 1: SUBJECTS CATALOG PAGE (#view-subjects)
+       ===================================================================== -->
+  <section id="view-subjects" class="view-section">
+    <div class="container">
+      <!-- 3-Step Journey Breadcrumb Bar -->
+      <div class="journey-stepper-wrap">
+        <div class="journey-stepper">
+          <div class="journey-steps-track">
+            <button type="button" class="journey-step-chip current" onclick="switchView('subjects')">
+              <span class="journey-step-badge">1</span>
+              <span>Choose Subject</span>
+            </button>
+            <span class="journey-arrow">→</span>
+            <button type="button" class="journey-step-chip" onclick="openSubjectLessons('ja')">
+              <span class="journey-step-badge">2</span>
+              <span>Choose Lesson (1–8)</span>
+            </button>
+            <span class="journey-arrow">→</span>
+            <button type="button" class="journey-step-chip" onclick="openLessonParts('ja', 'lesson-1', 'study')">
+              <span class="journey-step-badge">3</span>
+              <span>Study &amp; Practice Parts</span>
+            </button>
+          </div>
+          <span class="pill-tag" style="background:var(--lime-soft);">STEP 1 OF 3 • SUBJECTS</span>
+        </div>
+      </div>
+
+      <div class="index-hero">
+        <div class="index-banner" id="subjects-hero-banner">
+          <svg class="banner-corner-star" width="34" height="34" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FDE047" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+
+          <div>
+            <span class="pill-tag" style="margin-bottom:12px;">
+              ★ STEP 1 • SELECT YOUR SUBJECT
+            </span>
+            <h1>Choose a <mark>Subject</mark> to Begin</h1>
+            <p>
+              Start with <strong>Job Analysis (JA)</strong>—click into the subject to browse <strong>Lessons 1–8</strong>, then dive into multi-part study guides and practice quizzes. More subjects will be added here soon!
+            </p>
+
+            <!-- Global Search Bar across Subject → Lesson → Parts -->
+            <form class="hero-search-bar" id="hero-search-form">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="text" id="hero-search-input" placeholder="Search subjects, lessons, KSAOs, PAQ..." autocomplete="off" />
+              <button type="button" class="search-clear-btn" id="hero-search-clear" title="Clear search">✕</button>
+              <button type="submit" class="btn btn-pink btn-sm">Search</button>
+            </form>
+
+            <div class="hero-mini-stats">
+              <div class="hero-stat-pill">
+                <span style="color:var(--pink);">●</span> <span class="roll-counter" id="stat-quizzes" data-target="2">2</span> Quizzes Completed
+              </div>
+              <div class="hero-stat-pill" style="background:var(--lime-soft);">
+                <span>★</span> <span class="roll-counter" data-target="1">1</span> Active Subject (JA)
+              </div>
+              <div class="hero-stat-pill">
+                <span>⚡</span> Subject → Lesson → Parts
+              </div>
+            </div>
+          </div>
+
+          <!-- Exact Original Character Illustration 2 -->
+          <div class="hero-char2-card">
+            <svg viewBox="0 0 360 330" width="100%" height="100%" fill="none">
+              <path class="anim-star" d="M74 44L77 52L85 55L77 58L74 66L71 58L63 55L71 52L74 44Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <path class="anim-star" d="M318 118L321 126L329 129L321 132L318 140L315 132L307 129L315 126L318 118Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M44 68C52 62 56 76 64 70C72 64 76 78 84 72" stroke="#020202" stroke-width="2" stroke-linecap="round"/>
+              <path d="M210 38C218 32 222 46 230 40C238 34 242 48 250 42" stroke="#020202" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 156C26 150 30 164 38 158" stroke="#020202" stroke-width="2" stroke-linecap="round"/>
+
+              <g class="anim-bob">
+                <path d="M196 164C238 134 302 138 328 168C346 188 334 236 302 268C272 296 226 292 198 264L196 164Z" fill="#F2798F" stroke="#020202" stroke-width="3"/>
+                <path d="M284 188C294 202 294 224 282 238" stroke="#020202" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M32 194L88 124C102 108 126 112 136 130L188 232C198 252 184 276 162 278C136 280 116 266 104 242L76 188L54 216L32 194Z" fill="#5E35B1" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M74 142L122 238" stroke="#020202" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M156 176C184 148 234 142 266 164C284 176 286 208 266 232L204 274L168 242L156 176Z" fill="#FFFFFF" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M236 136L228 158L248 164L256 142" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+                <circle cx="256" cy="112" r="30" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <ellipse cx="242" cy="118" rx="6" ry="4" fill="#F472B6" fill-opacity="0.65"/>
+                <ellipse cx="268" cy="120" rx="6" ry="4" fill="#F472B6" fill-opacity="0.65"/>
+                <path d="M232 98C232 76 258 68 278 80C296 90 298 118 282 134C276 140 268 142 264 136C272 126 274 112 266 102C256 92 242 96 232 98Z" fill="#020202"/>
+                <circle class="anim-eye" cx="245" cy="108" r="2.6" fill="#020202"/>
+                <circle class="anim-eye" cx="263" cy="110" r="2.6" fill="#020202"/>
+                <path d="M254 110L250 118L255 120" stroke="#020202" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M248 126C252 130 258 130 261 126" stroke="#020202" stroke-width="2.2" stroke-linecap="round"/>
+                <g transform="rotate(8 142 110)">
+                  <rect x="114" y="68" width="76" height="58" rx="7" fill="#27323F" stroke="#020202" stroke-width="3"/>
+                  <circle cx="152" cy="97" r="7" fill="#18202A"/>
+                  <rect x="114" y="124" width="106" height="8" rx="4" fill="#27323F" stroke="#020202" stroke-width="2.8"/>
+                </g>
+                <path d="M222 174L184 146L172 158L212 206" fill="#FBB18E" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="162" y="130" width="24" height="26" rx="10" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subjects Catalog Section -->
+      <div class="block-header" id="subjects-section-header">
+        <h2 class="block-title">
+          Available Subjects
+          <span class="sticker-badge" style="font-size:0.72rem;padding:4px 12px;">Step 1 • Pick Subject</span>
+        </h2>
+        <span class="pill-tag" style="background:var(--yellow-soft);">More subjects expanding soon</span>
+      </div>
+
+      <div class="subjects-grid two-col-subjects" id="subjects-catalog-grid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 2: LESSONS (1–8) INDEX PAGE FOR SELECTED SUBJECT (#view-lessons)
+       ===================================================================== -->
+  <section id="view-lessons" class="view-section">
+    <div class="container">
+      <!-- 3-Step Journey Breadcrumb Bar -->
+      <div class="journey-stepper-wrap">
+        <div class="journey-stepper">
+          <div class="journey-steps-track">
+            <button type="button" class="journey-step-chip done" onclick="switchView('subjects')">
+              <span class="journey-step-badge">✓</span>
+              <span id="stepper-subject-name">1. Job Analysis (JA)</span>
+            </button>
+            <span class="journey-arrow">→</span>
+            <button type="button" class="journey-step-chip current" onclick="openSubjectLessons(activeSubjectId)">
+              <span class="journey-step-badge">2</span>
+              <span>Choose Lesson (1–8)</span>
+            </button>
+            <span class="journey-arrow">→</span>
+            <button type="button" class="journey-step-chip" onclick="openLessonParts(activeSubjectId, 'lesson-1', 'study')">
+              <span class="journey-step-badge">3</span>
+              <span>Study &amp; Practice Parts</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="switchView('subjects')">
+            ← All Subjects
+          </button>
+        </div>
+      </div>
+
+      <div class="index-hero">
+        <div class="index-banner subject-detail-banner" id="lessons-hero-banner">
+          <svg class="banner-corner-star" width="34" height="34" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FDE047" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+
+          <div>
+            <span class="pill-tag" style="margin-bottom:12px;" id="lessons-subject-code-tag">
+              ★ STEP 2 • SUBJECT: JOB ANALYSIS (JA)
+            </span>
+            <h1 id="lessons-hero-heading"><mark>Job Analysis</mark> — Lessons 1 to 8</h1>
+            <p id="lessons-hero-desc">
+              Select a lesson below to open its multi-part Study Guide and Practice Quiz. <strong>Lesson 1</strong> is unlocked now; <strong>Lessons 2–8</strong> are scheduled next.
+            </p>
+
+            <div class="hero-mini-stats">
+              <div class="hero-stat-pill" style="background:var(--lime-soft);">
+                <span>✓</span> 1 Lesson Available Now
+              </div>
+              <div class="hero-stat-pill">
+                <span>🔒</span> 7 Lessons Coming Soon
+              </div>
+              <div class="hero-stat-pill" style="background:var(--yellow-soft);">
+                <span>📖</span> 6 Parts in Lesson 1
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-char2-card">
+            <svg viewBox="0 0 360 330" width="100%" height="100%" fill="none">
+              <path class="anim-star" d="M74 44L77 52L85 55L77 58L74 66L71 58L63 55L71 52L74 44Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <path class="anim-star" d="M318 118L321 126L329 129L321 132L318 140L315 132L307 129L315 126L318 118Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+              <g class="anim-bob">
+                <path d="M196 164C238 134 302 138 328 168C346 188 334 236 302 268C272 296 226 292 198 264L196 164Z" fill="#F2798F" stroke="#020202" stroke-width="3"/>
+                <path d="M32 194L88 124C102 108 126 112 136 130L188 232C198 252 184 276 162 278C136 280 116 266 104 242L76 188L54 216L32 194Z" fill="#5E35B1" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M156 176C184 148 234 142 266 164C284 176 286 208 266 232L204 274L168 242L156 176Z" fill="#FFFFFF" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M236 136L228 158L248 164L256 142" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+                <circle cx="256" cy="112" r="30" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
+                <path d="M232 98C232 76 258 68 278 80C296 90 298 118 282 134C276 140 268 142 264 136C272 126 274 112 266 102C256 92 242 96 232 98Z" fill="#020202"/>
+                <circle class="anim-eye" cx="245" cy="108" r="2.6" fill="#020202"/>
+                <circle class="anim-eye" cx="263" cy="110" r="2.6" fill="#020202"/>
+                <path d="M248 126C252 130 258 130 261 126" stroke="#020202" stroke-width="2.2" stroke-linecap="round"/>
+                <g transform="rotate(8 142 110)">
+                  <rect x="114" y="68" width="76" height="58" rx="7" fill="#27323F" stroke="#020202" stroke-width="3"/>
+                  <rect x="114" y="124" width="106" height="8" rx="4" fill="#27323F" stroke="#020202" stroke-width="2.8"/>
+                </g>
+                <path d="M222 174L184 146L172 158L212 206" fill="#FBB18E" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="162" y="130" width="24" height="26" rx="10" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons 1–8 Grid Section -->
+      <div class="block-header" id="lessons-section-header">
+        <h2 class="block-title">
+          Select a Lesson (1–8)
+          <span class="sticker-badge" style="font-size:0.72rem;padding:4px 12px;">Step 2 • Pick Lesson</span>
+        </h2>
+        <div class="filter-pills" id="lesson-filters">
+          <button type="button" class="filter-pill active" data-cat="all">All Lessons (8)</button>
+          <button type="button" class="filter-pill" data-cat="available">Available Now (1)</button>
+          <button type="button" class="filter-pill" data-cat="upcoming">Coming Soon (7)</button>
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="lessons-grid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 3: PARTS WORKSPACE (1. STUDY PARTS -> 2. PRACTICE PARTS)
+       ===================================================================== -->
+  <section id="view-workspace" class="view-section">
+    <div class="container">
+      <!-- 3-Step Journey Breadcrumb Bar -->
+      <div class="journey-stepper-wrap" id="workspace-stepper-wrap">
+        <div class="journey-stepper">
+          <div class="journey-steps-track">
+            <button type="button" class="journey-step-chip done" onclick="switchView('subjects')">
+              <span class="journey-step-badge">✓</span>
+              <span id="ws-step1-label">1. Job Analysis (JA)</span>
+            </button>
+            <span class="journey-arrow">→</span>
+            <button type="button" class="journey-step-chip done" onclick="openSubjectLessons(activeSubjectId)">
+              <span class="journey-step-badge">✓</span>
+              <span id="ws-step2-label">2. Lesson 1</span>
+            </button>
+            <span class="journey-arrow">→</span>
+            <button type="button" class="journey-step-chip current">
+              <span class="journey-step-badge">3</span>
+              <span id="ws-step3-label">3. Parts (1–6)</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="openSubjectLessons(activeSubjectId)">
+            ← Back to Lessons (1–8)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container workspace-container">
+      <div class="workspace-topbar">
+        <button type="button" class="btn btn-sm" onclick="openSubjectLessons(activeSubjectId)">
+          ← Job Analysis Lessons
+        </button>
+
+        <!-- 2-Mode Switcher for the Active Lesson's Parts -->
+        <div class="mode-switcher-bar" id="subject-mode-switcher">
+          <button type="button" class="mode-step-btn active-study" id="tab-mode-study" onclick="switchSubjectMode('study')">
+            <span class="mode-step-num">1</span> Study Parts
+          </button>
+          <button type="button" class="mode-step-btn" id="tab-mode-practice" onclick="switchSubjectMode('practice')">
+            <span class="mode-step-num">2</span> Practice Quiz
+          </button>
+        </div>
+
+        <span class="pill-tag" id="workspace-subject-pill">📋 JA • Lesson 1</span>
+      </div>
+
+      <!-- MODE 1: STUDY MODE (MULTI-PART LONG-FORM GUIDE + KEY CONCEPTS + FLASHCARDS) -->
+      <div id="mode-study-panel" class="workspace-box">
+        <div class="study-header-banner">
+          <div>
+            <span class="pill-tag" style="background:var(--lime-soft);margin-bottom:6px;" id="study-step-badge">STEP 3 • 6-PART STUDY GUIDE &amp; FLASHCARDS</span>
+            <h2 style="font-size:1.5rem;font-weight:700;" id="study-subject-title">Lesson 1: Job Analysis Foundations — Parts</h2>
+          </div>
+          <button type="button" class="btn btn-pink btn-sm" onclick="switchSubjectMode('practice')">
+            Skip to Practice Quiz →
+          </button>
+        </div>
+
+        <!-- Multi-Part Chapter Tabs (Breaks Long Content into Digestible Parts) -->
+        <div class="chapter-tabs-bar" id="chapter-tabs-bar">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Long-Form Structured Part Article -->
+        <article class="longform-article" id="longform-article-container">
+          <!-- Populated dynamically -->
+        </article>
+
+        <!-- Key Concepts Summary Strip (Matches Exact 3-Card Row) -->
+        <p style="font-size:0.82rem;font-weight:700;margin-bottom:10px;color:var(--muted);" id="key-concepts-heading">KEY CONCEPTS IN THIS PART</p>
+        <div class="study-notes-grid" id="study-notes-grid">
+          <!-- Populated dynamically per part -->
+        </div>
+
+        <!-- Active-Recall Flashcards -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <p style="font-size:0.82rem;font-weight:700;color:var(--muted);">ACTIVE-RECALL FLASHCARDS</p>
+            <button type="button" class="pill-tag" id="fc-scope-toggle" style="cursor:pointer;background:var(--yellow-soft);" onclick="toggleFlashcardScope()">
+              Showing: Full Deck (18 Cards)
+            </button>
+          </div>
+          <span style="font-size:0.78rem;font-weight:700;" id="fc-counter">Card 1 of 18</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard-box" onclick="flipFlashcard()">
+            <span class="pill-tag" id="fc-side-tag" style="margin-bottom:12px;">TERM / CONCEPT</span>
+            <h3 id="fc-card-text" style="font-size:1.25rem;font-weight:700;max-width:560px;">Job Analysis</h3>
+            <span style="font-size:0.75rem;color:var(--muted);margin-top:14px;font-weight:500;">(Click card to flip)</span>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button type="button" class="btn btn-sm" onclick="stepFlashcard(-1)">← Previous Card</button>
+          <button type="button" class="btn btn-sm btn-lime" onclick="stepFlashcard(1)">Next Card →</button>
+        </div>
+
+        <!-- Bottom Part-by-Part & Mode Progression Footer -->
+        <div class="study-cta-footer">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="prev-part-btn" onclick="stepChapter(-1)">← Previous Part</button>
+            <button type="button" class="btn btn-sm btn-yellow" id="next-part-btn" onclick="stepChapter(1)">Next Part →</button>
+          </div>
+          <button type="button" class="btn btn-pink" onclick="switchSubjectMode('practice')">
+            Start Practice Quiz →
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE 2: PRACTICE MODE (12-QUESTION QUIZ ENGINE) -->
+      <div id="mode-practice-panel" class="workspace-box" style="display:none;">
+        <div id="quiz-active-panel">
+          <div class="quiz-top-meta">
+            <div>
+              <span class="pill-tag" style="background:var(--pink-soft);color:var(--pink);" id="quiz-chapter-tag">PART 1 • PRACTICE</span>
+              <span class="pill-tag" id="quiz-type-tag" style="margin-left:6px;">Multiple Choice</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:0.82rem;font-weight:700;">
+              <span id="quiz-progress-label">Question 1 / 12</span>
+              <span class="pill-tag" style="background:var(--lime-soft);" id="quiz-timer">⏱ 00:00</span>
+            </div>
+          </div>
+
+          <!-- Visual Question Progress Strip -->
+          <div class="quiz-question-map" id="quiz-question-map"></div>
+
+          <h2 class="quiz-question-text" id="quiz-question-text">Loading question...</h2>
+
+          <div class="options-stack" id="quiz-options-stack"></div>
+
+          <div id="quiz-blank-wrap" style="display:none;margin-bottom:20px;">
+            <div style="display:flex;gap:10px;">
+              <input type="text" class="form-input" id="quiz-blank-input" placeholder="Type your answer here..." />
+              <button type="button" class="btn btn-pink" id="quiz-blank-submit">Check</button>
+            </div>
+          </div>
+
+          <div class="explanation-box" id="quiz-explanation"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" class="btn btn-sm" onclick="switchSubjectMode('study')">
+              ← Review in Study Parts
+            </button>
+            <button type="button" class="btn btn-pink" id="quiz-next-btn" style="display:none;">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-result-panel" style="display:none;text-align:center;padding:18px 0;">
+          <span class="sticker-badge" style="background:var(--lime);color:var(--gallery-text);margin-bottom:14px;">Practice Completed!</span>
+          <h2 style="font-size:2rem;font-weight:700;margin-bottom:8px;" id="result-score-headline">You scored 12 / 12 (100%)</h2>
+          <p style="color:var(--muted);font-size:0.9rem;max-width:460px;margin:0 auto 24px;" id="result-feedback-text">
+            Great work! Your Lesson 1 mastery has been updated across all 6 parts.
+          </p>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-lime" onclick="switchSubjectMode('study')">Back to Study Parts</button>
+            <button type="button" class="btn btn-pink" id="retry-quiz-btn">Retake Practice</button>
+            <button type="button" class="btn" onclick="openResultsView()">Score History</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCORE HISTORY PANEL -->
+      <div id="func-results" class="workspace-box" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="font-size:1.45rem;font-weight:700;">Practice History &amp; Lesson Mastery</h2>
+            <p style="font-size:0.82rem;color:var(--muted);">Recent multi-part practice sessions completed across your subjects.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-pink" onclick="switchView('subjects')">1. All Subjects</button>
+        </div>
+
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Subject &amp; Lesson</th>
+              <th>Format</th>
+              <th>Score</th>
+              <th>Date</th>
+              <th>Modes</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* ================= 1. SPLASH PRELOADER ================= */
+    let loaderTimer = null;
+    function replayPreloader() {
+      clearInterval(loaderTimer);
+      const target = document.getElementById('loader-text');
+      const cursor = document.getElementById('loader-cursor');
+      const bar = document.getElementById('loader-bar');
+      const preloader = document.getElementById('preloader');
+      const brandName = 'Cognoscenti';
+
+      target.textContent = '';
+      cursor.style.display = 'inline-block';
+      bar.style.width = '0%';
+      preloader.classList.remove('hidden');
+
+      let i = 0;
+      loaderTimer = setInterval(() => {
+        target.textContent += brandName[i];
+        i++;
+        bar.style.width = `${Math.round((i / brandName.length) * 100)}%`;
+        if (i >= brandName.length) {
+          clearInterval(loaderTimer);
+          setTimeout(() => { cursor.style.display = 'none'; }, 220);
+          setTimeout(() => preloader.classList.add('hidden'), 520);
+        }
+      }, 65);
+    }
+
+    replayPreloader();
+
+    /* ================= 2. CONTINUOUS FLOWING RIBBON TEXT ================= */
+    (function animateRibbonMarquee() {
+      const textPath = document.getElementById('ribbon-textpath');
+      if (!textPath) return;
+      let offset = 0;
+      function tick() {
+        offset -= 0.035;
+        if (offset < -25) offset = 0;
+        textPath.setAttribute('startOffset', `${offset}%`);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* ================= 3. AUTO-TYPING SEARCH PLACEHOLDER ================= */
+    (function startSearchPlaceholderTypewriter() {
+      const input = document.getElementById('hero-search-input');
+      const hints = [
+        'Search subjects, lessons, KSAOs, PAQ...',
+        'Search "Job Analysis" or "Position vs Job"...',
+        'Search "6-Step Process" or "Hawthorne Effect"...',
+        'Search "Job Enrichment" or "Job Description"...'
+      ];
+      let pIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+
+      setInterval(() => {
+        if (document.activeElement === input || input.value.length > 0) return;
+        const current = hints[pIdx];
+        if (!deleting) {
+          charIdx++;
+          input.setAttribute('placeholder', current.slice(0, charIdx));
+          if (charIdx >= current.length) deleting = true;
+        } else {
+          charIdx--;
+          input.setAttribute('placeholder', current.slice(0, charIdx));
+          if (charIdx <= 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % hints.length;
+          }
+        }
+      }, 75);
+    })();
+
+    /* ================= 4. ROLLING NUMBER COUNTERS ================= */
+    function animateRollingNumbers(container = document) {
+      container.querySelectorAll('.roll-counter').forEach(el => {
+        const target = parseInt(el.dataset.target, 10) || 0;
+        const duration = 680;
+        const startTime = performance.now();
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    /* ================= 5. HIERARCHICAL DATABASE: SUBJECT -> LESSONS (1–8) -> PARTS ================= */
+    const subjectsCatalog = [
+      {
+        id: 'ja',
+        code: 'JA',
+        name: 'Job Analysis (JA)',
+        emoji: '📋',
+        color: '#FCE8F1',
+        available: true,
+        description: 'Systematic analysis of work structures, HR functions, collection methods (PAQ), Job Descriptions, KSAOs, and job redesign.',
+        lessons: [
+          {
+            id: 'lesson-1',
+            number: 1,
+            shortName: 'Lesson 1',
+            name: 'Lesson 1: Job Analysis Foundations',
+            category: 'available',
+            available: true,
+            emoji: '📋',
+            color: '#FCE8F1',
+            topics: 'Work Structure Hierarchy, HR Uses, 6-Step Process, Methods (PAQ), JD/JS (KSAOs) & Redesign',
+            progress: 78,
+            chapters: [
+              {
+                shortLabel: 'Part 1: Foundations',
+                title: 'Part 1 — Core Definitions & The Work Structure Hierarchy',
+                readTime: '4 min read',
+                paragraphs: [
+                  'Job Analysis is the systematic HR process of collecting, analyzing, and recording factual information about the nature of a specific job—what employees actually do, how they perform their tasks, under what working conditions, and what human qualifications are required to succeed.',
+                  'Crucially, Job Analysis evaluates the job itself rather than appraising the individual employee holding it. To analyze organizational work accurately, HR professionals distinguish seven nested levels of work structure from the smallest physical movement up to broad occupational families.'
+                ],
+                bullets: [
+                  '<strong>Motion & Element:</strong> A <em>Motion</em> is the smallest physical or mental action (e.g., pressing a key), while an <em>Element</em> groups two or more motions into a distinct step (e.g., logging into an HRIS portal).',
+                  '<strong>Task & Duty:</strong> A <em>Task</em> is an identifiable work activity with a clear beginning and end producing a specific output (e.g., screening 20 resumes). A <em>Duty</em> is a major segment of work comprising several related tasks (e.g., managing end-to-end recruitment).',
+                  '<strong>Position vs. Job:</strong> A <em>Position</em> is the set of duties and responsibilities performed by <strong>one individual</strong> (total positions = total employees). A <em>Job</em> is a group of positions that are identical or sufficiently similar in their major duties to be covered by a single job analysis (e.g., 12 HR Specialists = 12 positions, 1 job).'
+                ],
+                calloutLabel: '7-TIER ORGANIZATIONAL WORK HIERARCHY (SMALLEST → BROADEST)',
+                calloutCode: '1. Motion  →  2. Element  →  3. Task  →  4. Duty  →  5. Position (1 Person)  →  6. Job  →  7. Occupation / Job Family',
+                deepDiveTitle: 'Worked Example: Position vs. Job in Practice',
+                deepDiveText: 'Suppose a retail bank employs 45 Customer Service Representatives across 9 branches who all process deposits, open checking accounts, and resolve card inquiries. There are 45 separate positions (one per employee), but only 1 job ("Customer Service Representative") requiring a single Job Analysis.',
+                keyConcepts: [
+                  { title: 'Job-Centered Focus', body: 'Analyzes duties, workflows, tools, and requirements of the role—never individual worker performance.' },
+                  { title: 'Position vs. Job', body: 'One position equals one worker; multiple identical positions form a single job.' },
+                  { title: 'Two Primary Outputs', body: 'Produces the Job Description (the role) and the Job Specification (the required KSAOs).' }
+                ]
+              },
+              {
+                shortLabel: 'Part 2: HR Uses',
+                title: 'Part 2 — Strategic Uses & Importance Across All HR Functions',
+                readTime: '4 min read',
+                paragraphs: [
+                  'Job Analysis is widely recognized as the cornerstone (foundation) of Human Resource Management. Without verified job data, recruitment postings become vague, interview questions lose validity, compensation feels arbitrary, and performance reviews invite legal challenges.',
+                  'Every downstream HR decision—from workforce planning to termination—relies directly on up-to-date Job Descriptions and Job Specifications derived from rigorous job analysis.'
+                ],
+                bullets: [
+                  '<strong>HR Planning & Recruitment/Selection:</strong> Forecasts future skill needs, crafts accurate job advertisements, and determines job-related selection tests and structured interview questions.',
+                  '<strong>Training & Performance Appraisal:</strong> Compares required KSAOs against current employee skills to design targeted training programs, and establishes objective, measurable performance standards.',
+                  '<strong>Compensation (Job Evaluation) & EEO Compliance:</strong> Assesses each job’s relative worth (skill, effort, responsibility, working conditions) to ensure internal pay equity, while proving business necessity under Equal Employment Opportunity (EEO) laws.'
+                ],
+                calloutLabel: 'STRATEGIC HR ECOSYSTEM BUILT ON JOB ANALYSIS',
+                calloutCode: 'Job Analysis (JD + JS)  ⇒  HR Planning • Staffing • Training • Appraisal • Compensation • Health & Safety • EEO Defense',
+                deepDiveTitle: 'Legal Defensibility & Essential Functions',
+                deepDiveText: 'Under EEO and disability-accommodation regulations (such as ADA standards), employers must distinguish "essential job functions" from marginal tasks. A documented Job Analysis provides objective evidence that hiring criteria directly predict on-the-job performance.',
+                keyConcepts: [
+                  { title: 'Staffing Validity', body: 'Links screening criteria and interview rubrics directly to essential job duties.' },
+                  { title: 'Internal Pay Equity', body: 'Supplies compensable factors for Job Evaluation so harder, higher-skill jobs are paid fairly.' },
+                  { title: 'EEO Legal Shield', body: 'Demonstrates that qualification standards are job-related and consistent with business necessity.' }
+                ]
+              },
+              {
+                shortLabel: 'Part 3: 6-Step Process',
+                title: 'Part 3 — The 6-Step Job Analysis Process',
+                readTime: '4 min read',
+                paragraphs: [
+                  'Conducting a credible Job Analysis requires following a disciplined six-step sequence. Jumping straight into writing a Job Description without reviewing organizational context or verifying data with supervisors leads to outdated or incomplete role definitions.',
+                  'Before collecting new data, analysts review existing organizational charts (which show formal reporting lines and division of labor) and process charts (which trace how inputs flow into outputs across departments).'
+                ],
+                bullets: [
+                  '<strong>Steps 1 & 2 (Purpose & Background):</strong> Clarify <em>why</em> the information is needed (e.g., compensation overhaul vs. hiring), then review organization charts, workflow process charts, and prior JDs.',
+                  '<strong>Steps 3 & 4 (Sample & Collect):</strong> Select representative positions when many workers hold the same job, then gather data via interviews, questionnaires, observation, or logs.',
+                  '<strong>Steps 5 & 6 (Verify & Draft):</strong> Verify collected facts with both the job incumbent and immediate supervisor to confirm accuracy and build buy-in, then finalize the formal Job Description and Job Specification.'
+                ],
+                calloutLabel: 'THE 6-STEP JOB ANALYSIS PIPELINE',
+                calloutCode: 'Step 1: Determine Purpose  →  Step 2: Review Background Charts  →  Step 3: Select Representative Positions\nStep 4: Collect Job Data   →  Step 5: Verify with Worker & Supervisor  →  Step 6: Write JD & JS',
+                deepDiveTitle: 'Why Step 5 (Verification) Is Essential',
+                deepDiveText: 'Incumbents may inadvertently omit routine tasks or inflate responsibilities, while supervisors may overlook recent workflow changes. Joint verification reconciles both perspectives and creates shared ownership of the final JD.',
+                keyConcepts: [
+                  { title: 'Org vs. Process Charts', body: 'Org charts show reporting hierarchy; process charts map detailed input-to-output workflows.' },
+                  { title: 'Representative Sampling', body: 'Saves time by analyzing a cross-section of incumbents when dozens hold identical positions.' },
+                  { title: 'Dual Verification', body: 'Checking drafts with both employee and supervisor prevents distortion and omissions.' }
+                ]
+              },
+              {
+                shortLabel: 'Part 4: Methods & PAQ',
+                title: 'Part 4 — Data Collection Methods, PAQ & Quantitative Tools',
+                readTime: '5 min read',
+                paragraphs: [
+                  'HR analysts select data collection methods based on job complexity, workforce size, budget, and time constraints. Combining two or more methods (such as direct observation plus a structured interview) yields the highest accuracy.',
+                  'Alongside qualitative methods (interviews, open questionnaires, observation, and participant diaries), quantitative instruments like the Position Analysis Questionnaire (PAQ) and Department of Labor (DOL) ratings enable standardized cross-job comparisons.'
+                ],
+                bullets: [
+                  '<strong>Interviews (Individual, Group & Supervisor):</strong> Quick and flexible; uncovers hidden/infrequent duties and mental decision-making, though workers may exaggerate tasks if they suspect pay changes.',
+                  '<strong>Questionnaires & PAQ:</strong> Cost-effective for surveying many employees at once. The <em>Position Analysis Questionnaire (PAQ)</em> scores 194 standardized job elements across 6 behavioral categories (information input, mental processes, work output, relationships, job context, other).',
+                  '<strong>Direct Observation & Participant Diaries/Logs:</strong> Observation provides objective firsthand facts for repetitive physical work (subject to the <em>Hawthorne Effect</em> where workers alter behavior when watched). Diaries/logs capture chronological daily tasks over weeks.'
+                ],
+                calloutLabel: 'METHOD SELECTION MATRIX',
+                calloutCode: 'Interviews: Deep cognitive insight (Risk: exaggeration)  |  PAQ/Survey: Fast & quantitative at scale\nObservation: Best for manual/cyclical jobs (Hawthorne Effect)  |  Diary/Log: Captures time allocation',
+                deepDiveTitle: 'Understanding the Hawthorne Effect & DOL Ratings',
+                deepDiveText: 'During direct observation, employees often work faster or follow rules more strictly simply because they know they are being watched (the Hawthorne Effect). Meanwhile, the U.S. Department of Labor (DOL) method rates every job numerically across three universal worker functions: Data, People, and Things.',
+                keyConcepts: [
+                  { title: 'Interview Trade-Off', body: 'Uncovers invisible cognitive tasks and occasional duties, but carries self-report inflation risk.' },
+                  { title: 'PAQ (194 Elements)', body: 'Quantifies jobs across 6 behavioral dimensions to support objective job evaluation.' },
+                  { title: 'Hawthorne Effect', body: 'Behavioral distortion occurring when employees modify their pace while being directly observed.' }
+                ]
+              },
+              {
+                shortLabel: 'Part 5: JD & JS (KSAOs)',
+                title: 'Part 5 — Writing Job Descriptions & Job Specifications (KSAOs)',
+                readTime: '4 min read',
+                paragraphs: [
+                  'The tangible deliverables of Job Analysis are two complementary documents: the Job Description (JD), which defines what the job entails, and the Job Specification (JS), which defines the human traits and qualifications needed to perform it safely and effectively.',
+                  'Strong Job Descriptions open every duty statement with a concrete action verb (e.g., "Reconciles monthly payroll ledgers") rather than vague phrasing ("Handles payroll"), avoiding ambiguous language.'
+                ],
+                bullets: [
+                  '<strong>5 Core Sections of a Job Description (JD):</strong> (1) <em>Job Identification</em> (title, department, FLSA status, grade), (2) <em>Job Summary</em> (concise overview), (3) <em>Relationships</em> (reporting lines & stakeholders), (4) <em>Responsibilities & Duties</em> (essential functions), and (5) <em>Standards of Performance & Working Conditions</em>.',
+                  '<strong>Job Specification (JS) — The KSAO Framework:</strong> Translates job duties into required <strong>Knowledge</strong> (factual/procedural info), <strong>Skills</strong> (observable learned proficiencies), <strong>Abilities</strong> (enduring cognitive/physical capacities), and <strong>Other Characteristics</strong> (licenses, certifications, travel willingness).',
+                  '<strong>Distinguishing Knowledge vs. Skill vs. Ability:</strong> Knowing traffic laws is <em>Knowledge</em>; parallel parking smoothly is a <em>Skill</em>; spatial depth perception and quick reflexes are <em>Abilities</em>.'
+                ],
+                calloutLabel: 'JD VS. JS (KSAOs) SIDE-BY-SIDE',
+                calloutCode: 'Job Description (The Job): Title • Summary • Relationships • Essential Duties • Standards & Conditions\nJob Specification (The Person): K = Knowledge  |  S = Skills  |  A = Abilities  |  O = Other Traits/Licenses',
+                deepDiveTitle: 'Worked Example: Converting a Duty into KSAOs',
+                deepDiveText: 'Duty: "Analyze quarterly turnover data in Excel and present retention recommendations to department heads." → Knowledge: HR metrics & turnover formulas; Skill: Advanced Excel pivot tables & executive presentation; Ability: Analytical reasoning & persuasive communication; Other: SHRM-CP preferred.',
+                keyConcepts: [
+                  { title: 'Job Description (JD)', body: 'Written statement of what the jobholder actually does, how they do it, and under what conditions.' },
+                  { title: 'Job Specification (JS)', body: 'Lists minimum acceptable human qualifications (KSAOs) required to perform the job.' },
+                  { title: 'KSAO Distinction', body: 'Knowledge = facts; Skill = practiced proficiency; Ability = innate/enduring capacity; Other = credentials.' }
+                ]
+              },
+              {
+                shortLabel: 'Part 6: Job Redesign',
+                title: 'Part 6 — Job Design, Redesign & Modern Competency Trends',
+                readTime: '4 min read',
+                paragraphs: [
+                  'While Job Analysis documents what a job currently is, Job Design structures tasks, duties, and authority into a cohesive unit of work that balances organizational productivity with employee motivation and well-being.',
+                  'As organizations become flatter, faster, and more project-driven, traditional rigid job descriptions are increasingly supplemented by Competency-Based Job Analysis and flexible "dejobbed" work structures.'
+                ],
+                bullets: [
+                  '<strong>Job Simplification & Job Rotation:</strong> <em>Simplification</em> breaks work into narrow, repetitive tasks for speed (risking boredom). <em>Job Rotation</em> systematically shifts workers across different jobs at the same level to build multi-skilling and reduce fatigue.',
+                  '<strong>Job Enlargement vs. Job Enrichment:</strong> <em>Job Enlargement (Horizontal Loading)</em> increases the <strong>number/variety</strong> of same-level tasks. <em>Job Enrichment (Vertical Loading — Herzberg)</em> adds deeper <strong>autonomy, planning, decision-making, and control</strong> over one’s work.',
+                  '<strong>Competency-Based Analysis & Dejobbing:</strong> Focuses on observable behaviors and core competencies (e.g., adaptability, cross-functional collaboration) rather than static task lists, enabling fluid team-based roles.'
+                ],
+                calloutLabel: 'JOB REDESIGN COMPARISON',
+                calloutCode: 'Job Enlargement = Horizontal Loading (More same-level tasks)\nJob Enrichment  = Vertical Loading (More autonomy, planning & responsibility)\nJob Rotation    = Cross-training movement across lateral roles',
+                deepDiveTitle: 'Herzberg’s Motivator-Hygiene Link to Job Enrichment',
+                deepDiveText: 'Psychologist Frederick Herzberg argued that merely adding more routine tasks (enlargement) does not motivate employees; true motivation requires vertical enrichment—giving workers ownership over scheduling, quality inspection, and problem-solving.',
+                keyConcepts: [
+                  { title: 'Horizontal Enlargement', body: 'Expands task breadth at the same skill level to counter narrow specialization.' },
+                  { title: 'Vertical Enrichment', body: 'Adds decision-making autonomy and self-management to boost intrinsic motivation.' },
+                  { title: 'Competency Shift', body: 'Describes jobs by the behavioral competencies needed to excel in dynamic teams.' }
+                ]
+              }
+            ],
+            flashcards: [
+              { partIdx: 0, front: 'Job Analysis', back: 'Systematic process of collecting, analyzing, and recording information about job duties, requirements, and work environment.' },
+              { partIdx: 0, front: 'Position vs. Job', back: 'A Position is held by one individual; a Job is a group of positions with identical or similar major duties.' },
+              { partIdx: 0, front: 'Work Structure Hierarchy', back: 'Motion → Element → Task → Duty → Position → Job → Occupation / Job Family.' },
+              { partIdx: 1, front: 'Why Job Analysis Is the HR Cornerstone', back: 'Provides objective job data underpinning HR planning, selection, training, appraisal, compensation, and EEO compliance.' },
+              { partIdx: 1, front: 'Job Evaluation', back: 'Uses Job Analysis data to compare relative job worth (skill, effort, responsibility, conditions) for internal pay equity.' },
+              { partIdx: 1, front: 'Essential Job Functions', back: 'Fundamental duties of a position; critical for ADA accommodation and EEO legal defensibility.' },
+              { partIdx: 2, front: '6 Steps of Job Analysis', back: '1. Purpose → 2. Background Charts → 3. Sample Positions → 4. Collect Data → 5. Verify with Worker/Supervisor → 6. Write JD & JS.' },
+              { partIdx: 2, front: 'Organization Chart vs. Process Chart', back: 'Org chart shows reporting lines and titles; Process chart maps detailed input-to-output workflow.' },
+              { partIdx: 2, front: 'Step 5 Verification', back: 'Confirming accuracy and completeness with both the job incumbent and immediate supervisor before finalizing JD/JS.' },
+              { partIdx: 3, front: 'Position Analysis Questionnaire (PAQ)', back: 'Structured quantitative instrument scoring 194 job elements across 6 behavioral categories.' },
+              { partIdx: 3, front: 'Hawthorne Effect', back: 'Tendency of employees to alter their normal work behavior or pace when they know they are being observed.' },
+              { partIdx: 3, front: 'DOL Job Analysis Method', back: 'Rates jobs quantitatively across three universal worker functions: Data, People, and Things.' },
+              { partIdx: 4, front: 'Job Description (JD)', back: 'Written statement of what the jobholder does, how it is done, reporting relationships, and working conditions.' },
+              { partIdx: 4, front: 'Job Specification (JS)', back: 'Statement of minimum human qualifications (KSAOs) required to perform a job successfully.' },
+              { partIdx: 4, front: 'KSAOs Acronym', back: 'Knowledge (facts/info), Skills (learned proficiency), Abilities (enduring capacity), Other characteristics (licenses/traits).' },
+              { partIdx: 5, front: 'Job Enlargement (Horizontal Loading)', back: 'Expanding a job horizontally by adding more tasks at the same level of responsibility.' },
+              { partIdx: 5, front: 'Job Enrichment (Vertical Loading)', back: 'Redesigning a job vertically to add higher-level autonomy, planning, and control over one’s work.' },
+              { partIdx: 5, front: 'Job Rotation & Dejobbing', back: 'Rotation shifts workers across lateral jobs for cross-training; Dejobbing replaces rigid task lists with flexible competencies.' }
+            ],
+            questions: [
+              {
+                partIdx: 0,
+                type: 'Multiple Choice',
+                q: 'If a logistics company employs 18 Warehouse Supervisors who all perform identical duties, how many positions and how many jobs exist?',
+                options: ['18 positions and 1 job', '1 position and 18 jobs', '18 positions and 18 jobs', '9 positions and 2 jobs'],
+                answer: '18 positions and 1 job',
+                explanation: 'Each employee occupies one Position (18 total), while identical positions are grouped together as a single Job (1).'
+              },
+              {
+                partIdx: 0,
+                type: 'Multiple Choice',
+                q: 'Which sequence correctly orders work structure from the smallest unit to the broadest?',
+                options: [
+                  'Motion → Element → Task → Duty → Position → Job',
+                  'Element → Motion → Duty → Task → Job → Position',
+                  'Task → Element → Motion → Position → Duty → Job',
+                  'Duty → Task → Element → Motion → Job → Position'
+                ],
+                answer: 'Motion → Element → Task → Duty → Position → Job',
+                explanation: 'Motions combine into Elements, Elements into Tasks, Tasks into Duties, Duties into a Position, and similar Positions into a Job.'
+              },
+              {
+                partIdx: 1,
+                type: 'True / False',
+                q: 'Job Analysis evaluates the individual employee’s current job performance rather than the duties and requirements of the role itself.',
+                options: ['True', 'False'],
+                answer: 'False',
+                explanation: 'Job Analysis examines the job itself (duties, conditions, KSAOs); evaluating individual worker performance is Performance Appraisal.'
+              },
+              {
+                partIdx: 1,
+                type: 'Multiple Choice',
+                q: 'Which HR activity relies directly on Job Analysis data to determine the relative internal worth and fair pay grade of different roles?',
+                options: ['Job Evaluation & Compensation', 'Campus Orientation', 'Exit Interview Scheduling', 'Payroll Tax Withholding'],
+                answer: 'Job Evaluation & Compensation',
+                explanation: 'Job Evaluation compares compensable factors (skill, effort, responsibility, working conditions) gathered via Job Analysis.'
+              },
+              {
+                partIdx: 2,
+                type: 'Multiple Choice',
+                q: 'In the 6-Step Job Analysis Process, what is the primary difference between an Organization Chart and a Process Chart?',
+                options: [
+                  'An org chart shows reporting hierarchy, whereas a process chart shows workflow inputs and outputs',
+                  'An org chart lists employee salaries, whereas a process chart lists vacation days',
+                  'An org chart is used only for unions, whereas a process chart is used only for executives',
+                  'There is no difference; both terms refer to the Job Specification'
+                ],
+                answer: 'An org chart shows reporting hierarchy, whereas a process chart shows workflow inputs and outputs',
+                explanation: 'Step 2 reviews both charts: Organization Charts clarify titles/reporting lines, while Process Charts trace detailed task workflows.'
+              },
+              {
+                partIdx: 2,
+                type: 'True / False',
+                q: 'Step 5 of the Job Analysis process requires verifying collected job data with both the job incumbent and the immediate supervisor before drafting final documents.',
+                options: ['True', 'False'],
+                answer: 'True',
+                explanation: 'Joint verification with the worker and supervisor ensures accuracy, catches omissions, and builds organizational buy-in.'
+              },
+              {
+                partIdx: 3,
+                type: 'Multiple Choice',
+                q: 'What is the main limitation of using Direct Observation as the sole Job Analysis data collection method?',
+                options: [
+                  'It is poorly suited for jobs involving heavy mental/cognitive activity and can trigger the Hawthorne Effect',
+                  'It requires every employee to complete a 194-item statistical survey',
+                  'It can only be conducted by external government regulators',
+                  'It produces zero useful information for repetitive manual assembly jobs'
+                ],
+                answer: 'It is poorly suited for jobs involving heavy mental/cognitive activity and can trigger the Hawthorne Effect',
+                explanation: 'Observation cannot directly see mental problem-solving (e.g., software design), and workers may alter behavior when watched.'
+              },
+              {
+                partIdx: 3,
+                type: 'Fill in the Blank',
+                q: 'The quantitative job analysis instrument that scores 194 job elements across six behavioral categories is abbreviated as ___.',
+                answer: 'PAQ',
+                explanation: 'The Position Analysis Questionnaire (PAQ) is a widely used structured, quantitative job analysis tool.'
+              },
+              {
+                partIdx: 4,
+                type: 'Multiple Choice',
+                q: 'Which document specifies the minimum human qualifications—Knowledge, Skills, Abilities, and Other characteristics—needed to perform a job?',
+                options: ['Job Specification', 'Organization Chart', 'Process Flowchart', 'Performance Appraisal Form'],
+                answer: 'Job Specification',
+                explanation: 'The Job Description defines the job’s duties, whereas the Job Specification defines the person’s required KSAOs.'
+              },
+              {
+                partIdx: 4,
+                type: 'Fill in the Blank',
+                q: 'In the KSAO framework, the letter "K" stands for _________.',
+                answer: 'Knowledge',
+                explanation: 'KSAOs stand for Knowledge, Skills, Abilities, and Other characteristics.'
+              },
+              {
+                partIdx: 5,
+                type: 'Multiple Choice',
+                q: 'Adding higher-level autonomy, planning, and decision-making control to a role (vertical loading) is known as:',
+                options: ['Job Enrichment', 'Job Enlargement', 'Job Simplification', 'Job Rotation'],
+                answer: 'Job Enrichment',
+                explanation: 'Job Enrichment loads a job vertically with greater responsibility and autonomy, whereas Job Enlargement adds same-level tasks horizontally.'
+              },
+              {
+                partIdx: 5,
+                type: 'True / False',
+                q: 'Job Enlargement increases the horizontal scope of a job by adding more tasks at a similar skill and responsibility level.',
+                options: ['True', 'False'],
+                answer: 'True',
+                explanation: 'Job Enlargement expands task variety horizontally without adding managerial or vertical decision authority.'
+              }
+            ]
+          },
+          {
+            id: 'lesson-2',
+            number: 2,
+            shortName: 'Lesson 2',
+            name: 'Lesson 2: Organizational Structure & Workflow',
+            category: 'upcoming',
+            available: false,
+            emoji: '🏛️',
+            color: '#EFF9DF',
+            topics: 'Organization Charts, Process Mapping, Span of Control, Division of Labor & Role Alignment',
+            progress: 0,
+            chapters: [],
+            flashcards: [],
+            questions: []
+          },
+          {
+            id: 'lesson-3',
+            number: 3,
+            shortName: 'Lesson 3',
+            name: 'Lesson 3: Qualitative Collection Methods',
+            category: 'upcoming',
+            available: false,
+            emoji: '🎙️',
+            color: '#FEF7DC',
+            topics: 'Structured Incumbent Interviews, Focus Groups, Critical Incident Technique (CIT) & Diary Logs',
+            progress: 0,
+            chapters: [],
+            flashcards: [],
+            questions: []
+          },
+          {
+            id: 'lesson-4',
+            number: 4,
+            shortName: 'Lesson 4',
+            name: 'Lesson 4: Quantitative Job Analysis Tools',
+            category: 'upcoming',
+            available: false,
+            emoji: '📊',
+            color: '#FCE8F1',
+            topics: 'Position Analysis Questionnaire (PAQ), Functional Job Analysis (FJA / DOL) & O*NET Databases',
+            progress: 0,
+            chapters: [],
+            flashcards: [],
+            questions: []
+          },
+          {
+            id: 'lesson-5',
+            number: 5,
+            shortName: 'Lesson 5',
+            name: 'Lesson 5: Writing Job Descriptions (JDs)',
+            category: 'upcoming',
+            available: false,
+            emoji: '✍️',
+            color: '#EFF9DF',
+            topics: 'Action-Verb Duty Statements, Essential vs. Marginal Functions & Performance Standards',
+            progress: 0,
+            chapters: [],
+            flashcards: [],
+            questions: []
+          },
+          {
+            id: 'lesson-6',
+            number: 6,
+            shortName: 'Lesson 6: Job Specifications & KSAOs',
+            category: 'upcoming',
+            available: false,
+            emoji: '🧠',
+            color: '#FEF7DC',
+            topics: 'Translating Tasks to KSAOs, Competency Modeling & Agile Dejobbed Team Roles',
+            progress: 0,
+            chapters: [],
+            flashcards: [],
+            questions: []
+          },
+          {
+            id: 'lesson-7',
+            number: 7,
+            shortName: 'Lesson 7: Job Design & Work Redesign',
+            category: 'upcoming',
+            available: false,
+            emoji: '⚙️',
+            color: '#FCE8F1',
+            topics: 'Hackman & Oldham Model, Herzberg Vertical Enrichment, Job Rotation & Workplace Ergonomics',
+            progress: 0,
+            chapters: [],
+            flashcards: [],
+            questions: []
+          },
+          {
+            id: 'lesson-8',
+            number: 8,
+            shortName: 'Lesson 8: Job Evaluation & EEO Compliance',
+            category: 'upcoming',
+            available: false,
+            emoji: '⚖️',
+            color: '#EFF9DF',
+            topics: 'Point-Factor Job Evaluation, Internal Pay Equity, ADA Accommodations & FLSA Classification',
+            progress: 0,
+            chapters: [],
+            flashcards: [],
+            questions: []
+          }
+        ]
+      }
+    ];
+
+    /* ================= 6. SESSION STATE ================= */
+    let currentUser = { name: 'Alex Rivera', email: 'alex.student@cognoscenti.ai' };
+    let activeSubjectId = 'ja';
+    let activeLessonId = 'lesson-1';
+    let activeChapterIdx = 0;
+    let completedChapters = { 'ja:lesson-1': [0] };
+    let activeLessonCategory = 'all';
+    let searchQuery = '';
+
+    let fcAllSubjectScope = true;
+    let currentFcIndex = 0;
+
+    let currentQIndex = 0;
+    let currentScore = 0;
+    let questionResults = [];
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let toastTimer = null;
+
+    let historyLog = [
+      { subject: 'JA • Lesson 1: Job Analysis Foundations', format: 'Practice (12 Qs)', score: '10 / 12 (83%)', date: 'Today, 8:50 PM', subjectId: 'ja', lessonId: 'lesson-1' },
+      { subject: 'JA • Lesson 1: Job Analysis Foundations', format: 'Practice (12 Qs)', score: '9 / 12 (75%)', date: 'Yesterday', subjectId: 'ja', lessonId: 'lesson-1' }
+    ];
+
+    function getActiveSubject() {
+      return subjectsCatalog.find(s => s.id === activeSubjectId) || subjectsCatalog[0];
+    }
+
+    function getActiveLesson() {
+      const subj = getActiveSubject();
+      return subj.lessons.find(l => l.id === activeLessonId) || subj.lessons[0];
+    }
+
+    function showLockedNotice(msg) {
+      const toast = document.getElementById('locked-toast');
+      const text = document.getElementById('locked-toast-text');
+      text.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
+    }
+
+    /* ================= 7. LOGIN / LOGOUT LOGIC ================= */
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const isRegister = tab.dataset.auth === 'register';
+        document.getElementById('name-field-group').style.display = isRegister ? 'block' : 'none';
+        document.getElementById('auth-heading').innerHTML = isRegister
+          ? 'Join <span>Cognoscenti</span>'
+          : 'Welcome to <span>Cognoscenti</span>';
+        document.getElementById('auth-submit-btn').firstChild.textContent = isRegister
+          ? 'Create Account & Start '
+          : 'Start Step 1: Choose Subject ';
+      });
+    });
+
+    function completeLogin(name, email) {
+      currentUser.name = name || 'Alex Rivera';
+      currentUser.email = email || 'alex.student@cognoscenti.ai';
+      const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-display-name').textContent = currentUser.name;
+      document.getElementById('user-initials').textContent = initials || 'CG';
+
+      document.getElementById('view-login').classList.remove('active');
+      document.getElementById('app-navbar').style.display = 'block';
+      switchView('subjects');
+      renderSubjectsCatalog();
+    }
+
+    function quickDemoLogin() {
+      completeLogin('Alex Rivera', 'alex.student@cognoscenti.ai');
+    }
+
+    document.getElementById('demo-login-top').addEventListener('click', quickDemoLogin);
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const rawName = document.getElementById('auth-name').value.trim();
+      const derivedName = rawName || email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      completeLogin(derivedName, email);
+    });
+
+    function logoutUser() {
+      clearInterval(timerInterval);
+      document.getElementById('app-navbar').style.display = 'none';
+      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-login').classList.add('active');
+    }
+
+    /* ================= 8. STEP-BY-STEP VIEW NAVIGATION ================= */
+    function switchView(viewName) {
+      clearInterval(timerInterval);
+      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById('view-' + viewName);
+      targetView.classList.add('active');
+
+      document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+      if (viewName === 'subjects') {
+        document.getElementById('nav-subjects').classList.add('active');
+        const banner = document.getElementById('subjects-hero-banner');
+        if (banner) {
+          banner.style.animation = 'none';
+          void banner.offsetWidth;
+          banner.style.animation = '';
+        }
+        renderSubjectsCatalog();
+        animateRollingNumbers(targetView);
+      } else if (viewName === 'lessons') {
+        document.getElementById('nav-lessons').classList.add('active');
+        const banner = document.getElementById('lessons-hero-banner');
+        if (banner) {
+          banner.style.animation = 'none';
+          void banner.offsetWidth;
+          banner.style.animation = '';
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= 9. STEP 1: SUBJECTS CATALOG & GLOBAL SEARCH ================= */
+    const heroSearchInput = document.getElementById('hero-search-input');
+    const heroSearchClear = document.getElementById('hero-search-clear');
+
+    function updateSearchQuery(val, shouldScroll = false) {
+      searchQuery = val.trim();
+      heroSearchClear.classList.toggle('visible', searchQuery.length > 0);
+      renderSubjectsCatalog();
+      if (shouldScroll) {
+        document.getElementById('subjects-section-header').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    heroSearchInput.addEventListener('input', (e) => {
+      updateSearchQuery(e.target.value, false);
+    });
+
+    heroSearchClear.addEventListener('click', () => {
+      heroSearchInput.value = '';
+      updateSearchQuery('', false);
+      heroSearchInput.focus();
+    });
+
+    document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      updateSearchQuery(heroSearchInput.value, true);
+    });
+
+    function resetSearchAndFilters() {
+      heroSearchInput.value = '';
+      searchQuery = '';
+      heroSearchClear.classList.remove('visible');
+      renderSubjectsCatalog();
+    }
+
+    function renderSubjectsCatalog() {
+      const grid = document.getElementById('subjects-catalog-grid');
+      const q = searchQuery.toLowerCase();
+
+      const filteredSubjects = subjectsCatalog.filter(subj => {
+        if (!q) return true;
+        return subj.name.toLowerCase().includes(q) ||
+          subj.code.toLowerCase().includes(q) ||
+          subj.description.toLowerCase().includes(q) ||
+          subj.lessons.some(les =>
+            les.name.toLowerCase().includes(q) ||
+            les.topics.toLowerCase().includes(q) ||
+            les.chapters.some(ch =>
+              ch.title.toLowerCase().includes(q) ||
+              ch.paragraphs.some(p => p.toLowerCase().includes(q)) ||
+              ch.bullets.some(b => b.toLowerCase().includes(q))
+            ) ||
+            les.flashcards.some(fc => fc.front.toLowerCase().includes(q) || fc.back.toLowerCase().includes(q))
+          );
+      });
+
+      if (filteredSubjects.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-search-state">
+            <h3 style="font-size:1.15rem;margin-bottom:6px;">No subjects or lessons matched "${searchQuery}"</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;">Try searching for Job Analysis, JA, Lesson 1, Position vs Job, KSAOs, PAQ, or Job Enrichment.</p>
+            <button type="button" class="btn btn-pink btn-sm" onclick="resetSearchAndFilters()">Reset Search</button>
+          </div>
+        `;
+        return;
+      }
+
+      const subjectCardsHtml = filteredSubjects.map(subj => {
+        const availableCount = subj.lessons.filter(l => l.available).length;
+        const totalLessons = subj.lessons.length;
+        const activeLesson = subj.lessons.find(l => l.available) || subj.lessons[0];
+        const masteryPct = activeLesson ? activeLesson.progress : 0;
+
+        // Check if search matched a specific lesson or part inside this subject
+        let matchTag = `${availableCount} of ${totalLessons} Lessons Available`;
+        let quickJumpAction = `openSubjectLessons('${subj.id}')`;
+        if (q) {
+          for (const les of subj.lessons) {
+            const partIdx = les.chapters.findIndex(ch =>
+              ch.title.toLowerCase().includes(q) ||
+              ch.paragraphs.some(p => p.toLowerCase().includes(q)) ||
+              ch.bullets.some(b => b.toLowerCase().includes(q))
+            );
+            if (partIdx >= 0) {
+              matchTag = `Match in ${les.shortName} • ${les.chapters[partIdx].shortLabel}`;
+              quickJumpAction = `openLessonParts('${subj.id}', '${les.id}', 'study', ${partIdx})`;
+              break;
+            }
+            if (les.name.toLowerCase().includes(q) || les.topics.toLowerCase().includes(q)) {
+              matchTag = `Match in ${les.shortName}`;
+              break;
+            }
+          }
+        }
+
+        return `
+          <article class="subject-card">
+            <div class="subject-banner" style="background-color:${subj.color};">
+              <div class="subject-emoji-box">${subj.emoji}</div>
+              <span class="pill-tag" style="background:var(--lime);">✓ ${matchTag}</span>
+            </div>
+            <div class="subject-body">
+              <h3 class="subject-title">${subj.name}</h3>
+              <p class="subject-topics">${subj.description}</p>
+              <div class="progress-wrap">
+                <div class="progress-meta">
+                  <span>Overall Subject Progress (Lesson 1)</span>
+                  <span><span class="roll-counter" data-target="${masteryPct}">0</span>%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-width="${masteryPct}%"></div>
+                </div>
+              </div>
+              <div class="subject-actions">
+                <button type="button" class="btn btn-pink btn-sm" onclick="${quickJumpAction}">
+                  Step 2: Choose Lesson →
+                </button>
+                <button type="button" class="btn btn-lime btn-sm" onclick="openLessonParts('${subj.id}', 'lesson-1', 'study', 0)">
+                  Jump to Lesson 1 Parts
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Add scalable placeholder card showing more subjects will be added next
+      const futureSubjectPlaceholder = !q ? `
+        <article class="subject-card lesson-locked future-subject-card" onclick="showLockedNotice('Additional HR & Management subjects are coming soon — click Job Analysis (JA) to start!')">
+          <div class="subject-banner" style="background-color:#F4F4F5;">
+            <div class="subject-emoji-box">➕</div>
+            <span class="pill-tag" style="background:var(--gallery-surface);color:var(--muted);">Next Subjects Slot</span>
+          </div>
+          <div class="subject-body">
+            <h3 class="subject-title" style="color:var(--muted);">More Subjects Coming Soon</h3>
+            <p class="subject-topics">Future courses will appear right here using the same 3-step flow: <strong>1. Subject → 2. Lessons → 3. Parts</strong>.</p>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span style="color:var(--muted);">Curriculum Status</span>
+                <span style="color:var(--muted);">Expanding</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="0%"></div>
+              </div>
+            </div>
+            <div class="subject-actions single-action">
+              <button type="button" class="btn btn-sm" disabled>
+                🔒 Expanding Soon
+              </button>
+            </div>
+          </div>
+        </article>
+      ` : '';
+
+      grid.innerHTML = subjectCardsHtml + futureSubjectPlaceholder;
+
+      animateRollingNumbers(grid);
+      requestAnimationFrame(() => {
+        grid.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      });
+    }
+
+    /* ================= 10. STEP 2: LESSONS (1–8) FOR SELECTED SUBJECT ================= */
+    function openSubjectLessons(subjectId = 'ja') {
+      activeSubjectId = subjectId || 'ja';
+      const subj = getActiveSubject();
+
+      document.getElementById('stepper-subject-name').textContent = `1. ${subj.name}`;
+      document.getElementById('lessons-subject-code-tag').textContent = `★ STEP 2 • SUBJECT: ${subj.name.toUpperCase()}`;
+      document.getElementById('lessons-hero-heading').innerHTML = `<mark>${subj.name}</mark> — Lessons 1 to ${subj.lessons.length}`;
+
+      switchView('lessons');
+      renderLessonsGrid();
+    }
+
+    function renderLessonsGrid() {
+      const subj = getActiveSubject();
+      const grid = document.getElementById('lessons-grid');
+
+      const filteredLessons = subj.lessons.filter(les => {
+        return activeLessonCategory === 'all' || les.category === activeLessonCategory;
+      });
+
+      grid.innerHTML = filteredLessons.map(les => {
+        if (!les.available) {
+          return `
+            <article class="subject-card lesson-locked" onclick="showLockedNotice('${les.name.replace(/'/g, "\\'")} is Coming Soon — Lesson 1 is unlocked and ready now!')">
+              <div class="subject-banner" style="background-color:${les.color};">
+                <div class="subject-emoji-box">${les.emoji}</div>
+                <span class="pill-tag" style="background:#F4F4F5;color:var(--muted);">🔒 Coming Soon</span>
+              </div>
+              <div class="subject-body">
+                <h3 class="subject-title">${les.name}</h3>
+                <p class="subject-topics">${les.topics}</p>
+                <div class="progress-wrap">
+                  <div class="progress-meta">
+                    <span style="color:var(--muted);">Status</span>
+                    <span style="color:var(--muted);">Unlocks Soon</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" data-width="0%"></div>
+                  </div>
+                </div>
+                <div class="subject-actions">
+                  <button type="button" class="btn btn-sm" disabled>
+                    🔒 Locked
+                  </button>
+                  <button type="button" class="btn btn-sm" disabled>
+                    Coming Soon
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="subject-card">
+            <div class="subject-banner" style="background-color:${les.color};">
+              <div class="subject-emoji-box">${les.emoji}</div>
+              <span class="pill-tag" style="background:var(--lime);">✓ Available • ${les.chapters.length} Parts</span>
+            </div>
+            <div class="subject-body">
+              <h3 class="subject-title">${les.name}</h3>
+              <p class="subject-topics">${les.topics}</p>
+              <div class="progress-wrap">
+                <div class="progress-meta">
+                  <span>Lesson Mastery</span>
+                  <span><span class="roll-counter" data-target="${les.progress}">0</span>%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-width="${les.progress}%"></div>
+                </div>
+              </div>
+              <div class="subject-actions">
+                <button type="button" class="btn btn-lime btn-sm" onclick="openLessonParts('${subj.id}', '${les.id}', 'study', 0)">
+                  Step 3: Study Parts →
+                </button>
+                <button type="button" class="btn btn-pink btn-sm" onclick="openLessonParts('${subj.id}', '${les.id}', 'practice', 0)">
+                  Practice Quiz
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      animateRollingNumbers(grid);
+      requestAnimationFrame(() => {
+        grid.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      });
+    }
+
+    document.querySelectorAll('#lesson-filters .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#lesson-filters .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeLessonCategory = btn.dataset.cat;
+        renderLessonsGrid();
+      });
+    });
+
+    /* ================= 11. STEP 3: PARTS WORKSPACE (STUDY & PRACTICE) ================= */
+    function openLessonParts(subjectId = 'ja', lessonId = 'lesson-1', mode = 'study', chapterIdx = 0) {
+      activeSubjectId = subjectId || 'ja';
+      const subj = getActiveSubject();
+      const targetLesson = subj.lessons.find(l => l.id === lessonId) || subj.lessons[0];
+
+      if (!targetLesson.available) {
+        showLockedNotice(`${targetLesson.name} is Coming Soon — Lesson 1 is unlocked and ready now!`);
+        return;
+      }
+
+      activeLessonId = targetLesson.id;
+      activeChapterIdx = chapterIdx || 0;
+      switchView('workspace');
+
+      document.getElementById('workspace-stepper-wrap').style.display = 'block';
+      document.getElementById('subject-mode-switcher').style.display = 'inline-flex';
+      document.getElementById('func-results').style.display = 'none';
+      document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-study').classList.add('active');
+
+      document.getElementById('ws-step1-label').textContent = `1. ${subj.name}`;
+      document.getElementById('ws-step2-label').textContent = `2. ${targetLesson.shortName}`;
+      document.getElementById('ws-step3-label').textContent = `3. Parts (1–${targetLesson.chapters.length})`;
+      document.getElementById('workspace-subject-pill').textContent = `${targetLesson.emoji} ${subj.code} • ${targetLesson.shortName}`;
+
+      switchSubjectMode(mode);
+    }
+
+    function switchSubjectMode(mode) {
+      clearInterval(timerInterval);
+      const lesson = getActiveLesson();
+
+      const studyTab = document.getElementById('tab-mode-study');
+      const practiceTab = document.getElementById('tab-mode-practice');
+      const studyPanel = document.getElementById('mode-study-panel');
+      const practicePanel = document.getElementById('mode-practice-panel');
+
+      studyTab.classList.remove('active-study');
+      practiceTab.classList.remove('active-practice');
+
+      if (mode === 'study') {
+        studyTab.classList.add('active-study');
+        studyPanel.style.display = 'block';
+        practicePanel.style.display = 'none';
+        renderStudyMode(lesson);
+      } else {
+        practiceTab.classList.add('active-practice');
+        studyPanel.style.display = 'none';
+        practicePanel.style.display = 'block';
+        startPracticeSession(lesson);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ----- MODE 1: MULTI-PART LONG-FORM STUDY GUIDE ----- */
+    function selectChapter(idx) {
+      const lesson = getActiveLesson();
+      activeChapterIdx = Math.max(0, Math.min(lesson.chapters.length - 1, idx));
+      currentFcIndex = 0;
+      renderStudyMode(lesson);
+      document.getElementById('mode-study-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function stepChapter(delta) {
+      selectChapter(activeChapterIdx + delta);
+    }
+
+    function toggleChapterComplete(idx) {
+      const key = `${activeSubjectId}:${activeLessonId}`;
+      if (!completedChapters[key]) completedChapters[key] = [];
+      const list = completedChapters[key];
+      const pos = list.indexOf(idx);
+      if (pos >= 0) {
+        list.splice(pos, 1);
+      } else {
+        list.push(idx);
+      }
+      renderStudyMode(getActiveLesson());
+    }
+
+    function toggleDeepDiveDrawer() {
+      const drawer = document.getElementById('deepdive-drawer');
+      const btn = document.getElementById('deepdive-toggle-btn');
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle('open');
+      btn.textContent = isOpen ? '− Hide Worked Example & Deep Dive' : '+ Show Worked Example & Deep Dive';
+    }
+
+    function renderStudyMode(lesson) {
+      const key = `${activeSubjectId}:${lesson.id}`;
+      const doneList = completedChapters[key] || [];
+      document.getElementById('study-step-badge').textContent =
+        `STEP 3 • ${lesson.chapters.length}-PART STUDY GUIDE (${doneList.length}/${lesson.chapters.length} READ)`;
+      document.getElementById('study-subject-title').textContent = `${lesson.name} — Parts`;
+
+      // Render Part Tabs
+      const tabsBar = document.getElementById('chapter-tabs-bar');
+      tabsBar.innerHTML = lesson.chapters.map((ch, idx) => {
+        const isActive = idx === activeChapterIdx;
+        const isDone = doneList.includes(idx);
+        return `
+          <button type="button"
+            class="chapter-tab-btn ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}"
+            onclick="selectChapter(${idx})">
+            <span>${isDone ? '✓' : `${idx + 1}.`}</span>
+            <span>${ch.shortLabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Active Part Long-Form Article
+      const ch = lesson.chapters[activeChapterIdx];
+      const isChDone = doneList.includes(activeChapterIdx);
+      const articleEl = document.getElementById('longform-article-container');
+
+      articleEl.innerHTML = `
+        <div class="article-meta-row">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill-tag" style="background:var(--pink-soft);color:var(--pink);">PART ${activeChapterIdx + 1} OF ${lesson.chapters.length}</span>
+            <span class="pill-tag">⏱ ${ch.readTime}</span>
+          </div>
+          <button type="button" class="btn btn-sm ${isChDone ? 'btn-lime' : ''}" onclick="toggleChapterComplete(${activeChapterIdx})">
+            ${isChDone ? '✓ Part Completed' : 'Mark Part Read'}
+          </button>
+        </div>
+
+        <h3 class="article-chapter-title">${ch.title}</h3>
+
+        <div class="article-prose">
+          ${ch.paragraphs.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        <ul class="article-bullets">
+          ${ch.bullets.map(b => `<li>${b}</li>`).join('')}
+        </ul>
+
+        <div class="reference-callout">
+          <span class="reference-callout-label">${ch.calloutLabel}</span>
+          <code>${ch.calloutCode}</code>
+        </div>
+
+        <button type="button" class="deepdive-toggle" id="deepdive-toggle-btn" onclick="toggleDeepDiveDrawer()">
+          + Show Worked Example &amp; Deep Dive
+        </button>
+
+        <div class="deepdive-drawer" id="deepdive-drawer">
+          <strong style="display:block;margin-bottom:4px;">${ch.deepDiveTitle}</strong>
+          <span>${ch.deepDiveText}</span>
+        </div>
+      `;
+
+      // Render Key Concepts Summary Cards for this Part
+      document.getElementById('key-concepts-heading').textContent =
+        `KEY CONCEPTS IN PART ${activeChapterIdx + 1}`;
+      const notesGrid = document.getElementById('study-notes-grid');
+      notesGrid.innerHTML = ch.keyConcepts.map(note => `
+        <div class="study-note-card">
+          <h4>${note.title}</h4>
+          <p>${note.body}</p>
+        </div>
+      `).join('');
+
+      // Update Part Step Buttons
+      const prevBtn = document.getElementById('prev-part-btn');
+      const nextBtn = document.getElementById('next-part-btn');
+      prevBtn.disabled = activeChapterIdx === 0;
+      if (activeChapterIdx < lesson.chapters.length - 1) {
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = `Next: ${lesson.chapters[activeChapterIdx + 1].shortLabel} →`;
+      } else {
+        nextBtn.style.display = 'none';
+      }
+
+      renderFlashcard();
+    }
+
+    function getScopedFlashcards(lesson) {
+      if (fcAllSubjectScope) return lesson.flashcards;
+      const scoped = lesson.flashcards.filter(c => c.partIdx === activeChapterIdx);
+      return scoped.length ? scoped : lesson.flashcards;
+    }
+
+    function toggleFlashcardScope() {
+      fcAllSubjectScope = !fcAllSubjectScope;
+      currentFcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const lesson = getActiveLesson();
+      const deck = getScopedFlashcards(lesson);
+      if (currentFcIndex >= deck.length) currentFcIndex = 0;
+      const card = deck[currentFcIndex];
+      const box = document.getElementById('flashcard-box');
+
+      const scopeBtn = document.getElementById('fc-scope-toggle');
+      scopeBtn.textContent = fcAllSubjectScope
+        ? `Showing: Full Deck (${lesson.flashcards.length} Cards)`
+        : `Showing: Part ${activeChapterIdx + 1} (${deck.length} Cards)`;
+
+      box.classList.remove('flipped');
+      document.getElementById('fc-side-tag').textContent = `PART ${card.partIdx + 1} • TERM / CONCEPT`;
+      document.getElementById('fc-card-text').textContent = card.front;
+      document.getElementById('fc-counter').textContent =
+        `Card ${currentFcIndex + 1} of ${deck.length}`;
+    }
+
+    function flipFlashcard() {
+      const lesson = getActiveLesson();
+      const deck = getScopedFlashcards(lesson);
+      const card = deck[currentFcIndex];
+      const box = document.getElementById('flashcard-box');
+      const isFlipped = box.classList.toggle('flipped');
+
+      document.getElementById('fc-side-tag').textContent = isFlipped
+        ? `PART ${card.partIdx + 1} • DEFINITION / ANSWER`
+        : `PART ${card.partIdx + 1} • TERM / CONCEPT`;
+      document.getElementById('fc-card-text').textContent = isFlipped ? card.back : card.front;
+    }
+
+    function stepFlashcard(dir) {
+      const lesson = getActiveLesson();
+      const deck = getScopedFlashcards(lesson);
+      currentFcIndex = (currentFcIndex + dir + deck.length) % deck.length;
+      renderFlashcard();
+    }
+
+    /* ----- MODE 2: PRACTICE MODE (12 QUESTIONS + QUESTION MAP) ----- */
+    function startPracticeSession(lesson) {
+      currentQIndex = 0;
+      currentScore = 0;
+      questionResults = new Array(lesson.questions.length).fill(null);
+      secondsElapsed = 0;
+
+      document.getElementById('quiz-active-panel').style.display = 'block';
+      document.getElementById('quiz-result-panel').style.display = 'none';
+      document.getElementById('quiz-timer').textContent = '⏱ 00:00';
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+        const secs = String(secondsElapsed % 60).padStart(2, '0');
+        document.getElementById('quiz-timer').textContent = `⏱ ${mins}:${secs}`;
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function renderQuestionMap(lesson) {
+      const mapEl = document.getElementById('quiz-question-map');
+      mapEl.innerHTML = lesson.questions.map((_, idx) => {
+        const res = questionResults[idx];
+        let cls = 'q-map-pill';
+        if (idx === currentQIndex) cls += ' current';
+        else if (res === true) cls += ' done-ok';
+        else if (res === false) cls += ' done-bad';
+        return `<span class="${cls}">Q${idx + 1}</span>`;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const lesson = getActiveLesson();
+      const qObj = lesson.questions[currentQIndex];
+
+      renderQuestionMap(lesson);
+      document.getElementById('quiz-chapter-tag').textContent = `PART ${qObj.partIdx + 1} • PRACTICE`;
+      document.getElementById('quiz-type-tag').textContent = qObj.type;
+      document.getElementById('quiz-progress-label').textContent =
+        `Question ${currentQIndex + 1} / ${lesson.questions.length}`;
+
+      const qTitle = document.getElementById('quiz-question-text');
+      qTitle.style.animation = 'none';
+      void qTitle.offsetWidth;
+      qTitle.style.animation = '';
+      qTitle.textContent = qObj.q;
+
+      const expBox = document.getElementById('quiz-explanation');
+      expBox.classList.remove('show');
+      expBox.textContent = '';
+      document.getElementById('quiz-next-btn').style.display = 'none';
+
+      const optionsStack = document.getElementById('quiz-options-stack');
+      const blankWrap = document.getElementById('quiz-blank-wrap');
+
+      if (qObj.type === 'Fill in the Blank') {
+        optionsStack.innerHTML = '';
+        blankWrap.style.display = 'block';
+        const blankInput = document.getElementById('quiz-blank-input');
+        blankInput.value = '';
+        blankInput.disabled = false;
+        document.getElementById('quiz-blank-submit').disabled = false;
+      } else {
+        blankWrap.style.display = 'none';
+        optionsStack.innerHTML = qObj.options.map((opt, idx) => `
+          <button type="button" class="option-btn" data-val="${opt.replace(/"/g, '&quot;')}">
+            <span class="option-key">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        optionsStack.querySelectorAll('.option-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleChoiceAnswer(btn, qObj));
+        });
+      }
+    }
+
+    function handleChoiceAnswer(selectedBtn, qObj) {
+      const allBtns = document.querySelectorAll('#quiz-options-stack .option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const chosen = selectedBtn.dataset.val;
+      const isCorrect = chosen.toLowerCase() === qObj.answer.toLowerCase();
+      questionResults[currentQIndex] = isCorrect;
+
+      if (isCorrect) {
+        selectedBtn.classList.add('correct');
+        currentScore++;
+      } else {
+        selectedBtn.classList.add('wrong');
+        allBtns.forEach(b => {
+          if (b.dataset.val.toLowerCase() === qObj.answer.toLowerCase()) {
+            b.classList.add('correct');
+          }
+        });
+      }
+      revealExplanation(isCorrect, qObj);
+    }
+
+    document.getElementById('quiz-blank-submit').addEventListener('click', () => {
+      const lesson = getActiveLesson();
+      const qObj = lesson.questions[currentQIndex];
+      const inputEl = document.getElementById('quiz-blank-input');
+      const userVal = inputEl.value.trim();
+      if (!userVal) return;
+
+      inputEl.disabled = true;
+      document.getElementById('quiz-blank-submit').disabled = true;
+      const isCorrect = userVal.toLowerCase() === qObj.answer.toLowerCase();
+      questionResults[currentQIndex] = isCorrect;
+      if (isCorrect) currentScore++;
+      revealExplanation(isCorrect, qObj);
+    });
+
+    function revealExplanation(isCorrect, qObj) {
+      const lesson = getActiveLesson();
+      renderQuestionMap(lesson);
+
+      const expBox = document.getElementById('quiz-explanation');
+      expBox.innerHTML = `<strong>${isCorrect ? '✓ Correct!' : `✕ Answer: ${qObj.answer}`}</strong> — ${qObj.explanation}`;
+      expBox.classList.add('show');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = currentQIndex + 1 < lesson.questions.length
+        ? 'Next Question →'
+        : 'Finish & See Score →';
+    }
+
+    document.getElementById('quiz-next-btn').addEventListener('click', () => {
+      const lesson = getActiveLesson();
+      currentQIndex++;
+      if (currentQIndex < lesson.questions.length) {
+        renderQuestion();
+      } else {
+        finishQuiz(lesson);
+      }
+    });
+
+    function finishQuiz(lesson) {
+      clearInterval(timerInterval);
+      const subj = getActiveSubject();
+      document.getElementById('quiz-active-panel').style.display = 'none';
+      document.getElementById('quiz-result-panel').style.display = 'block';
+
+      const total = lesson.questions.length;
+      const pct = Math.round((currentScore / total) * 100);
+      document.getElementById('result-score-headline').textContent =
+        `You scored ${currentScore} / ${total} (${pct}%)`;
+
+      lesson.progress = Math.min(100, Math.max(lesson.progress, pct));
+
+      historyLog.unshift({
+        subject: `${subj.code} • ${lesson.name}`,
+        format: `Practice (${total} Qs)`,
+        score: `${currentScore} / ${total} (${pct}%)`,
+        date: 'Just now',
+        subjectId: subj.id,
+        lessonId: lesson.id
+      });
+      const statQuizzes = document.getElementById('stat-quizzes');
+      statQuizzes.dataset.target = historyLog.length;
+      statQuizzes.textContent = historyLog.length;
+    }
+
+    document.getElementById('retry-quiz-btn').addEventListener('click', () => {
+      startPracticeSession(getActiveLesson());
+    });
+
+    /* ================= 12. SCORE HISTORY VIEW ================= */
+    function openResultsView() {
+      switchView('workspace');
+      document.getElementById('workspace-stepper-wrap').style.display = 'none';
+      document.getElementById('subject-mode-switcher').style.display = 'none';
+      document.getElementById('mode-study-panel').style.display = 'none';
+      document.getElementById('mode-practice-panel').style.display = 'none';
+      document.getElementById('func-results').style.display = 'block';
+      document.getElementById('workspace-subject-pill').textContent = '📊 Score History';
+
+      document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-results').classList.add('active');
+
+      const tbody = document.getElementById('results-tbody');
+      tbody.innerHTML = historyLog.map(row => `
+        <tr>
+          <td><strong>${row.subject}</strong></td>
+          <td>${row.format}</td>
+          <td><span class="pill-tag" style="background:var(--lime-soft);">${row.score}</span></td>
+          <td style="color:var(--muted);">${row.date}</td>
+          <td style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sm btn-lime" onclick="openLessonParts('${row.subjectId}', '${row.lessonId}', 'study')">Study Parts</button>
+            <button type="button" class="btn btn-sm btn-pink" onclick="openLessonParts('${row.subjectId}', '${row.lessonId}', 'practice')">Practice</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+  </script>
+<script>(function(){const root=document.documentElement;const media=window.matchMedia('(prefers-color-scheme: dark)');const buttons=[...document.querySelectorAll('[data-theme-toggle]')];let saved=null;try{saved=localStorage.getItem('cognoscenti-ui-theme')}catch(e){}let preference=!!saved;function apply(theme,persist){root.dataset.theme=theme;buttons.forEach(button=>{const dark=theme==='dark';button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');const icon=button.querySelector('[data-theme-icon]');const label=button.querySelector('[data-theme-label]');if(icon)icon.textContent=dark?'☼':'☾';if(label)label.textContent=dark?'Light mode':'Dark mode'});if(persist){preference=true;try{localStorage.setItem('cognoscenti-ui-theme',theme)}catch(e){}}}apply(saved==='dark'||saved==='light'?saved:(media.matches?'dark':'light'),false);buttons.forEach(button=>button.addEventListener('click',()=>apply(root.dataset.theme==='dark'?'light':'dark',true)));const sync=event=>{if(!preference)apply(event.matches?'dark':'light',false)};if(media.addEventListener)media.addEventListener('change',sync);else if(media.addListener)media.addListener(sync)})();</script>
+</body>
+</html>
+Processed and analyzed in code

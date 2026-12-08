@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="Cognoscenti study hub: explore lessons, active recall, teacher coaching, and practice.">
+  <title>Cognoscenti — Study Hub</title>
+  <style>
+    :root{color-scheme:light;--paper:#f4f0e7;--surface:#fffdf8;--ink:#171717;--muted:#5d5a55;--line:#171717;--purple:#7b4bd1;--pink:#ff79b0;--cyan:#78e1dd;--yellow:#ffd65b;--shadow:5px 5px 0 var(--ink)}
+    [data-theme="dark"]{color-scheme:dark;--paper:#111827;--surface:#1f2937;--ink:#f9fafb;--muted:#c3c9d2;--line:#f9fafb;--purple:#c4a1ff;--pink:#ff91bd;--cyan:#78e1dd;--yellow:#ffdf70;--shadow:5px 5px 0 #05070a}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Geist",Inter,ui-sans-serif,system-ui,sans-serif}button,a{font:inherit;color:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:28px 24px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:2px solid var(--line);padding-bottom:18px}.brand{font-size:1.1rem;font-weight:900;letter-spacing:-.04em}.top-actions{display:flex;align-items:center;gap:12px}.badge,.button{border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);background:var(--surface);padding:9px 13px;font-weight:800}.badge{font-size:.78rem}.button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:26px;padding:54px 0 38px;align-items:stretch}.hero-copy{padding:32px;border:2px solid var(--line);box-shadow:var(--shadow);background:var(--yellow);color:#171717}.eyebrow{text-transform:uppercase;font-weight:900;font-size:.75rem;letter-spacing:.08em}.hero h1{font-size:clamp(2.7rem,7vw,5.6rem);line-height:.93;letter-spacing:-.075em;margin:15px 0 20px;max-width:780px}.hero p{font-size:1.05rem;max-width:620px;margin:0 0 24px}.hero-art{border:2px solid var(--line);box-shadow:var(--shadow);background:var(--cyan);display:grid;place-items:center;min-height:260px;overflow:hidden}.hero-art img{width:min(90%,300px);height:260px;object-fit:contain}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 16px}.section-head h2{margin:0;font-size:1.8rem;letter-spacing:-.05em}.section-head p{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--surface);border:2px solid var(--line);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;min-height:220px}.card:nth-child(2){background:color-mix(in srgb,var(--pink) 22%,var(--surface))}.card:nth-child(3){background:color-mix(in srgb,var(--cyan) 23%,var(--surface))}.card:nth-child(4){background:color-mix(in srgb,var(--purple) 20%,var(--surface))}.card:nth-child(5){background:color-mix(in srgb,var(--yellow) 25%,var(--surface))}.card-top{display:flex;justify-content:space-between;align-items:center}.number{font-weight:900;font-size:.8rem}.tag{border:1.5px solid var(--line);padding:3px 8px;font-size:.7rem;font-weight:900}.card h3{font-size:1.45rem;line-height:1.1;letter-spacing:-.04em;margin:20px 0 9px}.card p{margin:0 0 18px;color:var(--muted);max-width:52ch}.card .button{margin-top:auto;align-self:flex-start;text-decoration:none}.feature-strip{border:2px solid var(--line);box-shadow:var(--shadow);padding:22px;background:var(--surface);margin-top:34px}.feature-strip h2{margin:0 0 14px;font-size:1.3rem}.features{display:flex;flex-wrap:wrap;gap:9px}.feature{border:1.5px solid var(--line);padding:7px 10px;font-size:.84rem;font-weight:750}.foot{margin-top:40px;border-top:2px solid var(--line);padding-top:14px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+    @media(max-width:720px){.wrap{padding:18px 16px 48px}.hero{grid-template-columns:1fr;padding-top:30px}.hero-art{min-height:180px}.hero-art img{height:190px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.top{align-items:flex-start}.badge{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><a class="brand" href="index.html" aria-label="Cognoscenti home">COGNOSCENTI / STUDY HUB</a><div class="top-actions"><span class="badge">STUDY • RECALL • PRACTICE</span><button class="button" id="theme-toggle" type="button" aria-label="Switch color theme">Dark mode</button></div></header>
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">Your learning desk</div><h1>Make knowledge stick.</h1><p>Pick a course to read structured lessons, work through active-recall cards, get teacher hints, and check your understanding with practice.</p><a class="button" href="apps/Cog3.html">Open study workspace →</a></div><div class="hero-art" aria-label="Illustrated study companion"><img src="models/character-02-glasses-boy.svg" alt="Friendly illustrated study companion"></div></section>
+    <div class="section-head"><div><div class="eyebrow">Five ways in</div><h2>Choose a study workspace</h2></div><p>Each keeps its own course material and learning flow.</p></div>
+    <section class="grid" aria-label="Study workspaces">
+      <article class="card"><div class="card-top"><span class="number">01</span><span class="tag">ALL-ROUND</span></div><h3>Study &amp; Practice</h3><p>Subject catalog, lesson progression, coach characters, flashcards, quizzes, and saved progress.</p><a class="button" href="apps/Cog3.html">Open workspace →</a></article>
+      <article class="card"><div class="card-top"><span class="number">02</span><span class="tag">COURSE GUIDE</span></div><h3>Job Analysis Guide</h3><p>Long-form Job Analysis chapters with searchable content, review cards, and practice sessions.</p><a class="button" href="apps/Cog2.html">Read guide →</a></article>
+      <article class="card"><div class="card-top"><span class="number">03</span><span class="tag">COURSE LIBRARY</span></div><h3>Multi-Subject Library</h3><p>Browse a wider course set with chapter guides, topic search, recall cards, and quizzes.</p><a class="button" href="apps/gemini-code-1795181868304.html">Browse library →</a></article>
+      <article class="card"><div class="card-top"><span class="number">04</span><span class="tag">LEARNING PATH</span></div><h3>Subject → Lesson → Parts</h3><p>Follow a clear hierarchy from a subject into lessons and focused lesson parts.</p><a class="button" href="apps/Cog1.html">Follow the path →</a></article>
+      <article class="card"><div class="card-top"><span class="number">05</span><span class="tag">FOCUSED LESSON</span></div><h3>Job Analysis · Lesson 1</h3><p>Focused lesson study with animated teacher prompts, selectable parts, and tailored practice.</p><a class="button" href="apps/cognoscenti_job_analysis_hrm1118e_lesson_1.html">Study Lesson 1 →</a></article>
+    </section>
+    <section class="feature-strip"><h2>Shared strengths</h2><div class="features"><span class="feature">Structured lesson reading</span><span class="feature">Active recall cards</span><span class="feature">Teacher coaching</span><span class="feature">Practice and score history</span><span class="feature">Saved study state</span><span class="feature">Light and dark themes</span><span class="feature">Responsive layout</span></div></section>
+    <footer class="foot"><span>Independent study hub · Works as a static site</span><span>Progress stays in this browser.</span></footer>
+  </main>
+  <script>
+    const root=document.documentElement;
+    const toggle=document.getElementById('theme-toggle');
+    const stored=localStorage.getItem('cognoscenti-hub-theme');
+    const initial=stored||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    function setTheme(theme){root.dataset.theme=theme;toggle.textContent=theme==='dark'?'Light mode':'Dark mode';toggle.setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} theme`);localStorage.setItem('cognoscenti-hub-theme',theme)}
+    setTheme(initial);
+    toggle.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+  </script>
+</body>
+</html>
