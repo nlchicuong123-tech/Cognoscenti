@@ -1,7 +1,10 @@
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import { createClient } from '@supabase/supabase-js';
+import WebSocket from 'ws';
 import { supabaseAdmin } from '../lib/supabaseAdmin.js';
+
+if (!globalThis.WebSocket) globalThis.WebSocket = WebSocket;
 
 export const adminAuthRoutes = express.Router();
 
@@ -42,7 +45,7 @@ adminAuthRoutes.post('/auth/redeem-code', async (req, res) => {
     const { data: row, error } = await supabaseAdmin.from('access_codes').select('*').eq('code', code).maybeSingle();
     if (error) throw error;
     if (!row || !row.is_active || (row.expires_at && new Date(row.expires_at).getTime() < Date.now())) {
-      return res.status(403).json({ error: 'Access code is invalid, expired, or disabled.' });
+      return res.status(403).json({ error: 'Mã truy cập không hợp lệ, đã hết hạn hoặc đã bị khóa. Vui lòng kiểm tra lại hoặc liên hệ quản trị viên.' });
     }
 
     const email = `student-${row.id}@cognoscenti.local`;
@@ -69,7 +72,8 @@ adminAuthRoutes.post('/auth/redeem-code', async (req, res) => {
 
     const authKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
     const authClient = createClient(process.env.SUPABASE_URL, authKey, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      realtime: { transport: WebSocket }
     });
     const { data: signedIn, error: signInError } = await authClient.auth.signInWithPassword({ email, password });
     if (signInError || !signedIn.session) throw signInError || new Error('Sign-in did not return a session.');
@@ -145,13 +149,9 @@ adminAuthRoutes.patch('/admin/codes/:id', requireAdminSecret, async (req, res) =
 adminAuthRoutes.delete('/admin/codes/:id', requireAdminSecret, async (req, res) => {
   if (serviceUnavailable(res)) return;
   try {
-    const { data: row, error: readError } = await supabaseAdmin.from('access_codes')
-      .select('id,is_active,claimed_user_id').eq('id', req.params.id).maybeSingle();
-    if (readError) throw readError;
-    if (!row) return res.status(404).json({ error: 'Access code not found.' });
-    if (row.claimed_user_id && row.is_active) return res.status(409).json({ error: 'Only unused or revoked codes can be deleted.' });
-    const { error } = await supabaseAdmin.from('access_codes').delete().eq('id', row.id);
+    const { data, error } = await supabaseAdmin.from('access_codes').delete().eq('id', req.params.id).select('id').maybeSingle();
     if (error) throw error;
+    if (!data) return res.status(404).json({ error: 'Access code not found.' });
     return res.status(204).end();
   } catch (error) {
     console.error('[admin-codes] delete failed:', error.message);

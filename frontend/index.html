@@ -58,13 +58,13 @@
       <div class="login-card">
         <div class="login-form-side">
           <div class="login-tabs" role="tablist" aria-label="Phương thức đăng nhập">
-            <button type="button" class="login-tab active" id="access-code-tab" role="tab" aria-selected="true" aria-controls="access-code-panel" data-auth-target="code">Mã truy cập</button>
+            <button type="button" class="login-tab active" id="access-code-tab" role="tab" aria-selected="true" aria-controls="access-code-form" data-auth-target="code">Đăng nhập bằng Mã truy cập</button>
             <button type="button" class="login-tab" id="email-login-tab" role="tab" aria-selected="false" aria-controls="email-auth-panel" data-auth-target="email">Email / Mật khẩu</button>
           </div>
           <h1 class="login-title" id="login-heading">Vào học cùng <span>Cognoscenti</span></h1>
           <p class="login-subtitle" id="login-subtitle">Nhập mã lớp được cấp để mở khóa khóa học của bạn.</p>
           <form id="access-code-form" class="login-access-panel" aria-labelledby="access-code-tab">
-            <label class="login-field"><span>Access Code</span><input id="access-code" name="code" type="text" placeholder="COG-ABCD-EF" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+            <label class="login-field"><span>Mã truy cập</span><input id="access-code" name="code" type="text" placeholder="COG-ABCD-EF" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
             <label class="login-field"><span>Tên hiển thị</span><input id="access-display-name" name="displayName" type="text" placeholder="Tên của bạn" maxlength="120" autocomplete="name"></label>
             <button type="submit" class="btn btn-lime btn-block" id="redeem-code-submit">Vào học ngay</button>
             <p id="code-auth-status" class="auth-status" role="status" aria-live="polite"></p>
