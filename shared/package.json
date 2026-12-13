@@ -1,0 +1,12 @@
+{
+  "name": "@cognoscenti/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./course.schema.js"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

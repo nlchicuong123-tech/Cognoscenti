@@ -1,0 +1,70 @@
+@layer layout {
+/* Global reset and viewport layout primitives extracted from the reference. */
+
+/* Shared app-shell layout primitives. */
+
+    /* =====================================================================
+       1. NEO-BRUTALIST DESIGN TOKENS
+       ===================================================================== */
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+
+    /* =====================================================================
+       3. BASE PAGE & BACKGROUND GRAPH-PAPER ARTWORK LAYER
+       ===================================================================== */
+    body {
+      font-family: 'Plus Jakarta Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--canvas);
+      background-image: radial-gradient(#D6CCB4 1.35px, transparent 1.35px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+
+
+    /* =====================================================================
+       4. SHARED TOP NAVBAR
+       ===================================================================== */
+    .top-navbar {
+      background: var(--white);
+      border-bottom: var(--border-4);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 10px 0;
+    }
+
+
+
+    /* =====================================================================
+       6. VIEW PANELS & VIEW 1: SUBJECTS INDEX (FIXED CHARACTER #1: STUDENT)
+       ===================================================================== */
+    .view-panel {
+      display: none;
+      padding: 24px 0 48px;
+    }
+
+.container{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+.view-panel.active{display:block}
+
+#subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),460px));gap:20px;align-items:stretch;align-content:start;margin-bottom:24px}
+.explore-header-row,.filter-pills{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:100%}
+.filter-pills{min-width:0}
+@media(max-width:640px){#subjects-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+
+.subject-flow-container{display:flex;flex-direction:column;gap:20px;min-width:0}
+.subject-mode-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),360px));justify-content:center;gap:20px;width:100%;max-width:100%}
+.subject-lessons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;width:100%;max-width:100%;min-height:0}
+@media(min-width:881px){.view-panel.subject-flow-view.active{display:flex;height:calc(100dvh - 62px);padding:12px 0 14px;overflow:hidden}.subject-flow-container{height:100%;min-height:0}.subject-lessons-grid{flex:1;overflow-y:auto;align-content:start}}
+@media(max-width:880px){.view-panel.subject-flow-view.active{display:block;min-height:calc(100dvh - 62px);overflow:visible}.subject-flow-container{min-height:calc(100dvh - 92px)}}}

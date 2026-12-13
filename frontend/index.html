@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF6E9" />
+  <title>Cognoscenti — Job Analysis (HRM1118E) Study &amp; Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/layout.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+</head>
+<body>
+
+  <!-- Background Graph-Paper Artwork Layer -->
+  <div class="bg-artwork-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <pattern id="zebraStripes" width="24" height="24" patternTransform="rotate(-38)" patternUnits="userSpaceOnUse" opacity="0.45">
+          <rect width="12" height="24" fill="#E2D8C0"/>
+          <rect x="12" width="12" height="24" fill="transparent"/>
+        </pattern>
+      </defs>
+      <polygon points="1030,0 1440,0 1440,340 1230,340" fill="url(#zebraStripes)"/>
+      <polygon points="0,480 280,480 440,900 0,900" fill="url(#zebraStripes)"/>
+
+      
+      
+
+      
+      
+
+      <path d="M62 150L70 172L92 180L70 188L62 210L54 188L32 180L54 172L62 150Z" fill="#F6C324" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M104 232L109 246L123 251L109 256L104 270L99 256L85 251L99 246L104 232Z" fill="#92CC34" stroke="#020202" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="122" cy="184" r="4.5" fill="#020202"/>
+
+      <path d="M34 316C48 304 56 330 70 318C84 306 92 332 106 320C116 312 122 326 130 322" stroke="#020202" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M1018 468C1034 454 1044 484 1060 470C1076 456 1086 486 1102 472C1118 458 1126 482 1138 472" stroke="#020202" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1018 468C1034 454 1044 484 1060 470C1076 456 1086 486 1102 472C1118 458 1126 482 1138 472" stroke="#E56399" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="1166" cy="472" r="4.5" fill="#020202"/>
+
+      <path d="M74 446L81 462L98 464L85 476L88 493L74 484L60 493L63 476L50 464L67 462L74 446Z" fill="#F6C324" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M1352 544L1359 560L1376 562L1363 574L1366 591L1352 582L1338 591L1341 574L1328 562L1345 560L1352 544Z" fill="#92CC34" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <path d="M1384 686L1391 706L1411 713L1391 720L1384 740L1377 720L1357 713L1377 706L1384 686Z" fill="#E56399" stroke="#020202" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M1344 746L1350 762L1366 768L1350 774L1344 790L1338 774L1322 768L1338 762L1344 746Z" fill="#92CC34" stroke="#020202" stroke-width="2.4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <main id="view-login" class="view-panel login-panel active">
+    <div class="container login-wrap">
+      <div class="login-topbar">
+        <div class="login-brand"><span class="login-brand-mark" aria-hidden="true">✦</span> Cognoscenti</div>
+        <button type="button" class="btn btn-sm" id="demo-login-top">Instant Demo Login →</button>
+      </div>
+      <div class="login-card">
+        <div class="login-form-side">
+          <div class="login-tabs" role="tablist" aria-label="Phương thức đăng nhập">
+            <button type="button" class="login-tab active" id="access-code-tab" role="tab" aria-selected="true" aria-controls="access-code-panel" data-auth-target="code">Mã truy cập</button>
+            <button type="button" class="login-tab" id="email-login-tab" role="tab" aria-selected="false" aria-controls="email-auth-panel" data-auth-target="email">Email / Mật khẩu</button>
+          </div>
+          <h1 class="login-title" id="login-heading">Vào học cùng <span>Cognoscenti</span></h1>
+          <p class="login-subtitle" id="login-subtitle">Nhập mã lớp được cấp để mở khóa khóa học của bạn.</p>
+          <form id="access-code-form" class="login-access-panel" aria-labelledby="access-code-tab">
+            <label class="login-field"><span>Access Code</span><input id="access-code" name="code" type="text" placeholder="COG-ABCD-EF" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+            <label class="login-field"><span>Tên hiển thị</span><input id="access-display-name" name="displayName" type="text" placeholder="Tên của bạn" maxlength="120" autocomplete="name"></label>
+            <button type="submit" class="btn btn-lime btn-block" id="redeem-code-submit">Vào học ngay</button>
+            <p id="code-auth-status" class="auth-status" role="status" aria-live="polite"></p>
+          </form>
+          <div id="email-auth-panel" class="email-auth-panel" role="tabpanel" aria-labelledby="email-login-tab" hidden>
+            <div class="login-tabs email-mode-tabs" role="tablist" aria-label="Email account action">
+              <button type="button" class="login-tab active" data-login-mode="login" aria-selected="true">Sign In</button>
+              <button type="button" class="login-tab" data-login-mode="register" aria-selected="false">Create Account</button>
+            </div>
+            <form id="login-form">
+              <label class="login-field" id="login-name-field" hidden><span>Full name</span><input id="login-name" type="text" placeholder="Alex Rivera" autocomplete="name"></label>
+              <label class="login-field"><span>Email address</span><input id="login-email" type="email" value="alex.student@cognoscenti.ai" required autocomplete="email"></label>
+              <label class="login-field"><span>Password</span><input id="login-password" type="password" value="study-demo" required autocomplete="current-password"></label>
+              <button type="button" class="login-demo-link forgot-password-button" id="forgot-password">Forgot password?</button>
+              <div class="login-row"><label><input id="remember-session" type="checkbox" checked> Remember this session</label><button class="login-demo-link" type="button" id="use-demo">Trải nghiệm thử (Guest Demo)</button></div>
+              <button type="submit" class="btn btn-pink btn-block" id="login-submit">Start studying →</button>
+              <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="login-divider">LOCAL STUDY DEMO</div>
+          <p class="login-subtitle login-footer-copy">Continue as Guest Demo for local practice.</p>
+          <div class="login-footer-actions"><button class="login-demo-link" type="button" id="use-demo-secondary">Trải nghiệm thử (Guest Demo)</button><button class="login-demo-link admin-portal-link" type="button" id="open-admin-portal">Admin Portal</button></div>
+        </div>
+        <aside class="login-art" aria-label="Study steps illustration">
+          <div class="login-art-top"><span class="login-sticker">SUBJECT → LESSON → PARTS</span><span class="login-sticker">HRM1118E</span></div>
+          <div class="login-art-stack" aria-hidden="true"><div class="login-book">✎</div><div class="login-note">READ<br>RECALL<br>PRACTICE</div></div>
+          <div class="login-art-copy"><strong>Build understanding that lasts.</strong>Short lesson cards, helpful teacher prompts, and practice that checks what you remember.</div>
+        </aside>
+      </div>
+      <div class="login-topbar"><span class="hero-kicker">JOB ANALYSIS · LESSON 1</span><span class="muted">Progress saved on this device</span></div>
+    </div>
+  </main>
+
+  <main id="view-admin" class="view-panel admin-panel">
+    <div class="container admin-wrap">
+      <header class="admin-topbar"><button type="button" class="btn btn-white admin-back" id="admin-back-login">← Quay lại Đăng nhập</button><span class="nb-badge badge-yellow">ADMIN PORTAL</span></header>
+      <section class="admin-card">
+        <h1>Access Code Manager</h1>
+        <p class="admin-intro">Create, review, revoke, and copy student access codes.</p>
+        <form id="admin-gate-form" class="admin-gate-form">
+          <label class="login-field"><span>Admin Secret</span><input id="admin-secret-input" type="password" autocomplete="current-password" required></label>
+          <button type="submit" class="btn btn-lime">Unlock Admin Portal</button>
+          <p id="admin-gate-status" class="auth-status" role="status" aria-live="polite"></p>
+        </form>
+        <div id="admin-workspace" hidden>
+          <form id="admin-code-form" class="admin-generator">
+            <h2>Generate codes</h2>
+            <label class="login-field"><span>Số lượng (1–50)</span><input id="admin-code-count" type="number" min="1" max="50" value="1" required></label>
+            <label class="login-field"><span>Tiền tố</span><input id="admin-code-prefix" type="text" value="COG" maxlength="10" required></label>
+            <label class="login-field"><span>Nhãn lớp/sinh viên</span><input id="admin-code-label" type="text" maxlength="160" placeholder="HRM1118E - Nhóm 1"></label>
+            <label class="login-field"><span>Hạn dùng (ngày; trống = vĩnh viễn)</span><input id="admin-code-expiry" type="number" min="1" max="3650" placeholder="Không hết hạn"></label>
+            <button type="submit" class="btn btn-lime">+ Tạo mã mới</button>
+          </form>
+          <div class="admin-table-heading"><h2>Access codes</h2><button type="button" class="btn btn-white" id="copy-unused-codes">Copy tất cả mã chưa dùng</button></div>
+          <p id="admin-codes-status" class="auth-status" role="status" aria-live="polite"></p>
+          <div class="admin-table-wrap"><table class="admin-codes-table"><thead><tr><th>Mã</th><th>Nhãn</th><th>Trạng thái</th><th>Tên sinh viên đã nhận</th><th>Lần dùng cuối</th><th>Thao tác</th></tr></thead><tbody id="admin-codes-body"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Top Navbar -->
+  <header class="top-navbar" id="app-navbar">
+    <div class="container nav-row">
+      <a href="#" class="brand-logo" role="button" aria-label="Cognoscenti home: Subjects" onclick="event.preventDefault(); switchView('subjects')" onkeydown="if(event.code === 'Space'){event.preventDefault(); switchView('subjects')}">
+        <span class="brand-badge">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        Cognoscenti
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button type="button" class="nav-tab active" id="tab-subjects" onclick="switchView('subjects')">Subjects</button>
+        <button type="button" class="nav-tab" id="tab-study" onclick="startStepStudy(activePartIdx, activeCardIdx)">Study Cards</button>
+        <button type="button" class="nav-tab" id="tab-practice" onclick="openPracticeWizard(1)">Practice</button>
+        <button type="button" class="nav-tab" id="tab-history" onclick="switchView('history')">History</button>
+      </nav>
+
+      <div class="student-pill">
+        <span class="student-dot"></span>
+        <span id="logged-user-name">Alex Student</span>
+        <button type="button" class="signout-btn" onclick="signOut()">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: SUBJECTS INDEX (FIXED CHARACTER #1: STUDENT)
+       ===================================================================== -->
+  <main id="view-subjects" class="view-panel">
+    <div class="container">
+      <div class="index-stepper" aria-label="Study path"><span class="index-step current"><b>1</b> Choose subject</span><span class="index-arrow">→</span><span class="index-step"><b>2</b> Study lesson parts</span><span class="index-arrow">→</span><span class="index-step"><b>3</b> Practice and review</span></div>
+      <section class="hero-banner" aria-label="Course Hero Banner">
+        <div class="hero-left">
+          <span class="hero-kicker">STUDY &amp; PRACTICE</span>
+          <h1 class="hero-title">Choose a <mark>Subject</mark> to Begin</h1>
+          <form class="hero-search-pill" onsubmit="event.preventDefault(); filterSubjects();">
+            <input type="text" id="subject-search" placeholder="Search subjects..." oninput="filterSubjects()" />
+            <button type="submit" class="btn btn-pink btn-sm">Search</button>
+          </form>
+          <button type="button" class="hero-continue-btn" id="hero-continue-btn" onclick="startStepStudy(activePartIdx, activeCardIdx)">
+            Continue Part 1 →
+          </button>
+        </div>
+
+        <div class="hero-right">
+          <div id="hero-mascot-slot" class="hero-mascot-slot"></div>
+        </div>
+      </section>
+
+      <div class="explore-header-row">
+        <div class="explore-title-group">
+          <h2 class="explore-heading">Explore Subjects</h2>
+          <span class="sticker-pill-black">Study &amp; Practice</span>
+        </div>
+
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" data-filter="all" onclick="setSubjectFilter('all', this)">All Parts</button>
+          <button type="button" class="filter-pill" data-filter="core" onclick="setSubjectFilter('core', this)">Core JA (Parts 1–3)</button>
+          <button type="button" class="filter-pill" data-filter="design" onclick="setSubjectFilter('design', this)">Job Design &amp; JCM (Parts 4–5)</button>
+          <button type="button" class="filter-pill" data-filter="cases" onclick="setSubjectFilter('cases', this)">Case Studies (Part 6)</button>
+        </div>
+      </div>
+
+      <section class="due-review-bar" id="due-review-bar" aria-label="Spaced review due today" hidden>
+        <div><strong>Due Today</strong><span id="due-review-count">0 parts ready for review</span></div>
+        <button type="button" class="btn btn-yellow" id="start-due-review">Start Due Review →</button>
+      </section>
+      <div class="subjects-grid" id="subjects-grid">
+        <article class="subject-card" id="job-analysis-card" data-subject-card="hrm1118e-job-analysis" role="button" tabindex="0" aria-label="Open Job Analysis course">
+          <div class="subject-card-top">
+            <div class="subject-card-header-left"><div class="subject-icon-box" aria-hidden="true">📋</div><span class="course-code-tag">HRM1118E • Lesson 1</span></div>
+            <span class="subject-meta-pill">6 Parts • 27 Cards • 20 Qs</span>
+          </div>
+
+          <div class="subject-card-body">
+            <div class="subject-card-title">Job Analysis</div>
+
+            <p class="subject-desc">
+              Nature &amp; Strategic Role, Work Activities &amp; KSAOs, Performance &amp; Workplace, Job Design, Hackman &amp; Oldham JCM, and Case Studies
+            </p>
+
+            <div>
+              <div class="mastery-row">
+                <span>Subject Mastery</span>
+                <span id="subject-mastery-pct">0%</span>
+              </div>
+              <div class="mastery-track">
+                <div class="mastery-fill" id="subject-mastery-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="subject-card-actions"><span class="subject-open-cta">Open Course →</span></div>
+
+          </div>
+        </article>
+        <article class="subject-card subject-card-add" id="open-ai-generator" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="ai-generator-modal" aria-label="Add Course from Slides">
+          <div class="subject-card-top">
+            <div class="subject-card-header-left"><div class="subject-icon-box subject-add-icon" aria-hidden="true">+</div><span class="course-code-tag subject-add-builder-tag">AI COURSE BUILDER</span></div>
+            <span class="subject-meta-pill subject-add-format-tag">PDF • PPTX • TXT</span>
+          </div>
+          <div class="subject-card-body">
+            <div class="subject-card-title">Create Course from Slides</div>
+            <p class="subject-desc">Drop lecture slides or notes to generate atomic study cards, 3D flashcards, and practice quizzes.</p>
+            <div class="subject-add-slot">
+              <div class="mastery-row"><span>Ready for slide deck</span><span>Auto-Structured</span></div>
+              <div class="subject-add-track" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="subject-card-actions"><span class="subject-add-cta">+ Upload Slides (AI)</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <section id="view-subject-mode" class="view-panel subject-flow-view" aria-labelledby="subject-mode-title">
+    <div class="container subject-flow-container">
+      <div class="subject-flow-topbar">
+        <button type="button" class="subject-flow-back" data-flow-back="subjects">← All Subjects</button>
+        <span class="nb-badge badge-cyan" id="subject-mode-course-code">COURSE</span>
+      </div>
+      <header class="subject-flow-heading">
+        <p class="hero-kicker" id="subject-mode-course-title">Selected course</p>
+        <h1 id="subject-mode-title">What do you want to do?</h1>
+      </header>
+      <div class="subject-mode-options" aria-label="Choose a course mode">
+        <button type="button" class="subject-mode-choice subject-mode-study" data-subject-mode="study">
+          <span class="subject-mode-icon" aria-hidden="true">📖</span><strong>1. Study</strong><span>Read atomic concept cards &amp; flip 3D flashcards</span>
+        </button>
+        <button type="button" class="subject-mode-choice subject-mode-practice" data-subject-mode="practice">
+          <span class="subject-mode-icon" aria-hidden="true">🎯</span><strong>2. Practice</strong><span>Test active recall with timed questions &amp; calibration</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-subject-lessons" class="view-panel subject-flow-view" aria-labelledby="subject-lessons-title">
+    <div class="container subject-flow-container">
+      <div class="subject-flow-topbar">
+        <button type="button" class="subject-flow-back" data-flow-back="mode">← Change Mode</button>
+        <span class="subject-mode-indicator" id="subject-lessons-mode-indicator">STUDY MODE</span>
+      </div>
+      <header class="subject-lessons-header">
+        <h1 id="subject-lessons-title">Select a Lesson</h1>
+        <button type="button" class="subject-all-lessons-mix" id="all-lessons-mix" hidden>All Lessons Mix →</button>
+      </header>
+      <div class="subject-lessons-grid" id="subject-lessons-grid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 2: FOCUSED SINGLE-CARD STUDY VIEW (FIXED CHARACTER: MS. MAI)
+       ===================================================================== -->
+  <section id="view-study" class="view-panel">
+    <div class="container">
+      <div id="study-shell" class="study-stage-shell theme-ribbon">
+        <div class="study-topbar">
+          <div class="study-badges">
+            <span class="nb-badge badge-pink-soft" id="badge-part">PART 1 OF 6</span>
+            <span class="nb-badge badge-cyan" id="badge-card-count">CARD 1 OF 5</span>
+            <span class="nb-badge badge-yellow" id="badge-course">HRM1118E</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-mark-part" onclick="toggleCurrentPartComplete()">Mark Part Complete</button>
+            <button type="button" class="btn btn-sm btn-white" id="study-return-subjects" onclick="switchView('subjects')">← All Subjects</button>
+            <button type="button" class="subject-flow-back" id="study-return-lessons" hidden>← All Lessons</button>
+          </div>
+        </div>
+
+        <div class="study-progress-row">
+          <div class="part-progress-wrap" aria-label="Part reading progress">
+            <div class="part-progress-fill" id="part-progress-fill" style="width: 20%;"></div>
+          </div>
+          <span class="study-progress-status" id="study-progress-status" aria-live="polite">Part 1 · Card 1</span>
+        </div>
+
+        <h1 class="study-part-title" id="study-part-heading">Part 1 — Nature &amp; Strategic Role of Job Analysis</h1>
+        <hr class="study-divider" />
+
+        <div class="part-pills-bar" id="part-pills-bar"></div>
+
+        <!-- Two-Column Layout: Single Pastel Focus Card + Fixed Instructor Companion (Ms. Mai) -->
+        <div class="single-study-layout">
+          <div id="focus-card-slot"></div>
+
+          <aside class="teacher-stage lesson-instructor-stage" onclick="interactCompanion(event, 'teacher')" title="Tap Ms. Mai to replay this card’s tip">
+            <div class="teacher-selector">
+              <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Instructor</span>
+              <div class="teacher-header-actions">
+                <span class="nb-badge badge-yellow">LESSON 1</span>
+                <button type="button" class="lesson-guide-trigger" onclick="event.stopPropagation(); interactCompanion(event, 'teacher')" title="Replay this card’s tip">Lesson guide</button>
+              </div>
+            </div>
+
+            <div class="speech-bubble" id="speech-bubble-box" role="region" aria-label="Ms. Mai’s current lesson tip" tabindex="0">
+              <span class="speech-role" id="teacher-name">Study Guide — HR Strategy Coach</span>
+              <span id="teacher-tip"></span><span class="typewriter-cursor">|</span>
+            </div>
+
+            <div class="teacher-figure-wrap">
+              <span class="visually-hidden">Illustration: HR Strategy Coach</span>
+              <div class="teacher-figure-inner" id="teacher-figure-enter">
+                <div id="teacher-figure-slot"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bottom Single-Card Navigation -->
+        <div class="card-stepper-bar">
+          <button type="button" class="btn" id="btn-prev-card" onclick="prevCard()">← Previous Card</button>
+          <div class="card-dots" id="card-dots"></div>
+          <button type="button" class="btn btn-yellow" id="btn-next-card" onclick="nextCard()">Next Card →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: PRACTICE MODE (2-PART SPLIT SCREEN — ZERO VERTICAL SCROLL)
+       ===================================================================== -->
+  <section id="view-practice" class="view-panel">
+    <div class="container">
+      <div class="practice-split-layout">
+        <!-- Left Part: Compact Practice Setup & Single-Question Stage -->
+        <div class="content-frame shadow-lg wizard-card" id="practice-wizard-body"></div>
+
+        <!-- Right Part: Mr. Khoa — Assessment Coach -->
+        <aside class="teacher-stage stage-cyan" role="button" tabindex="0" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.code === 'Space')){event.preventDefault(); interactCompanion(event, 'khoa');}" onclick="interactCompanion(event, 'khoa')" title="Tap Mr. Khoa for an exam strategy tip!">
+          <div class="teacher-selector">
+            <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Practice Coach</span>
+            <span class="nb-badge badge-cyan" id="khoa-step-badge">STEP 1 OF 3</span>
+          </div>
+
+          <div class="speech-bubble" id="khoa-bubble-box">
+            <span class="speech-role">MR. KHOA — ASSESSMENT COACH</span>
+            <span id="khoa-speech-text">Step 1: Select which HRM1118E chapters you want to practice, or pick all 6 parts for a full mock quiz!</span>
+          </div>
+
+          <div class="teacher-figure-wrap">
+            <div class="teacher-figure-inner" id="khoa-figure-enter">
+              <div id="khoa-figure-slot"></div>
+            </div>
+            <span class="tap-instructor-hint">✨ Tap Coach</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 4: SCORE HISTORY — FIXED CHARACTER: PROF. LAN
+       ===================================================================== -->
+  <section id="view-history" class="view-panel">
+    <div class="container">
+      <div class="mode-top-grid">
+        <div>
+          <div class="section-header-wrap" onclick="switchView('subjects')">
+            <h1 class="section-header-title">Score History</h1>
+            <div class="section-header-bar"></div>
+          </div>
+          <p style="font-weight:700;color:var(--muted);">
+            Track your <strong>Job Analysis (HRM1118E)</strong> quiz scores, study completion, and overall mastery progression.
+          </p>
+        </div>
+
+        <aside class="page-companion-card companion-purple" onclick="interactCompanion(event, 'lan')" title="Tap Prof. Lan for a progress boost!">
+          <div class="companion-bubble" id="lan-bubble-box">
+            <span class="speech-role">PROF. LAN — ACADEMIC ADVISOR</span>
+            <span id="lan-speech-text">Every completed session pushes your HRM1118E mastery closer to 100%. Keep up the steady momentum!</span>
+          </div>
+
+          <div class="companion-figure" id="lan-figure-enter">
+            <div class="anim-bob">
+              <svg viewBox="0 0 180 230" fill="none" aria-label="Prof. Lan — Academic Advisor">
+                <circle cx="88" cy="24" r="15" fill="#0B0D12" stroke="#020202" stroke-width="3"/>
+                <path d="M75 33 Q88 38 101 33" stroke="#E56399" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="79" y="84" width="16" height="28" rx="6" fill="#F4A87E" stroke="#020202" stroke-width="2.8"/>
+                <ellipse cx="88" cy="60" rx="22" ry="25" fill="#F4A87E" stroke="#020202" stroke-width="3"/>
+                <path d="M66 54 C66 32 110 32 110 54 C99 45 77 45 66 54 Z" fill="#0B0D12" stroke="#020202" stroke-width="2.6"/>
+                <circle class="anim-eye" cx="80" cy="60" r="2.5" fill="#020202"/>
+                <circle class="anim-eye" cx="97" cy="60" r="2.5" fill="#020202"/>
+                <path d="M83 72 Q88 77 94 72" stroke="#020202" stroke-width="2.4" stroke-linecap="round"/>
+
+                <path d="M44 230 C48 134 60 112 88 112 C116 112 128 134 132 230 Z" fill="#0D9488" stroke="#020202" stroke-width="3.2"/>
+                <polygon points="74,112 88,154 102,112" fill="#FFFFFF" stroke="#020202" stroke-width="2.6"/>
+                <polygon points="74,112 64,142 78,150 88,154" fill="#14B8A6" stroke="#020202" stroke-width="2.4"/>
+                <polygon points="102,112 112,142 98,150 88,154" fill="#14B8A6" stroke="#020202" stroke-width="2.4"/>
+
+                <rect x="86" y="148" width="56" height="46" rx="8" fill="#FFFFFF" stroke="#020202" stroke-width="3"/>
+                <rect x="95" y="172" width="8" height="14" rx="2" fill="#22D3EE" stroke="#020202" stroke-width="1.8"/>
+                <rect x="107" y="164" width="8" height="22" rx="2" fill="#F6C324" stroke="#020202" stroke-width="1.8"/>
+                <rect x="119" y="156" width="8" height="30" rx="2" fill="#92CC34" stroke="#020202" stroke-width="1.8"/>
+                <path d="M96 167 L110 159 L126 152" stroke="#E56399" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="90" cy="176" r="7" fill="#F4A87E" stroke="#020202" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="stats-grid" id="history-stats-grid"></div>
+
+      <div class="content-frame shadow-md" style="padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <h2 style="font-size:1.3rem;font-weight:800;">Completed Practice Sessions</h2>
+          <button type="button" class="btn btn-pink btn-sm" onclick="openPracticeWizard(1)">+ Start New Practice</button>
+        </div>
+        <div id="history-table-container"></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+<script type="module" src="/src/main.js"></script>
+
+<dialog id="ai-generator-modal" class="ai-generator-modal" aria-labelledby="generator-title"><div class="ai-modal-card"><header class="ai-modal-header"><div><span class="nb-badge badge-cyan">SLIDE-TO-COURSE</span><h2 id="generator-title">Build a course from slides</h2></div><button type="button" class="btn btn-white btn-sm" id="close-ai-generator" aria-label="Close">Close</button></header><p class="ai-modal-intro">Upload lecture material. Cognoscenti turns it into focused study cards and practice questions.</p><button type="button" id="slides-dropzone" class="slides-dropzone"><strong>Drop file here or browse</strong><span>PDF, PPTX, TXT, or Markdown · up to 50 MB</span><input id="slides-file" type="file" accept=".pdf,.pptx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/markdown" hidden></button><p class="upload-privacy-note">Slides are processed privately to build your study deck and are never shared publicly.</p><section class="upload-signin-notice" id="upload-signin-notice" role="note" hidden><p>AI slide generation requires signing in with a free account. Your Guest Demo remains available for studying.</p><button type="button" class="btn btn-pink" id="upload-signin-button">Sign In to Upload →</button></section><label class="generator-language-label" for="generator-language">Course language</label><select id="generator-language" class="generator-language"><option value="en">English</option><option value="bilingual">Bilingual EN–VI</option></select><section class="brain-warmup-panel" id="brain-warmup-panel" hidden><label for="brain-warmup-keywords"><strong>Pre-Test Brain Warm-Up</strong><span>Before opening your course, jot down 2–3 keywords you remember from the lecture. Separate them with commas or new lines.</span></label><textarea id="brain-warmup-keywords" rows="2" maxlength="240" placeholder="e.g. KSAOs, job analysis, work activities"></textarea><span class="brain-warmup-count" id="brain-warmup-count" aria-live="polite">0/2–3 keywords</span></section><div id="generator-status" class="generator-status" role="status" aria-live="polite">Sign in with Supabase to upload slides. Guest Demo works without keys.</div><div class="generator-progress-row"><progress id="generator-progress" max="100" value="0" hidden></progress><span id="generator-progress-text"></span></div><div class="ai-modal-actions"><button type="button" class="btn btn-lime" id="generate-course-button">Generate course</button><button type="button" class="btn btn-cyan" id="open-generated-course" hidden>Mở khóa học ngay →</button></div></div></dialog>
+
+</body>
+</html>

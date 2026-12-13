@@ -20,6 +20,7 @@
       --black: #020202;
       --white: #FFFFFF;
       --muted: #52525B;
+      --ink-muted: var(--muted);
 
       --pink: #E56399;
       --pink-soft: #FCE8F1;
@@ -81,15 +82,13 @@
     }
 
     @keyframes slideFromRight {
-      0% { opacity: 0; transform: translateX(44px) scale(0.97); }
-      70% { opacity: 1; transform: translateX(-5px) scale(1.005); }
-      100% { opacity: 1; transform: translateX(0px) scale(1); }
+      from { opacity: 0; transform: translateX(6px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes slideFromLeft {
-      0% { opacity: 0; transform: translateX(-44px) scale(0.97); }
-      70% { opacity: 1; transform: translateX(5px) scale(1.005); }
-      100% { opacity: 1; transform: translateX(0px) scale(1); }
+      from { opacity: 0; transform: translateX(6px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes kwPop {
@@ -177,10 +176,8 @@
       font-family: 'Plus Jakarta Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
       background-color: var(--canvas);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 34px 34px;
+      background-image: radial-gradient(#D6CCB4 1.35px, transparent 1.35px);
+      background-size: 24px 24px;
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.5;
@@ -276,6 +273,7 @@
       box-shadow: 3px 3px 0px #020202;
     }
     .student-pill {
+      gap: 9px;
       background: #D9F99D;
       border: 3px solid var(--black);
       border-radius: var(--radius-pill);
@@ -309,6 +307,7 @@
     .content-frame.shadow-md { box-shadow: var(--shadow-md); }
     .content-frame.shadow-lg { box-shadow: var(--shadow-lg); }
 
+    button { min-height: 44px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -533,14 +532,12 @@
       display: grid;
       grid-template-columns: 1.25fr 0.9fr;
       border: var(--border-4);
-      border-radius: 26px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-lg);
       margin: 4px 0 34px;
       background: var(--white);
-    }
-    @media (max-width: 820px) {
-      .hero-banner { grid-template-columns: 1fr; }
+      @media (max-width: 820px) { grid-template-columns: 1fr; }
     }
     .hero-left {
       background: var(--pink);
@@ -550,14 +547,12 @@
       justify-content: center;
       gap: 16px;
       border-right: var(--border-4);
-    }
-    @media (max-width: 820px) {
-      .hero-left { border-right: none; border-bottom: var(--border-4); }
+      @media (max-width: 820px) { border-right: none; border-bottom: var(--border-4); }
     }
     .hero-kicker {
       display: inline-block;
       width: fit-content;
-      background: var(--lime);
+      background: var(--yellow);
       border: 3px solid var(--black);
       border-radius: var(--radius-pill);
       padding: 4px 14px;
@@ -567,11 +562,12 @@
       text-transform: uppercase;
     }
     .hero-title {
-      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-size: clamp(2rem, 4vw, 3.1rem);
       font-weight: 800;
-      color: var(--white);
+      color: var(--black);
       line-height: 1.1;
-      text-shadow: 2px 3px 0px rgba(0, 0, 0, 0.25);
+      letter-spacing: -0.05em;
+      text-shadow: none;
     }
     .hero-search-pill {
       display: flex;
@@ -611,12 +607,23 @@
       background: rgba(255, 255, 255, 0.36);
       transform: translate(1px, 1px);
     }
+    .stage-character-img {
+      max-height: 235px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(3px 0 0 rgba(2, 2, 2, 0.14));
+    }
+    .hero-right .stage-character-img {
+      max-height: 235px;
+    }
     .hero-right {
-      background-color: var(--yellow);
-      background-image:
-        linear-gradient(to right, rgba(2, 2, 2, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(2, 2, 2, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-color: var(--cyan);
+      background-image: radial-gradient(rgba(2, 2, 2, 0.11) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -678,68 +685,55 @@
 
     .subjects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 460px));
+      gap: 20px;
+      align-items: stretch;
+      align-content: start;
       margin-bottom: 24px;
     }
     .subject-card {
-      background: var(--white);
-      border: var(--border-4);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      background: var(--white);
+      min-width: 0;
       transition: transform 0.15s ease;
     }
-    .subject-card:hover { transform: translateY(-3px); }
+    .subject-card:hover { transform: translateY(-2px); }
     .subject-card-top {
-      background-color: var(--pink-soft);
-      background-image:
-        linear-gradient(to right, rgba(2, 2, 2, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(2, 2, 2, 0.07) 1px, transparent 1px);
-      background-size: 20px 20px;
-      border-bottom: 3px solid var(--black);
-      padding: 16px 20px;
+      height: 54px;
+      box-sizing: border-box;
+      background: var(--pink-soft);
+      border-bottom: 3px solid var(--ink);
+      padding: 8px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
     .subject-icon-box {
-      width: 44px;
-      height: 44px;
-      background: var(--white);
-      border: 3px solid var(--black);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      box-shadow: 2px 3px 0px #020202;
+      width: 36px; height: 36px; flex: 0 0 36px;
+      border: 2.5px solid var(--ink);
+      background: var(--white); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; box-shadow: none;
     }
     .subject-meta-pill {
-      background: var(--white);
-      border: 2.5px solid var(--black);
-      border-radius: var(--radius-pill);
-      padding: 5px 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
+      background: var(--white); border: 2.5px solid var(--ink);
+      border-radius: var(--radius-pill); padding: 3px 9px;
+      font-size: 0.68rem; font-weight: 800; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     .subject-card-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 18px 20px 20px; flex: 1; overflow: visible;
     }
     .subject-card-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      width: 100%; font-size: 1.32rem; font-weight: 800;
+      display: block; line-height: 1.25;
     }
     .course-code-tag {
       font-size: 0.74rem;
@@ -749,25 +743,18 @@
       border-radius: var(--radius-pill);
       padding: 2px 10px;
     }
-    .subject-card-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.48;
-      font-weight: 600;
+    .subject-card-desc, .subject-desc {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; color: var(--ink-muted); font-size: 0.9rem;
+      line-height: 1.45; font-weight: 600;
     }
     .mastery-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-bottom: 5px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; font-variant-numeric: tabular-nums;
     }
     .mastery-track {
-      height: 11px;
-      background: var(--yellow-soft);
-      border: 2.5px solid var(--black);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
+      height: 12px; background: var(--canvas);
+      border: 2.5px solid var(--ink); border-radius: 999px; overflow: hidden;
     }
     .mastery-fill {
       height: 100%;
@@ -776,32 +763,8 @@
       transition: width 0.35s ease;
     }
     .subject-card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 6px;
+      display: flex; gap: 12px; margin-top: auto;
     }
-    .chapter-chips-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 2px dashed #D4D4D8;
-    }
-    .chapter-chip {
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      border: 2px solid var(--black);
-      background: var(--yellow-soft);
-      cursor: pointer;
-      transition: background-color 0.12s ease, transform 0.12s ease;
-    }
-    .chapter-chip:hover { background: var(--lime-soft); transform: translateY(-1px); }
-    .chapter-chip.done { background: var(--lime-soft); }
-
     /* =====================================================================
        7. VIEW 2: FOCUSED SINGLE-CARD STUDY VIEW (FIXED CHARACTER: MS. MAI)
        ===================================================================== */
@@ -828,6 +791,24 @@
     }
     .study-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+    .study-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .study-progress-row .part-progress-wrap {
+      width: auto;
+      flex: 1;
+      min-width: 96px;
+      margin-bottom: 0;
+    }
+    .study-progress-status {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .part-progress-wrap {
       width: 100%;
       height: 12px;
@@ -902,8 +883,8 @@
       gap: 18px;
       will-change: transform, opacity;
     }
-    .anim-slide-right { animation: slideFromRight 0.36s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
-    .anim-slide-left { animation: slideFromLeft 0.36s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
+    .anim-slide-right { animation: slideFromRight 0.16s ease-out forwards; }
+    .anim-slide-left { animation: slideFromLeft 0.16s ease-out forwards; }
 
     .card-bg-yellow { background: var(--yellow-soft); }
     .card-bg-purple { background: var(--purple-soft); }
@@ -925,9 +906,14 @@
       line-height: 1.25;
     }
     .focus-card-body {
+      max-width: 62ch;
       font-size: 16px;
       font-weight: 600;
-      line-height: 1.75;
+      line-height: 1.65;
+    }
+    .focus-card-body .flashcard-q {
+      max-width: 62ch;
+      line-height: 1.65;
     }
 
     .mini-grid-2 {
@@ -973,7 +959,7 @@
     .flashcard-3d {
       position: relative;
       width: 100%;
-      min-height: 205px;
+      min-height: 230px;
       transform-style: preserve-3d;
       transition: transform 0.58s cubic-bezier(0.34, 1.45, 0.64, 1);
       cursor: pointer;
@@ -992,11 +978,25 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      overflow-y: auto;
     }
     .flashcard-front { background: var(--cyan-soft); }
     .flashcard-back { background: var(--lime-soft); transform: rotateY(180deg); }
     .flashcard-q { font-size: 17px; font-weight: 800; line-height: 1.5; }
     .flashcard-hint { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .flashcard-confidence { display:flex; flex-wrap:wrap; gap:8px; }
+    .flashcard-confidence button[aria-pressed="true"] { outline:3px solid var(--ink); outline-offset:2px; }
+    .mastery-review-section { margin:0 0 20px; }
+    .mastery-review-section > h2 { font-size:1.2rem; font-weight:850; margin-bottom:12px; }
+    .mastery-review-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .mastery-review-card { border:3px solid var(--ink); border-radius:14px; padding:14px; background:var(--white); box-shadow:var(--shadow-sm); }
+    .mastery-review-card h3 { font-size:1rem; font-weight:900; margin:0 0 4px; }
+    .mastery-review-card p { color:var(--muted); font-weight:700; margin:0 0 10px; }
+    .mastery-review-card dl,.mastery-review-card dl div { margin:0; }
+    .mastery-review-card dl div { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-top:1px solid var(--canvas); }
+    .mastery-review-card dt { font-weight:700; color:var(--muted); }
+    .mastery-review-card dd { margin:0; text-align:right; font-weight:850; }
+    @media (max-width: 680px) { .flashcard-3d { min-height: 270px; } }
 
     /* Right-Side Character Stage (Shared by Study & Practice) */
     .teacher-stage {
@@ -1028,6 +1028,25 @@
       margin-bottom: 10px;
       z-index: 3;
     }
+    .teacher-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lesson-guide-trigger {
+      min-height: 44px;
+      padding: 7px 12px;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+    .lesson-guide-trigger:hover { transform: translateY(-1px); }
     .speech-bubble {
       width: 100%;
       background: var(--yellow-soft);
@@ -1180,11 +1199,24 @@
       justify-content: space-between;
     }
 
-    .cb-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .cb-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .practice-wizard-stepper { margin:0 0 12px; padding:8px 12px; gap:7px; box-shadow:none; }
+    .practice-wizard-stepper .index-step { font-size:.72rem; gap:5px; }
+    .practice-wizard-stepper .index-step b { width:22px; height:22px; }
+    .practice-wizard-stepper .index-step:not(.current) { color:var(--muted); }
+    .practice-step1-header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .practice-step1-controls { display:flex; align-items:center; gap:8px; }
+    .practice-select-toggle { min-height:40px; padding:6px 11px; border:2.5px solid var(--ink); border-radius:10px; background:var(--canvas); color:var(--ink); font:inherit; font-size:.78rem; font-weight:850; cursor:pointer; }
+    .practice-chapter-tile { display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:12px 14px; border:2.5px solid var(--ink); border-radius:14px; background:var(--canvas); box-shadow:none; }
+    .practice-chapter-tile:hover { background:var(--canvas); box-shadow:none; }
+    .practice-chapter-tile.checked { background:var(--lime-soft); border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+    .practice-chapter-tile.checked:hover { background:var(--lime-soft); box-shadow:3px 3px 0 var(--ink); }
+    .practice-tile-top { display:flex; align-items:center; gap:8px; width:100%; }
+    .practice-part-label { font-size:.67rem; font-weight:900; letter-spacing:.04em; }
+    .practice-tile-top .course-code-tag { margin-left:auto; white-space:nowrap; }
+    .practice-topic-name { font-size:.9rem; font-weight:800; line-height:1.3; }
+    .practice-select-toggle:focus-visible { outline:3px solid var(--purple); outline-offset:2px; }
+    @media (max-width:640px) { .cb-group { grid-template-columns:minmax(0,1fr); } }
     .cb-item {
       display: flex;
       align-items: center;
@@ -1197,7 +1229,12 @@
       transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
       user-select: none;
     }
+    #view-practice .teacher-stage { height:100%; min-height:0; }
+    #view-practice .teacher-figure-wrap { flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+    #view-practice .teacher-figure-inner,#view-practice .teacher-figure-inner .anim-bob { flex:1 1 auto; min-height:0; height:100%; }
+    #view-practice .stage-character-img { flex:1 1 auto; min-height:0; max-height:100%; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:bottom center; }
     .cb-item:hover { background: var(--lime-soft); box-shadow: 2px 2px 0px #020202; }
+    .cb-item:focus-visible,.flashcard-perspective:focus-visible,.brand-logo:focus-visible { outline:3px solid var(--purple); outline-offset:3px; }
     .cb-item.checked { background: var(--lime-soft); box-shadow: 2px 2px 0px #020202; }
     .cb-box {
       width: 21px;
@@ -1387,64 +1424,241 @@
     .index-step b { display:grid;place-items:center;width:24px;height:24px;background:var(--lime);border:2px solid var(--black);border-radius:50%; }
     .index-step.current b { background:var(--pink);color:#fff; }
     .index-arrow { font-weight:900;color:var(--muted); }
-    .hero-banner { border-radius:var(--radius-lg); }
-    .hero-left { background:var(--pink); }
-    .hero-title { color:var(--black);text-shadow:none;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.05em; }
-    .hero-kicker { background:var(--yellow); }
-    .hero-right { background:var(--cyan); }
     body:not(.is-authenticated) .top-navbar { display:none; }
-    .student-pill { gap:9px; }
     .signout-btn { border:2px solid var(--black);border-radius:var(--radius-pill);background:var(--white);padding:4px 9px;font:inherit;font-size:.72rem;font-weight:850;cursor:pointer; }
+    .btn-block { width: 100%; }
+    .hero-title mark {
+      background: var(--yellow);
+      color: var(--black);
+      border: 3px solid var(--black);
+      border-radius: 12px;
+      padding: 0 10px;
+      box-shadow: 3px 3px 0 var(--black);
+      display: inline-block;
+      transform: rotate(-1.5deg);
+    }
     @media(max-width:760px){.login-card{grid-template-columns:1fr}.login-art{min-height:330px;border-left:0;border-top:var(--border-4)}.login-art-stack{height:190px}.login-book{transform:scale(.8) rotate(-7deg)}.login-wrap{min-height:auto}.index-stepper{align-items:flex-start}}
     .lesson-instructor-stage {
       height: auto;
       min-height: 0;
-      aspect-ratio: 1 / 1;
-      align-self: start;
-      padding: 0;
-      display: block;
+      padding: 14px 16px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
       background-color: var(--pink-soft);
-      background-image: url("../assets/teacher/classroom-coach.jpg"), radial-gradient(rgba(2, 2, 2, .11) 1.5px, transparent 1.5px);
-      background-size: 100% 100%, 18px 18px;
-      background-repeat: no-repeat, repeat;
-      background-position: center, 0 0;
+      background-image: radial-gradient(rgba(2, 2, 2, 0.1) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
     }
     .lesson-instructor-stage .speech-bubble {
-      position: absolute;
+      position: relative;
       z-index: 3;
-      top: 64px;
-      left: 16px;
-      width: calc(100% - 32px);
-      height: 116px;
-      min-height: 0;
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-    .lesson-instructor-stage .teacher-selector {
-      position: absolute;
-      z-index: 3;
-      top: 14px;
-      left: 16px;
-      width: calc(100% - 32px);
-      margin: 0;
-    }
-    .lesson-instructor-stage .teacher-figure-wrap {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: auto;
       min-height: 0;
-      cursor: default;
+      max-height: none;
+      flex-shrink: 0;
+      overflow: visible;
+      padding: 10px 13px;
+      margin-bottom: 10px;
     }
-    .lesson-instructor-stage .teacher-figure-inner { visibility: hidden; }
+    .lesson-instructor-stage .teacher-selector {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+    }
+    .lesson-instructor-stage .teacher-figure-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      padding-top: 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .lesson-instructor-stage .teacher-figure-inner,
+    .lesson-instructor-stage #teacher-figure-slot {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .lesson-instructor-stage .teacher-figure-wrap svg {
+      height: 100%;
+      max-height: 225px;
+      width: auto;
+      display: block;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: visible;
+    }
+    #instructor-rig #char-pupils { transform: translate(-2px, 0); transform-origin: center; transition: transform 0.18s ease-out; }
+    #instructor-rig #char-eyes { transform-box: fill-box; transform-origin: center; animation: coach-blink 4.2s infinite; }
+    #instructor-rig #char-mouth .mouth-closed { display: inline; }
+    #instructor-rig #char-mouth .mouth-mid,#instructor-rig #char-mouth .mouth-smile { display: none; }
+    #instructor-rig[data-state="idle"] { animation: coach-bob 3.6s ease-in-out infinite; }
+    #instructor-rig[data-state="talking"] #char-head { animation: coach-nod 0.45s ease-in-out infinite; transform-origin: 120px 74px; }
+    #instructor-rig[data-state="talking"] #char-pupils { transform: translate(0, 0); }
+    #instructor-rig[data-state="talking"] #char-mouth .mouth-closed { display:none; }
+    #instructor-rig[data-state="talking"] #char-mouth .mouth-mid { display:inline; animation: mouth-frame-a 220ms steps(1,end) infinite; }
+    #instructor-rig[data-state="talking"] #char-mouth .mouth-smile { display:inline; animation: mouth-frame-b 220ms steps(1,end) infinite; }
+    #instructor-rig[data-state="waving"] #char-wave-arm { animation: coach-wave 1.4s ease-in-out 1; transform-origin: 270px 236px; }
+    #instructor-rig[data-state="waving"] #char-mouth .mouth-smile,#instructor-rig[data-state="celebrate"] #char-mouth .mouth-smile { display:inline; }
+    #instructor-rig[data-state="waving"] #char-mouth .mouth-closed,#instructor-rig[data-state="celebrate"] #char-mouth .mouth-closed { display:none; }
+    #instructor-rig[data-state="thinking"] #char-head { transform:rotate(6deg); transform-origin:160px 180px; }
+    #instructor-rig[data-state="thinking"] #char-pupils { transform:translate(1px,-5px); }
+    #instructor-rig[data-state="thinking"] #char-brows { transform:translateY(-3px) rotate(-2deg); transform-origin:center; }
+    #instructor-rig[data-state="celebrate"] { animation: coach-hop 0.7s cubic-bezier(0.34,1.56,0.64,1) 2; }
+    #instructor-rig[data-state="celebrate"] #char-wave-arm { animation: coach-wave 0.45s ease-in-out 3; transform-box: view-box; transform-origin:168px 136px; }
+    #instructor-rig[data-state="celebrate"] #char-other-arm { animation: coach-wave 0.45s ease-in-out 3 reverse; transform-box: view-box; transform-origin:72px 138px; }
+    @keyframes coach-bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }
+    @keyframes coach-blink { 0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)} }
+    @keyframes coach-nod { 0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg) translateY(2px)} }
+    @keyframes coach-wave { 0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-18deg)}50%{transform:rotate(8deg)} }
+    @keyframes coach-hop { 0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(7px) scale(1.04,.94)}65%{transform:translateY(-13px) scale(.97,1.04)} }
+    @keyframes mouth-frame-a { 0%,49%{opacity:1}50%,100%{opacity:.15} }
+    @keyframes mouth-frame-b { 0%,49%{opacity:.15}50%,100%{opacity:1} }
+    @media(prefers-reduced-motion:reduce){
+      #instructor-rig,#instructor-rig *,#instructor-rig::before,#instructor-rig::after { animation:none !important; transition:none !important; }
+    }
     .lesson-instructor-stage .tap-instructor-hint {
-      pointer-events: none;
       white-space: nowrap;
     }
     .visually-hidden { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
-    @media(max-width:880px){.lesson-instructor-stage{width:min(100%,440px);justify-self:center}.lesson-instructor-stage .speech-bubble{height:clamp(104px,34vw,136px)}}
+    @media(max-width:880px){.lesson-instructor-stage{width:min(100%,440px);justify-self:center}}
+    @media(max-width:420px){.study-progress-row{align-items:flex-start;flex-direction:column;gap:6px}.study-progress-row .part-progress-wrap{width:100%;flex:auto}.study-progress-status{align-self:flex-end}.lesson-instructor-stage .teacher-selector{flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){.lesson-instructor-stage .speech-bubble{animation:none}}
-  </style>
+    @media (min-width: 881px) {
+      html, body {
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+      body { display: flex; flex-direction: column; }
+      .top-navbar {
+        height: 56px;
+        min-height: 56px;
+        padding: 8px 0;
+        flex: 0 0 56px;
+      }
+      .top-navbar .nav-row { height: 100%; flex-wrap: nowrap; }
+      .view-panel {
+        height: calc(100dvh - 62px);
+        min-height: 0;
+        padding: 12px 0 14px;
+        overflow: hidden;
+        flex: 1 1 auto;
+      }
+      .view-panel.active { display: block; }
+
+      #view-subjects.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      #view-subjects .container {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 0;
+      }
+      #view-subjects .index-stepper { flex: 0 0 auto; margin: 0 0 8px; padding: 8px 12px; }
+      #view-subjects .hero-banner { flex: 0 0 auto; margin: 0 0 10px; }
+      #view-subjects .hero-left { padding: 20px 26px; gap: 10px; }
+      #view-subjects .hero-right { min-height: 175px; }
+      #view-subjects .hero-right .stage-character-img { max-height: 175px; }
+      #view-subjects .explore-header-row { flex: 0 0 auto; margin-bottom: 8px; }
+      #view-subjects .subjects-grid { flex: 1 1 auto; min-height: 0; }
+      #view-subjects .subject-card { height: auto; min-height: 0; overflow: hidden; }
+
+      #view-study .container { height: 100%; min-height: 0; }
+      .study-stage-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        padding: 14px 20px 16px;
+      }
+      .study-topbar,.study-progress-row,.study-part-title,.study-divider,.part-pills-bar,.card-stepper-bar { flex: 0 0 auto; }
+      .study-topbar { margin-bottom: 8px; }
+      .study-progress-row { margin-bottom: 8px; }
+      .study-part-title { font-size: 21px; margin-bottom: 8px; }
+      .study-divider { margin-bottom: 10px; }
+      .part-pills-bar { margin-bottom: 12px; }
+      .single-study-layout { flex: 1 1 auto; min-height: 0; align-items: stretch; gap: 16px; }
+      #focus-card-slot { height: 100%; min-height: 0; }
+      .focus-card {
+        height: 100%;
+        min-height: 0;
+        padding: 18px 22px;
+      }
+      .focus-card > div:first-child { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+      .focus-card-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 6px; }
+      .card-stepper-bar { margin-top: 10px; }
+      .teacher-stage { height: 100%; min-height: 0; }
+      .teacher-figure-wrap,.lesson-instructor-stage .teacher-figure-wrap { flex: 1 1 auto; min-height: 0; }
+      .teacher-figure-inner { height: 100%; }
+      .teacher-figure-wrap svg { max-height: 210px; height: 100%; width: auto; }
+
+      #view-practice { padding: 12px 0 14px; }
+      #view-practice .container { height: 100%; min-height: 0; }
+      .practice-split-layout { height: 100%; min-height: 0; gap: 16px; }
+      .practice-split-layout > .wizard-card {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .practice-split-layout > .teacher-stage { height: 100%; min-height: 0; }
+      .practice-split-layout > .teacher-stage .teacher-figure-wrap { flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+      .practice-split-layout > .teacher-stage .teacher-figure-inner,.practice-split-layout > .teacher-stage .teacher-figure-inner .anim-bob { flex:1 1 auto; min-height:0; height:100%; }
+      .practice-split-layout > .teacher-stage .stage-character-img { flex:1 1 auto; min-height:0; max-height:100%; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:bottom center; }
+      .wizard-step-footer { margin-top:auto !important; padding-top:14px !important; border-top:3px solid var(--ink); }
+      .wizard-step-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        flex: 0 0 auto;
+        background: var(--white);
+      }
+
+      #view-history .container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+      }
+      #view-history .mode-top-grid,#view-history #history-stats-grid { flex: 0 0 auto; margin-bottom: 10px; }
+      #view-history .content-frame {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+      }
+      #history-table-container { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+    }
+
+    .nb-badge,.study-progress-status,#quiz-live-timer,.stat-value {
+      font-variant-numeric: tabular-nums;
+    }
+      .subject-card-actions .subject-btn-secondary,
+    .subject-card-actions .btn-pink { background: var(--white); color: var(--ink); }
+    .subject-card-actions .subject-btn-secondary:hover,
+    .subject-card-actions .btn-pink:hover { background: var(--pink-soft); color: var(--ink); }
+    .subject-card-actions .subject-btn-secondary:focus-visible,
+    .subject-card-actions .btn-pink:focus-visible { color: var(--ink); outline: 3px solid var(--ink); outline-offset: 2px; }
+    .explore-header-row,
+    .explore-header-row .subject-filter-pills,
+    .explore-header-row .filter-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 100%; min-width: 0; }</style>
 </head>
 <body>
 
@@ -1452,22 +1666,22 @@
   <div class="bg-artwork-layer" aria-hidden="true">
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
       <defs>
-        <pattern id="zebraStripes" width="24" height="24" patternTransform="rotate(-38)" patternUnits="userSpaceOnUse">
-          <rect width="12" height="24" fill="#020202"/>
-          <rect x="12" width="12" height="24" fill="#FFFFFF"/>
+        <pattern id="zebraStripes" width="24" height="24" patternTransform="rotate(-38)" patternUnits="userSpaceOnUse" opacity="0.45">
+          <rect width="12" height="24" fill="#E2D8C0"/>
+          <rect x="12" width="12" height="24" fill="transparent"/>
         </pattern>
       </defs>
-      <polygon points="1030,0 1440,0 1440,340 1230,340" fill="url(#zebraStripes)" stroke="#020202" stroke-width="3"/>
-      <polygon points="0,480 280,480 440,900 0,900" fill="url(#zebraStripes)" stroke="#020202" stroke-width="3"/>
+      <polygon points="1030,0 1440,0 1440,340 1230,340" fill="url(#zebraStripes)"/>
+      <polygon points="0,480 280,480 440,900 0,900" fill="url(#zebraStripes)"/>
 
-      <path d="M -40,620 C 260,510 520,600 840,515 C 1140,435 1300,455 1490,340" stroke="#020202" stroke-width="46" stroke-linecap="round"/>
-      <path d="M -40,620 C 260,510 520,600 840,515 C 1140,435 1300,455 1490,340" stroke="#F7E695" stroke-width="40" stroke-linecap="round"/>
+      
+      
 
-      <path d="M 540,-30 C 660,150 675,340 645,560 C 620,730 660,840 710,940" stroke="#020202" stroke-width="40" stroke-linecap="round"/>
-      <path d="M 540,-30 C 660,150 675,340 645,560 C 620,730 660,840 710,940" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+      
+      
 
-      <path class="anim-star" d="M62 150L70 172L92 180L70 188L62 210L54 188L32 180L54 172L62 150Z" fill="#F6C324" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
-      <path class="anim-star" d="M104 232L109 246L123 251L109 256L104 270L99 256L85 251L99 246L104 232Z" fill="#92CC34" stroke="#020202" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M62 150L70 172L92 180L70 188L62 210L54 188L32 180L54 172L62 150Z" fill="#F6C324" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M104 232L109 246L123 251L109 256L104 270L99 256L85 251L99 246L104 232Z" fill="#92CC34" stroke="#020202" stroke-width="2.2" stroke-linejoin="round"/>
       <circle cx="122" cy="184" r="4.5" fill="#020202"/>
 
       <path d="M34 316C48 304 56 330 70 318C84 306 92 332 106 320C116 312 122 326 130 322" stroke="#020202" stroke-width="5.5" stroke-linecap="round"/>
@@ -1475,11 +1689,11 @@
       <path d="M1018 468C1034 454 1044 484 1060 470C1076 456 1086 486 1102 472C1118 458 1126 482 1138 472" stroke="#E56399" stroke-width="4" stroke-linecap="round"/>
       <circle cx="1166" cy="472" r="4.5" fill="#020202"/>
 
-      <path class="anim-star" d="M74 446L81 462L98 464L85 476L88 493L74 484L60 493L63 476L50 464L67 462L74 446Z" fill="#F6C324" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
-      <path class="anim-star" d="M1352 544L1359 560L1376 562L1363 574L1366 591L1352 582L1338 591L1341 574L1328 562L1345 560L1352 544Z" fill="#92CC34" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M74 446L81 462L98 464L85 476L88 493L74 484L60 493L63 476L50 464L67 462L74 446Z" fill="#F6C324" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M1352 544L1359 560L1376 562L1363 574L1366 591L1352 582L1338 591L1341 574L1328 562L1345 560L1352 544Z" fill="#92CC34" stroke="#020202" stroke-width="2.5" stroke-linejoin="round"/>
 
-      <path class="anim-star" d="M1384 686L1391 706L1411 713L1391 720L1384 740L1377 720L1357 713L1377 706L1384 686Z" fill="#E56399" stroke="#020202" stroke-width="2.4" stroke-linejoin="round"/>
-      <path class="anim-star" d="M1344 746L1350 762L1366 768L1350 774L1344 790L1338 774L1322 768L1338 762L1344 746Z" fill="#92CC34" stroke="#020202" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M1384 686L1391 706L1411 713L1391 720L1384 740L1377 720L1357 713L1377 706L1384 686Z" fill="#E56399" stroke="#020202" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M1344 746L1350 762L1366 768L1350 774L1344 790L1338 774L1322 768L1338 762L1344 746Z" fill="#92CC34" stroke="#020202" stroke-width="2.4" stroke-linejoin="round"/>
     </svg>
   </div>
 
@@ -1520,7 +1734,7 @@
   <!-- Shared Top Navbar -->
   <header class="top-navbar" id="app-navbar">
     <div class="container nav-row">
-      <a class="brand-logo" onclick="switchView('subjects')">
+      <a href="#" class="brand-logo" role="button" aria-label="Cognoscenti home: Subjects" onclick="event.preventDefault(); switchView(\'subjects\')" onkeydown="if(event.code === \'Space\'){event.preventDefault(); switchView(\'subjects\')}">
         <span class="brand-badge">
           <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
             <path d="M14 2L16.8 8.2L23.4 6.5L20.5 12.6L25.8 16.7L19.1 18.2L19.2 25L14 20.6L8.8 25L8.9 18.2L2.2 16.7L7.5 12.6L4.6 6.5L11.2 8.2L14 2Z" fill="#FFFFFF" stroke="#020202" stroke-width="1.8" stroke-linejoin="round"/>
@@ -1530,7 +1744,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Main Navigation">
-        <button type="button" class="nav-tab active" id="tab-subjects" onclick="switchView('subjects')">Subjects</button>
+        <button type="button" class="nav-tab active" id="tab-subjects" onclick="switchView(\'subjects\')">Subjects</button>
         <button type="button" class="nav-tab" id="tab-study" onclick="startStepStudy(activePartIdx, activeCardIdx)">Study Cards</button>
         <button type="button" class="nav-tab" id="tab-practice" onclick="openPracticeWizard(1)">Practice</button>
         <button type="button" class="nav-tab" id="tab-history" onclick="switchView('history')">History</button>
@@ -1564,41 +1778,9 @@
         </div>
 
         <div class="hero-right">
-          <svg viewBox="0 0 400 340" width="275" height="235" fill="none" aria-label="Student studying illustration">
-            <path class="anim-star" d="M342 46L346 57L357 61L346 65L342 76L338 65L327 61L338 57L342 46Z" fill="#FFFFFF" stroke="#020202" stroke-width="2.2" stroke-linejoin="round"/>
-            <path class="anim-star" d="M84 62L88 73L99 77L88 81L84 92L80 81L69 77L80 73L84 62Z" fill="#FFFFFF" stroke="#020202" stroke-width="2.2" stroke-linejoin="round"/>
-            <path class="anim-star" d="M312 246L315 254L323 257L315 260L312 268L309 260L301 257L309 254L312 246Z" fill="#FFFFFF" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-            <g class="anim-bob">
-              <path d="M132 124C124 84 152 40 206 38C258 36 296 68 298 114C310 128 308 154 294 168C302 188 290 214 264 218H150C128 210 120 184 132 164C122 150 124 134 132 124Z" fill="#5237B8" stroke="#020202" stroke-width="3"/>
-              <path d="M188 224V268H242V224" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
-              <path d="M88 340C98 282 140 256 214 256C288 256 330 282 340 340H88Z" fill="#17B5A5" stroke="#020202" stroke-width="3"/>
-              <path d="M104 312C148 298 278 298 324 312" stroke="#5237B8" stroke-width="18"/>
-              <path d="M108 302C150 288 276 288 320 302" stroke="#F6C324" stroke-width="4.5"/>
-              <path d="M104 312C148 298 278 298 324 312" stroke="#020202" stroke-width="2.6"/>
-              <path d="M168 256C180 284 248 284 260 256" fill="#5237B8" stroke="#020202" stroke-width="3"/>
-              <path d="M148 144C132 140 122 154 128 172C133 186 148 188 154 180" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
-              <path d="M278 144C294 140 304 154 298 172C293 186 278 188 272 180" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
-              <path d="M148 130C148 88 178 68 214 68C250 68 280 92 280 144C280 198 250 232 214 232C178 232 148 198 148 144V130Z" fill="#FBB18E" stroke="#020202" stroke-width="3"/>
-              <ellipse cx="168" cy="172" rx="14" ry="9" fill="#E56399" fill-opacity="0.55"/>
-              <ellipse cx="256" cy="172" rx="14" ry="9" fill="#E56399" fill-opacity="0.55"/>
-              <path d="M144 122C152 80 190 62 236 68C264 72 282 92 286 118C264 104 238 100 214 106C188 112 166 122 144 122Z" fill="#5237B8" stroke="#020202" stroke-width="3"/>
-              <circle cx="180" cy="146" r="26" fill="#FFFFFF" fill-opacity="0.35" stroke="#020202" stroke-width="3.6"/>
-              <circle cx="244" cy="146" r="26" fill="#FFFFFF" fill-opacity="0.35" stroke="#020202" stroke-width="3.6"/>
-              <path d="M206 144H218M270 144L284 139" stroke="#020202" stroke-width="3.6"/>
-              <circle class="anim-eye" cx="182" cy="144" r="4.8" fill="#020202"/>
-              <circle class="anim-eye" cx="242" cy="144" r="4.8" fill="#020202"/>
-              <path d="M212 148L206 166L216 169" stroke="#020202" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M192 184C206 194 226 194 238 182" stroke="#020202" stroke-width="3" stroke-linecap="round"/>
-              <g class="anim-pencil">
-                <rect x="64" y="124" width="88" height="16" rx="4" fill="#DC3545" stroke="#020202" stroke-width="2.8"/>
-                <polygon points="64,124 42,132 64,140" fill="#FDE68A" stroke="#020202" stroke-width="2.8"/>
-                <polygon points="49,129.5 42,132 49,134.5" fill="#020202"/>
-                <rect x="148" y="124" width="14" height="16" rx="3" fill="#F472B6" stroke="#020202" stroke-width="2.8"/>
-              </g>
-              <path d="M98 298L116 246L156 258L144 310" fill="#17B5A5" stroke="#020202" stroke-width="3"/>
-              <rect x="112" y="226" width="44" height="34" rx="14" fill="#FBB18E" stroke="#020202" stroke-width="2.8"/>
-            </g>
-          </svg>
+          <div class="anim-bob">
+            <img src="assets/characters/hero-student.png" alt="Student studying illustration" class="stage-character-img" />
+          </div>
         </div>
       </section>
 
@@ -1609,26 +1791,24 @@
         </div>
 
         <div class="filter-pills">
-          <button type="button" class="filter-pill active" data-filter="all" onclick="setSubjectFilter('all', this)">All Subjects (1)</button>
-          <button type="button" class="filter-pill" data-filter="ja" onclick="setSubjectFilter('ja', this)">Job Analysis</button>
-          <button type="button" class="filter-pill" data-filter="jd" onclick="setSubjectFilter('jd', this)">Job Design</button>
+          <button type="button" class="filter-pill active" data-filter="all" onclick="setSubjectFilter('all', this)">All Parts</button>
+          <button type="button" class="filter-pill" data-filter="core" onclick="setSubjectFilter('core', this)">Core JA (Parts 1–3)</button>
+          <button type="button" class="filter-pill" data-filter="design" onclick="setSubjectFilter('design', this)">Job Design &amp; JCM (Parts 4–5)</button>
+          <button type="button" class="filter-pill" data-filter="cases" onclick="setSubjectFilter('cases', this)">Case Studies (Part 6)</button>
         </div>
       </div>
 
       <div class="subjects-grid" id="subjects-grid">
         <article class="subject-card" id="job-analysis-card">
           <div class="subject-card-top">
-            <div class="subject-icon-box" aria-hidden="true">📋</div>
+            <div class="subject-card-header-left"><div class="subject-icon-box" aria-hidden="true">📋</div><span class="course-code-tag">HRM1118E • Lesson 1</span></div>
             <span class="subject-meta-pill">6 Parts • 27 Cards • 20 Qs</span>
           </div>
 
           <div class="subject-card-body">
-            <div class="subject-card-title">
-              <span>Job Analysis</span>
-              <span class="course-code-tag">HRM1118E • Lesson 1</span>
-            </div>
+            <div class="subject-card-title">Job Analysis</div>
 
-            <p class="subject-card-desc">
+            <p class="subject-desc">
               Nature &amp; Strategic Role, Work Activities &amp; KSAOs, Performance &amp; Workplace, Job Design, Hackman &amp; Oldham JCM, and Case Studies
             </p>
 
@@ -1646,12 +1826,11 @@
               <button type="button" class="btn btn-lime" onclick="startStepStudy(0, 0)">
                 1. Study
               </button>
-              <button type="button" class="btn btn-pink" onclick="openPracticeWizard(1)">
+              <button type="button" class="btn btn-pink subject-btn-secondary" onclick="openPracticeWizard(1)">
                 2. Practice
               </button>
             </div>
 
-            <div class="chapter-chips-bar" id="subject-part-chips"></div>
           </div>
         </article>
       </div>
@@ -1672,12 +1851,15 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm" id="btn-mark-part" onclick="toggleCurrentPartComplete()">Mark Part Complete</button>
-            <button type="button" class="btn btn-sm btn-white" onclick="switchView('subjects')">← All Subjects</button>
+            <button type="button" class="btn btn-sm btn-white" onclick="switchView(\'subjects\')">← All Subjects</button>
           </div>
         </div>
 
-        <div class="part-progress-wrap" aria-label="Part reading progress">
-          <div class="part-progress-fill" id="part-progress-fill" style="width: 20%;"></div>
+        <div class="study-progress-row">
+          <div class="part-progress-wrap" aria-label="Part reading progress">
+            <div class="part-progress-fill" id="part-progress-fill" style="width: 20%;"></div>
+          </div>
+          <span class="study-progress-status" id="study-progress-status" aria-live="polite">Part 1 · Card 1</span>
         </div>
 
         <h1 class="study-part-title" id="study-part-heading">Part 1 — Nature &amp; Strategic Role of Job Analysis</h1>
@@ -1689,23 +1871,25 @@
         <div class="single-study-layout">
           <div id="focus-card-slot"></div>
 
-          <aside class="teacher-stage lesson-instructor-stage">
+          <aside class="teacher-stage lesson-instructor-stage" onclick="interactCompanion(event, 'teacher')" title="Tap Ms. Mai to replay this card’s tip">
             <div class="teacher-selector">
               <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Instructor</span>
-              <span class="nb-badge badge-yellow">LESSON 1</span>
+              <div class="teacher-header-actions">
+                <span class="nb-badge badge-yellow">LESSON 1</span>
+                <button type="button" class="lesson-guide-trigger" onclick="event.stopPropagation(); interactCompanion(event, 'teacher')" title="Replay this card’s tip">Lesson guide</button>
+              </div>
             </div>
 
-            <div class="speech-bubble" id="speech-bubble-box">
-              <span class="speech-role" id="teacher-name">Ms. Mai — HR Strategy Lecturer</span>
+            <div class="speech-bubble" id="speech-bubble-box" role="region" aria-label="Ms. Mai’s current lesson tip" tabindex="0">
+              <span class="speech-role" id="teacher-name">Study Guide — HR Strategy Coach</span>
               <span id="teacher-tip"></span><span class="typewriter-cursor">|</span>
             </div>
 
-            <div class="teacher-figure-wrap" aria-hidden="true">
-              <span class="visually-hidden">Illustration: a student in a classroom</span>
+            <div class="teacher-figure-wrap">
+              <span class="visually-hidden">Illustration: HR Strategy Coach</span>
               <div class="teacher-figure-inner" id="teacher-figure-enter">
-                <div class="anim-bob" id="teacher-figure-slot"></div>
+                <div id="teacher-figure-slot"></div>
               </div>
-              <span class="tap-instructor-hint">Lesson guide</span>
             </div>
           </aside>
         </div>
@@ -1744,35 +1928,7 @@
           <div class="teacher-figure-wrap">
             <div class="teacher-figure-inner" id="khoa-figure-enter">
               <div class="anim-bob">
-                <svg viewBox="0 0 180 230" fill="none" aria-label="Mr. Khoa — Assessment Coach">
-                  <path d="M56 54 C54 24 114 22 114 52 C102 42 72 42 56 54 Z" fill="#18181B" stroke="#020202" stroke-width="3"/>
-                  <rect x="76" y="84" width="18" height="28" rx="6" fill="#F4A87E" stroke="#020202" stroke-width="2.8"/>
-                  <ellipse cx="85" cy="60" rx="23" ry="26" fill="#F4A87E" stroke="#020202" stroke-width="3"/>
-                  <circle cx="76" cy="59" r="9.5" fill="#FFFFFF" fill-opacity="0.45" stroke="#020202" stroke-width="2.6"/>
-                  <circle cx="96" cy="59" r="9.5" fill="#FFFFFF" fill-opacity="0.45" stroke="#020202" stroke-width="2.6"/>
-                  <line x1="85.5" y1="59" x2="86.5" y2="59" stroke="#020202" stroke-width="2.6"/>
-                  <circle class="anim-eye" cx="76" cy="59" r="2.5" fill="#020202"/>
-                  <circle class="anim-eye" cx="96" cy="59" r="2.5" fill="#020202"/>
-                  <path d="M80 73 Q86 78 92 73" stroke="#020202" stroke-width="2.4" stroke-linecap="round"/>
-
-                  <path d="M40 230 C44 134 56 112 85 112 C114 112 126 134 130 230 Z" fill="#16A34A" stroke="#020202" stroke-width="3.2"/>
-                  <polygon points="71,112 85,146 99,112" fill="#FFFFFF" stroke="#020202" stroke-width="2.6"/>
-                  <path d="M71 112 L85 146 L99 112" stroke="#F6C324" stroke-width="4" fill="none"/>
-                  <line x1="85" y1="146" x2="85" y2="230" stroke="#020202" stroke-width="3"/>
-                  <circle cx="104" cy="148" r="10" fill="#F6C324" stroke="#020202" stroke-width="2.2"/>
-                  <text x="104" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#020202">K</text>
-
-                  <path d="M46 126 L26 174 L56 184 L62 168 L44 162 L56 134 Z" fill="#16A34A" stroke="#020202" stroke-width="2.8"/>
-                  <rect x="46" y="142" width="54" height="68" rx="7" fill="#FFFFFF" stroke="#020202" stroke-width="3"/>
-                  <rect x="63" y="137" width="20" height="9" rx="3" fill="#F6C324" stroke="#020202" stroke-width="2.4"/>
-                  <path d="M55 159 L59 163 L66 155" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <line x1="71" y1="160" x2="91" y2="160" stroke="#020202" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M55 174 L59 178 L66 170" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <line x1="71" y1="175" x2="89" y2="175" stroke="#020202" stroke-width="2.5" stroke-linecap="round"/>
-                  <circle cx="60" cy="190" r="3" fill="#E56399"/>
-                  <line x1="71" y1="190" x2="86" y2="190" stroke="#020202" stroke-width="2.5" stroke-linecap="round"/>
-                  <circle cx="54" cy="176" r="7" fill="#F4A87E" stroke="#020202" stroke-width="2.5"/>
-                </svg>
+                <img src="assets/characters/practice-coach.png" alt="Practice Coach" class="stage-character-img" />
               </div>
             </div>
             <span class="tap-instructor-hint">✨ Tap Coach</span>
@@ -1789,7 +1945,7 @@
     <div class="container">
       <div class="mode-top-grid">
         <div>
-          <div class="section-header-wrap" onclick="switchView('subjects')">
+          <div class="section-header-wrap" onclick="switchView(\'subjects\')">
             <h1 class="section-header-title">Score History</h1>
             <div class="section-header-bar"></div>
           </div>
@@ -1846,39 +2002,47 @@
   </section>
 
   <script>
-    /* =====================================================================
-       1. FIXED STUDY INSTRUCTOR: MS. MAI — HR STRATEGY LECTURER
-       ===================================================================== */
-    const MS_MAI = {
-      name: "Ms. Mai — HR Strategy Lecturer",
-      svg: [
-        '<svg viewBox="0 0 210 410" xmlns="http://www.w3.org/2000/svg" aria-label="Ms. Mai waving">',
-        '<path d="M74 52 C56 64 46 95 45 106 C64 114 95 114 134 106 C133 90 124 64 108 52 Z" fill="#0B0D12"/>',
-        '<g class="svg-wave-arm">',
-        '<path d="M62 136 L34 176 L14 136 L26 128 L42 154 L56 128 Z" fill="#D85A43"/>',
-        '<path d="M14 136 C8 128 6 116 10 112 C13 110 16 118 18 122 C17 112 18 106 21 106 C24 106 24 116 24 120 C25 111 27 107 30 108 C32 109 30 119 29 123 C32 117 35 115 37 117 C39 119 33 130 27 137 Z" fill="#F4A87E"/>',
-        '</g>',
-        '<rect x="83" y="88" width="16" height="32" rx="6" fill="#F4A87E"/>',
-        '<ellipse cx="90" cy="64" rx="22" ry="26" fill="#F4A87E"/>',
-        '<path d="M68 58 C68 38 112 36 113 58 C102 52 82 52 68 58 Z" fill="#0B0D12"/>',
-        '<circle cx="81" cy="63" r="8.5" fill="none" stroke="#1E1E1E" stroke-width="2"/>',
-        '<circle cx="99" cy="63" r="8.5" fill="none" stroke="#1E1E1E" stroke-width="2"/>',
-        '<line x1="89.5" y1="63" x2="90.5" y2="63" stroke="#1E1E1E" stroke-width="2"/>',
-        '<circle class="anim-eye" cx="81" cy="63" r="2.3" fill="#0B0D12"/>',
-        '<circle class="anim-eye" cx="99" cy="63" r="2.3" fill="#0B0D12"/>',
-        '<path d="M86 76 Q91 80 96 75" fill="none" stroke="#0B0D12" stroke-width="2" stroke-linecap="round"/>',
-        '<path d="M64 214 L72 378 L88 378 L93 262 L118 378 L135 378 L116 214 Z" fill="#103B82"/>',
-        '<rect x="64" y="206" width="52" height="9" fill="#0B0D12"/>',
-        '<path d="M72 378 L54 398 L88 398 L88 378 Z" fill="#231212"/>',
-        '<path d="M118 378 L118 398 L154 398 L135 378 Z" fill="#231212"/>',
-        '<path d="M68 120 L114 120 L116 206 L64 206 Z" fill="#FFFFFF"/>',
-        '<path d="M64 118 L82 118 L80 218 L56 214 Z" fill="#D85A43"/>',
-        '<path d="M100 118 L118 118 L128 214 L102 218 Z" fill="#D85A43"/>',
-        '<path d="M116 124 L144 168 L114 184 L108 172 L126 162 L106 134 Z" fill="#D85A43"/>',
-        '<circle cx="110" cy="178" r="7" fill="#F4A87E"/>',
-        '</svg>'
-      ].join("")
-    };
+    const STUDY_COACH_SVG = `<svg id="instructor-rig" data-state="idle" viewBox="0 0 240 240" role="img" aria-labelledby="coach-title coach-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="coach-title">Study Guide — HR Strategy Coach</title><desc id="coach-desc">Waist-up student coach with layered ginger hair, round glasses, collared cyan-striped shirt, tan sweater vest, and a raised waving hand.</desc>
+      <g stroke="#020202" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M72 132Q77 119 96 118H144Q163 119 168 132L181 240H59Z" fill="#FFFFFF"/>
+        <path d="M103 111H137L140 134L120 151L100 134Z" fill="#F4A87E"/>
+        <path d="M99 121L120 145L141 121L153 240H87Z" fill="#FFFFFF"/>
+        <path d="M94 158H146M91 177H149M88 196H152M85 215H155" fill="none" stroke="#38BDF8" stroke-width="5"/>
+        <path d="M83 122L120 153L157 122L176 240H64Z" fill="#D98A3C"/>
+        <path d="M84 123L120 153L156 123L145 145L120 160L95 145Z" fill="#FFFDF6"/>
+        <path d="M120 159V240M99 169L111 181M141 169L129 181" fill="none"/>
+        <path d="M70 132Q60 135 57 149L55 198Q55 207 63 208Q71 207 72 199L76 162" fill="#F4A87E"/>
+        <path d="M66 128Q72 123 81 126L91 138L83 159L71 153Z" fill="#FFFFFF"/>
+        <path d="M67 135H84M63 145H87" fill="none" stroke="#38BDF8" stroke-width="4"/>
+        <path d="M159 128Q168 121 177 126L184 139L174 157L161 151Z" fill="#FFFFFF"/>
+        <path d="M164 132H181M162 143H179" fill="none" stroke="#38BDF8" stroke-width="4"/>
+        <path d="M173 139Q179 136 184 131L193 117Q197 112 201 115Q205 118 202 123L198 131L206 120Q210 116 214 119Q218 122 214 127L208 137L214 132Q219 130 221 134Q223 138 218 142L207 154Q201 161 192 165L177 173Z" fill="#F4A87E"/>
+      </g>
+      <g id="char-wave-arm" fill="#F4A87E" stroke="#020202" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M169 143Q178 137 184 126L192 114Q193 110 190 106L184 99Q181 95 184 92Q187 89 191 93L198 100L195 89Q194 84 198 82Q203 81 205 87L208 97L210 87Q212 83 216 85Q220 87 218 92L216 103L222 97Q226 95 229 99Q231 103 227 107L219 119Q216 124 210 128L193 148Q183 158 172 159Z"/>
+        <path d="M192 114L198 120M200 106L207 115M209 103L216 111M185 123L192 128" fill="none" stroke="#C87958" stroke-width="2"/>
+      </g>
+      <g id="char-head">
+        <path d="M91 57Q92 43 105 39H135Q149 43 150 58L148 93Q145 112 120 114Q95 112 92 93Z" fill="#F4A87E" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="88" cy="77" rx="9" ry="12" fill="#F4A87E" stroke="#020202" stroke-width="3"/>
+        <ellipse cx="152" cy="77" rx="9" ry="12" fill="#F4A87E" stroke="#020202" stroke-width="3"/>
+        <path d="M88 69Q81 53 91 38Q96 24 108 26Q115 13 125 23Q137 15 143 29Q158 35 153 56L150 70Q144 62 140 51Q132 61 121 56Q110 68 99 58Q96 67 88 69Z" fill="#C86D2D" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M91 51Q100 43 108 47Q114 39 122 47Q131 41 138 48Q146 45 151 53L149 63Q141 58 136 56Q128 65 119 58Q110 66 103 58Q97 64 91 62Z" fill="#D98242" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M91 59Q84 68 88 82L94 82L98 64ZM149 60Q157 67 153 82L147 82L144 64Z" fill="#B65C29" stroke="#020202" stroke-width="3"/>
+        <g id="char-brows" fill="none" stroke="#60351F" stroke-width="3.5"><path d="M98 70Q106 65 113 70"/><path d="M127 70Q135 64 143 69"/></g>
+        <g id="char-eyes" fill="#FFFDF6" stroke="#1E1E1E" stroke-width="3"><ellipse cx="106" cy="82" rx="11" ry="10"/><ellipse cx="134" cy="82" rx="11" ry="10"/></g>
+        <g id="char-pupils" fill="#020202"><ellipse cx="109" cy="83" rx="3.2" ry="4.2"/><ellipse cx="137" cy="83" rx="3.2" ry="4.2"/><circle cx="110" cy="81" r="1" fill="#FFFFFF"/><circle cx="138" cy="81" r="1" fill="#FFFFFF"/></g>
+        <g id="char-glasses" fill="none" stroke="#1E1E1E" stroke-width="3"><circle cx="106" cy="82" r="14"/><circle cx="134" cy="82" r="14"/><path d="M120 80Q120 78 120 80M92 79L85 77M148 79L155 77"/></g>
+        <path d="M120 86L117 95Q120 98 124 95" fill="none" stroke="#A75D43" stroke-width="2.5"/>
+        <g id="char-mouth">
+          <g class="mouth-closed"><path d="M110 103Q120 108 130 102" fill="none" stroke="#7A2C32" stroke-width="3"/></g>
+          <g class="mouth-mid"><path d="M109 101Q120 106 131 100Q130 111 120 112Q111 111 109 101Z" fill="#A8323D" stroke="#020202" stroke-width="2.5"/><path d="M113 104Q120 106 127 103" fill="none" stroke="#FFFDF6" stroke-width="2"/></g>
+          <g class="mouth-smile"><path d="M108 101Q120 108 132 99Q130 114 120 115Q111 113 108 101Z" fill="#B93B45" stroke="#020202" stroke-width="2.5"/><path d="M113 104Q120 108 128 102" fill="none" stroke="#FFFDF6" stroke-width="2"/></g>
+        </g>
+      </g>
+    </svg>`;
+
 
     const KHOA_TIPS = [
       "Eliminate distractors by checking whether the prompt asks about the WORK (Job Description) or the WORKER (Job Specification).",
@@ -1890,6 +2054,13 @@
     /* =====================================================================
        2. COMPLETE HRM1118E LESSON 1 CURRICULUM (ALL 6 PARTS = 27 CARDS)
        ===================================================================== */
+    const LAN_TIPS = [
+      "Use short reviews across several days to keep key ideas available when you need them.",
+      "Revisit missed concepts tomorrow, then again after three days and one week.",
+      "Track mastery by part so you can spend review time where recall is weakest.",
+      "A correct answer is useful evidence; explain the idea in your own words to strengthen recall."
+    ];
+
     const STUDY_PARTS = [
       {
         id: 1,
@@ -1903,7 +2074,7 @@
             bgClass: "card-bg-yellow",
             tip: "Start here! Job Analysis investigates the role itself—never the personal traits of the individual currently sitting in it.",
             title: "What is Job Analysis?",
-            html: '<p><mark class="kw kw-yellow">Job Analysis (JA)</mark> is a systematic investigative process for collecting, analyzing, and organizing information about a job’s <mark class="kw kw-yellow">Tasks &amp; Duties</mark>, <mark class="kw kw-yellow">Required Competencies (KSAOs)</mark>, <mark class="kw kw-yellow">Performance Criteria</mark>, and <mark class="kw kw-yellow">Work Context</mark>.</p>'
+            html: '<p><mark class="kw kw-yellow">Job Analysis (JA)</mark> is a systematic investigative process for collecting, analyzing, and organizing information about a job’s <mark class="kw kw-yellow">Tasks &amp; Duties</mark>, <mark class="kw kw-yellow">Required Competencies (KSAOs)</mark>, Performance Criteria, and Work Context.</p>'
           },
           {
             badge: "FRAMEWORK BREAKDOWN",
@@ -1926,12 +2097,12 @@
               '  <div class="mini-box card-bg-cyan">',
               '    <span class="nb-badge badge-cyan">4 • EVALUATION</span>',
               '    <h4>Performance Evaluation Methods</h4>',
-              '    <p>Establishes <mark class="kw kw-cyan">4. Performance evaluation methods</mark> including productivity quotas, quality standards, and error thresholds.</p>',
+              '    <p>Establishes 4. Performance evaluation methods including productivity quotas, quality standards, and error thresholds.</p>',
               '  </div>',
               '  <div class="mini-box card-bg-pink">',
               '    <span class="nb-badge badge-pink">5 &amp; 6 • CONTEXT &amp; KSAO</span>',
               '    <h4>Job Context &amp; Personnel Requirements</h4>',
-              '    <p>Records <mark class="kw kw-pink">5. Job context</mark> (working conditions &amp; pay) and <mark class="kw kw-pink">6. Personnel requirements</mark> (skills, abilities &amp; traits).</p>',
+              '    <p>Records 5. Job context (working conditions &amp; pay) and 6. Personnel requirements (skills, abilities &amp; traits).</p>',
               '  </div>',
               '</div>'
             ].join("")
@@ -1959,7 +2130,7 @@
             bgClass: "card-bg-lime",
             tip: "Job Analysis is the single source of truth feeding every downstream HR function!",
             title: "Strategic HR Functions Powered by Job Analysis",
-            html: '<p>Accurate JA directly drives <mark class="kw kw-lime">Recruitment &amp; Selection</mark> (valid interview rubrics), <mark class="kw kw-yellow">Training &amp; Development</mark> (closing skill gaps), <mark class="kw kw-cyan">Performance Appraisal</mark> (objective KPIs), <mark class="kw kw-pink">Compensation &amp; Job Evaluation</mark> (internal pay equity), and <mark class="kw kw-purple">Legal Compliance</mark> (job-related hiring standards).</p>'
+            html: '<p>Accurate JA directly drives <mark class="kw kw-lime">Recruitment &amp; Selection</mark> (valid interview rubrics), <mark class="kw kw-yellow">Training &amp; Development</mark> (closing skill gaps), <mark class="kw kw-cyan">Performance Appraisal</mark> (objective KPIs), Compensation &amp; Job Evaluation (internal pay equity), and Legal Compliance (job-related hiring standards).</p>'
           },
           {
             badge: "QUICK RECALL CHECK",
@@ -1986,7 +2157,7 @@
             bgClass: "card-bg-yellow",
             tip: "Every single Work Activity statement must include all 4 structural parts!",
             title: "Work Activity (WA) & Its 4 Structural Parts",
-            html: '<p>A <mark class="kw kw-yellow">Work Activity (WA)</mark> is the smallest unit into which work can be divided without analyzing separate physical motions or mental processes. Every well-written WA statement contains: <mark class="kw kw-lime">Action Verb</mark>, <mark class="kw kw-yellow">Tools/Equipment</mark>, <mark class="kw kw-cyan">Outcome</mark>, and <mark class="kw kw-pink">Level of Discretion</mark>.</p>'
+            html: '<p>A <mark class="kw kw-yellow">Work Activity (WA)</mark> is the smallest unit into which work can be divided without analyzing separate physical motions or mental processes. Every well-written WA statement contains: <mark class="kw kw-lime">Action Verb</mark>, <mark class="kw kw-yellow">Tools/Equipment</mark>, Outcome, and Level of Discretion.</p>'
           },
           {
             badge: "FRAMEWORK BREAKDOWN",
@@ -2014,7 +2185,7 @@
               '  <div class="mini-box card-bg-pink">',
               '    <span class="nb-badge badge-pink">O • OTHER (OCEAN)</span>',
               '    <h4>Personality, Values &amp; Interests</h4>',
-              '    <p><mark class="kw kw-pink">Other Characteristics</mark> include personality traits (Big Five OCEAN), certifications, and work preferences.</p>',
+              '    <p>Other Characteristics include personality traits (Big Five OCEAN), certifications, and work preferences.</p>',
               '  </div>',
               '</div>'
             ].join("")
@@ -2035,7 +2206,7 @@
               '  <div class="mini-box card-bg-pink">',
               '    <span class="nb-badge badge-pink">BIG FIVE OCEAN</span>',
               '    <h4>Personality Predictors</h4>',
-              '    <p>Openness, <mark class="kw kw-pink">Conscientiousness</mark> (strongest predictor in detail-oriented roles), <mark class="kw kw-cyan">Extraversion</mark> (vital in customer-facing roles), Agreeableness, and Neuroticism.</p>',
+              '    <p>Openness, <mark class="kw kw-pink">Conscientiousness</mark> (strongest predictor in detail-oriented roles), Extraversion (vital in customer-facing roles), Agreeableness, and Neuroticism.</p>',
               '  </div>',
               '</div>'
             ].join("")
@@ -2064,7 +2235,7 @@
             bgClass: "card-bg-pink",
             tip: "Check all 4 tags in this classic exam sentence!",
             title: "Worked WA Statement Breakdown",
-            html: '<p style="font-size:17px;line-height:1.85;">“Clerical staff uses secret key storage device <mark class="kw kw-yellow">[Tool]</mark> to CREATE <mark class="kw kw-lime">[Action]</mark> a digital signature <mark class="kw kw-cyan">[Outcome]</mark> when approved <mark class="kw kw-pink">[Discretion]</mark>.”</p>'
+            html: '<p style="font-size:17px;line-height:1.85;">“Clerical staff uses secret key storage device <mark class="kw kw-yellow">[Tool]</mark> to CREATE <mark class="kw kw-lime">[Action]</mark> a digital signature <mark class="kw kw-cyan">[Outcome]</mark> when approved [Discretion].”</p>'
           },
           {
             badge: "QUICK RECALL CHECK",
@@ -2091,7 +2262,7 @@
             bgClass: "card-bg-yellow",
             tip: "Even two identical job descriptions perform differently depending on the workplace environment!",
             title: "What Are Workplace Characteristics?",
-            html: '<p><mark class="kw kw-yellow">Workplace Characteristics</mark> are the social, psychological, and cultural conditions surrounding a job—shaped by <mark class="kw kw-yellow">Norms</mark>, <mark class="kw kw-cyan">Climate</mark>, and <mark class="kw kw-pink">Organizational Culture</mark>—that govern how work is actually executed.</p>'
+            html: '<p><mark class="kw kw-yellow">Workplace Characteristics</mark> are the social, psychological, and cultural conditions surrounding a job—shaped by <mark class="kw kw-yellow">Norms</mark>, <mark class="kw kw-cyan">Climate</mark>, and Organizational Culture—that govern how work is actually executed.</p>'
           },
           {
             badge: "FRAMEWORK BREAKDOWN",
@@ -2132,10 +2303,10 @@
               '    <tr><td><strong>1</strong></td><td><mark class="kw kw-yellow">Sales Targets</mark></td><td>≥ $50,000 revenue in Q1; ≥ 15 new customer accounts/month</td></tr>',
               '    <tr><td><strong>2</strong></td><td><mark class="kw kw-lime">Lead Generation</mark></td><td>Qualify ≥ 50 leads/month; ≥ 20% lead-to-customer conversion in first 3 months</td></tr>',
               '    <tr><td><strong>3</strong></td><td><mark class="kw kw-cyan">Customer Engagement</mark></td><td>100% follow-up calls within 48 hours; ≥ 10 client meetings/month</td></tr>',
-              '    <tr><td><strong>4</strong></td><td><mark class="kw kw-pink">Product Knowledge</mark></td><td>Pass training assessments ≥ 90% in Month 1; ≥ 5 product demos/month</td></tr>',
-              '    <tr><td><strong>5</strong></td><td><mark class="kw kw-purple">Customer Feedback</mark></td><td>CSAT score ≥ 4.5 / 5.0; Net Promoter Score (NPS) ≥ 30 within 6 months</td></tr>',
-              '    <tr><td><strong>6</strong></td><td><mark class="kw kw-yellow">Reporting &amp; CRM</mark></td><td>Log all CRM activities within 24 hours; submit weekly activity reports</td></tr>',
-              '    <tr><td><strong>7</strong></td><td><mark class="kw kw-lime">Team Collaboration</mark></td><td>100% attendance at sales meetings; ≥ 1 joint deal collaboration/month</td></tr>',
+              '    <tr><td><strong>4</strong></td><td>Product Knowledge</td><td>Pass training assessments ≥ 90% in Month 1; ≥ 5 product demos/month</td></tr>',
+              '    <tr><td><strong>5</strong></td><td>Customer Feedback</td><td>CSAT score ≥ 4.5 / 5.0; Net Promoter Score (NPS) ≥ 30 within 6 months</td></tr>',
+              '    <tr><td><strong>6</strong></td><td>Reporting &amp; CRM</td><td>Log all CRM activities within 24 hours; submit weekly activity reports</td></tr>',
+              '    <tr><td><strong>7</strong></td><td>Team Collaboration</td><td>100% attendance at sales meetings; ≥ 1 joint deal collaboration/month</td></tr>',
               '  </tbody>',
               '</table></div>'
             ].join("")
@@ -2165,7 +2336,7 @@
             bgClass: "card-bg-yellow",
             tip: "Job Design structures tasks to maximize both organizational efficiency and employee motivation.",
             title: "What is Job Design?",
-            html: '<p><mark class="kw kw-yellow">Job Design</mark> is the deliberate structuring of <mark class="kw kw-lime">Work Tasks</mark>, <mark class="kw kw-cyan">Responsibilities</mark>, <mark class="kw kw-pink">Autonomy</mark>, and <mark class="kw kw-purple">Workflow Relationships</mark> to align operational productivity with employee motivation and well-being.</p>'
+            html: '<p><mark class="kw kw-yellow">Job Design</mark> is the deliberate structuring of <mark class="kw kw-lime">Work Tasks</mark>, <mark class="kw kw-cyan">Responsibilities</mark>, Autonomy, and Workflow Relationships to align operational productivity with employee motivation and well-being.</p>'
           },
           {
             badge: "FRAMEWORK BREAKDOWN",
@@ -2206,8 +2377,8 @@
               '    <tr><td><strong>Task Variety</strong></td><td>Phone inquiries only</td><td><mark class="kw kw-cyan">Phone, email &amp; chat support</mark>; returns; sales collaboration</td></tr>',
               '    <tr><td><strong>Autonomy</strong></td><td>Zero authority; escalates all issues</td><td><mark class="kw kw-lime">Resolves minor issues independently</mark>; suggests process fixes</td></tr>',
               '    <tr><td><strong>Feedback</strong></td><td>Rare informal comments</td><td><mark class="kw kw-yellow">Monthly reviews</mark> on call handling, CSAT ratings &amp; ideas</td></tr>',
-              '    <tr><td><strong>Skill Variety</strong></td><td>Basic product info only</td><td>Technical product mastery + <mark class="kw kw-pink">empathy &amp; conflict resolution</mark></td></tr>',
-              '    <tr><td><strong>Task Significance</strong></td><td>Viewed as routine clerical work</td><td>Recognized as <mark class="kw kw-purple">critical driver of brand loyalty</mark></td></tr>',
+              '    <tr><td><strong>Skill Variety</strong></td><td>Basic product info only</td><td>Technical product mastery + empathy &amp; conflict resolution</td></tr>',
+              '    <tr><td><strong>Task Significance</strong></td><td>Viewed as routine clerical work</td><td>Recognized as critical driver of brand loyalty</td></tr>',
               '  </tbody>',
               '</table></div>'
             ].join("")
@@ -2237,7 +2408,7 @@
             bgClass: "card-bg-yellow",
             tip: "JCM links 5 core job dimensions through 3 psychological states to 4 positive work outcomes!",
             title: "Hackman & Oldham’s Job Characteristics Model (JCM)",
-            html: '<p>The <mark class="kw kw-yellow">Job Characteristics Model (JCM)</mark> states that five core job dimensions—<mark class="kw kw-yellow">Skill Variety</mark>, <mark class="kw kw-yellow">Task Identity</mark>, <mark class="kw kw-yellow">Task Significance</mark>, <mark class="kw kw-lime">Autonomy</mark>, and <mark class="kw kw-cyan">Feedback</mark>—trigger three critical psychological states that drive high intrinsic motivation and low turnover.</p>'
+            html: '<p>The <mark class="kw kw-yellow">Job Characteristics Model (JCM)</mark> states that five core job dimensions—<mark class="kw kw-yellow">Skill Variety</mark>, <mark class="kw kw-yellow">Task Identity</mark>, Task Significance, Autonomy, and Feedback—trigger three critical psychological states that drive high intrinsic motivation and low turnover.</p>'
           },
           {
             badge: "FRAMEWORK BREAKDOWN",
@@ -2255,17 +2426,17 @@
               '  <div class="mini-box card-bg-lime">',
               '    <span class="nb-badge badge-lime">STATE 2 • RESPONSIBILITY</span>',
               '    <h4>Driven by Autonomy</h4>',
-              '    <p><mark class="kw kw-lime">Autonomy</mark> (freedom in scheduling &amp; methods) creates experienced responsibility for work outcomes.</p>',
+              '    <p>Autonomy (freedom in scheduling &amp; methods) creates experienced responsibility for work outcomes.</p>',
               '  </div>',
               '  <div class="mini-box card-bg-cyan">',
               '    <span class="nb-badge badge-cyan">STATE 3 • KNOWLEDGE OF RESULTS</span>',
               '    <h4>Driven by Feedback</h4>',
-              '    <p><mark class="kw kw-cyan">Feedback</mark> from the job itself gives direct, clear data on performance effectiveness.</p>',
+              '    <p>Feedback from the job itself gives direct, clear data on performance effectiveness.</p>',
               '  </div>',
               '  <div class="mini-box card-bg-pink">',
               '    <span class="nb-badge badge-pink">STAGE 4 • WORK OUTCOMES</span>',
               '    <h4>Moderated by Growth Need Strength</h4>',
-              '    <p>Produces <mark class="kw kw-pink">High Intrinsic Motivation</mark>, <mark class="kw kw-pink">High Quality Performance</mark>, <mark class="kw kw-pink">High Satisfaction</mark>, and <mark class="kw kw-pink">Low Absenteeism/Turnover</mark>.</p>',
+              '    <p>Produces High Intrinsic Motivation, High Quality Performance, High Satisfaction, and Low Absenteeism/Turnover.</p>',
               '  </div>',
               '</div>'
             ].join("")
@@ -2318,7 +2489,7 @@
             bgClass: "card-bg-yellow",
             tip: "Let's synthesize Parts 1–5 in the FreshBite FMCG case study across Southeast Asia!",
             title: "FreshBite FMCG — Sales Executive Diagnostic Context",
-            html: '<p>Facing high turnover and low job satisfaction among Sales Executives across Southeast Asia, <mark class="kw kw-yellow">FreshBite FMCG</mark> conducted a Job Analysis that uncovered <mark class="kw kw-pink">unstructured task priorities</mark>, <mark class="kw kw-cyan">zero discount autonomy</mark> (supervisor sign-off required for everything), and <mark class="kw kw-purple">low task variety</mark>.</p>'
+            html: '<p>Facing high turnover and low job satisfaction among Sales Executives across Southeast Asia, <mark class="kw kw-yellow">FreshBite FMCG</mark> conducted a Job Analysis that uncovered <mark class="kw kw-pink">unstructured task priorities</mark>, <mark class="kw kw-cyan">zero discount autonomy</mark> (supervisor sign-off required for everything), and low task variety.</p>'
           },
           {
             badge: "FRAMEWORK BREAKDOWN",
@@ -2336,17 +2507,17 @@
               '  <div class="mini-box card-bg-cyan">',
               '    <span class="nb-badge badge-cyan">2 • JOB ROTATION</span>',
               '    <h4>Cross-Functional Exposure</h4>',
-              '    <p>Rotated Sales Executives temporarily into <mark class="kw kw-cyan">marketing and supply chain</mark> to reduce monotony and deepen business acumen.</p>',
+              '    <p>Rotated Sales Executives temporarily into marketing and supply chain to reduce monotony and deepen business acumen.</p>',
               '  </div>',
               '  <div class="mini-box card-bg-lime">',
               '    <span class="nb-badge badge-lime">3 • JOB ENRICHMENT</span>',
               '    <h4>Decision-Making Autonomy</h4>',
-              '    <p>Granted <mark class="kw kw-lime">authority to negotiate discounts</mark> within a defined range and resolve retail client issues independently.</p>',
+              '    <p>Granted authority to negotiate discounts within a defined range and resolve retail client issues independently.</p>',
               '  </div>',
               '  <div class="mini-box card-bg-pink">',
               '    <span class="nb-badge badge-pink">4 • FEEDBACK &amp; IMPACT</span>',
               '    <h4>Structured Coaching Loops</h4>',
-              '    <p>Added regular <mark class="kw kw-pink">constructive performance feedback</mark>, boosting motivation, retention, and sales results.</p>',
+              '    <p>Added regular constructive performance feedback, boosting motivation, retention, and sales results.</p>',
               '  </div>',
               '</div>'
             ].join("")
@@ -2572,13 +2743,47 @@
     let activePartIdx = 0;
     let activeCardIdx = 0;
     let slideDirection = "right";
-    let lastTeacherTipPartId = null;
     let khoaTipCycle = 0;
+    let lanTipCycle = 0;
     let flashcardFlipped = false;
+    const FLASHCARD_CONFIDENCE_KEY = "cognoscenti_hrm1118e_cards";
+    function loadFlashcardConfidence() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(FLASHCARD_CONFIDENCE_KEY) || "{}");
+        return saved && typeof saved === "object" ? saved : {};
+      } catch (err) { return {}; }
+    }
+    let flashcardConfidence = loadFlashcardConfidence();
+    function rateFlashcardConfidence(rating) {
+      const part = STUDY_PARTS[activePartIdx];
+      const card = part.cards[activeCardIdx];
+      if (!flashcardConfidence[part.id]) flashcardConfidence[part.id] = {};
+      flashcardConfidence[part.id][card.title] = { rating, ratedAt: new Date().toISOString().slice(0, 10) };
+      try { localStorage.setItem(FLASHCARD_CONFIDENCE_KEY, JSON.stringify(flashcardConfidence)); } catch (err) {}
+      document.querySelectorAll(".flashcard-confidence button").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.rating === rating));
+      });
+    }
     let typewriterTimer = null;
+    let instructorSpeechRun = 0;
+    let instructorStateTimer = null;
+    let instructorActionTimers = [];
     let touchStartX = null;
 
-    let completedParts = new Set();
+    const PART_PROGRESS_STORAGE_KEY = "cognoscenti_hrm1118e_parts";
+    function loadPartProgressData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PART_PROGRESS_STORAGE_KEY) || "{}");
+        return saved && typeof saved === "object" ? saved : {};
+      } catch (err) { return {}; }
+    }
+    let partProgressData = loadPartProgressData();
+    partProgressData.byPart = partProgressData.byPart && typeof partProgressData.byPart === "object" ? partProgressData.byPart : {};
+    partProgressData.completed = Array.isArray(partProgressData.completed) ? partProgressData.completed : [];
+    function savePartProgressData() {
+      try { localStorage.setItem(PART_PROGRESS_STORAGE_KEY, JSON.stringify(partProgressData)); } catch (err) {}
+    }
+    let completedParts = new Set(partProgressData.completed);
 
     let selectedPracticeParts = new Set(STUDY_PARTS.map(p => p.id));
     let selectedQuestionCount = "5";
@@ -2637,24 +2842,50 @@
       }
     }
 
-    function streamSpeechText(fullText) {
+    function setInstructorState(state) {
+      const allowed = ["idle", "talking", "waving", "thinking", "celebrate"];
+      const rig = document.getElementById("instructor-rig");
+      if (!rig) return;
+      clearTimeout(instructorStateTimer);
+      const nextState = allowed.includes(state) ? state : "idle";
+      rig.dataset.state = nextState;
+      if (nextState === "waving" || nextState === "celebrate") {
+        const duration = nextState === "waving" ? 1400 : 1400;
+        instructorStateTimer = setTimeout(() => {
+          if (document.getElementById("instructor-rig") !== rig) return;
+          setInstructorState(typewriterTimer !== null ? "talking" : "idle");
+        }, duration);
+      }
+    }
+
+    function clearInstructorActionTimers() {
+      instructorActionTimers.forEach(timer => clearTimeout(timer));
+      instructorActionTimers = [];
+    }
+
+    function streamSpeechText(fullText, stateAfterSpeech) {
       clearInterval(typewriterTimer);
+      typewriterTimer = null;
+      clearInstructorActionTimers();
+      const run = ++instructorSpeechRun;
       const tipEl = document.getElementById("teacher-tip");
       const bubbleEl = document.getElementById("speech-bubble-box");
-      if (!tipEl || !bubbleEl) return;
-
+      if (!tipEl || !bubbleEl) { setInstructorState("idle"); return; }
+      setInstructorState("talking");
       bubbleEl.style.animation = "none";
       void bubbleEl.offsetWidth;
       bubbleEl.style.animation = "";
-
       tipEl.textContent = "";
       let idx = 0;
       typewriterTimer = setInterval(() => {
+        if (run !== instructorSpeechRun) { clearInterval(typewriterTimer); typewriterTimer = null; return; }
         if (idx < fullText.length) {
-          tipEl.textContent += fullText.charAt(idx);
-          idx++;
+          tipEl.textContent += fullText.charAt(idx++);
         } else {
           clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          setInstructorState("idle");
+          if (stateAfterSpeech && run === instructorSpeechRun) setInstructorState(stateAfterSpeech);
         }
       }, 14);
     }
@@ -2674,9 +2905,11 @@
       if (tab) tab.classList.add("active");
 
       if (viewName === "subjects") renderSubjectCardMeta();
-      if (viewName === "study") renderStudyCard(true, true);
+      if (viewName === "study") renderStudyCard(true, false);
       if (viewName === "history") renderScoreHistory();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.matchMedia("(max-width: 880px)").matches) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
     }
 
     function computeOverallMastery() {
@@ -2686,36 +2919,32 @@
       return Math.round(studyWeight + practiceWeight);
     }
 
+    let activeSubjectFilter = "all";
+
+    function getSubjectTrackStart(filter) {
+      return filter === "core" ? 0 : filter === "design" ? 3 : filter === "cases" ? 5 : activePartIdx;
+    }
+
     function renderSubjectCardMeta() {
       const mastery = computeOverallMastery();
       document.getElementById("subject-mastery-pct").textContent = mastery + "%";
       document.getElementById("subject-mastery-bar").style.width = mastery + "%";
 
-      const nextPartNum = Math.min(activePartIdx + 1, STUDY_PARTS.length);
-      document.getElementById("hero-continue-btn").textContent = "Continue Part " + nextPartNum + " →";
+      const trackStart = getSubjectTrackStart(activeSubjectFilter);
+      const nextPartNum = Math.min(trackStart + 1, STUDY_PARTS.length);
+      const continueBtn = document.getElementById("hero-continue-btn");
+      continueBtn.textContent = "Continue Part " + nextPartNum + " →";
+      continueBtn.onclick = () => startStepStudy(trackStart, activeSubjectFilter === "all" ? activeCardIdx : 0);
 
-      const chipsEl = document.getElementById("subject-part-chips");
-      chipsEl.innerHTML = STUDY_PARTS.map((p, idx) => {
-        const done = completedParts.has(p.id);
-        return '<button type="button" class="chapter-chip ' + (done ? "done" : "") + '" onclick="startStepStudy(' + idx + ', 0)">' +
-          (done ? "✓ " : "") + p.shortTitle +
-          '</button>';
-      }).join("");
+
     }
 
     function setSubjectFilter(filter, btn) {
-      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      activeSubjectFilter = filter;
+      document.querySelectorAll(".filter-pill").forEach(button => button.classList.remove("active"));
       btn.classList.add("active");
-      const card = document.getElementById("job-analysis-card");
-      card.style.display = "flex";
-      const continueBtn = document.getElementById("hero-continue-btn");
-      if (filter === "jd") {
-        continueBtn.textContent = "Continue Part 4 (Job Design) →";
-        continueBtn.onclick = () => startStepStudy(3, 0);
-      } else {
-        continueBtn.textContent = "Continue Part " + (activePartIdx + 1) + " →";
-        continueBtn.onclick = () => startStepStudy(activePartIdx, activeCardIdx);
-      }
+      document.getElementById("job-analysis-card").style.display = "flex";
+      renderSubjectCardMeta();
     }
 
     function filterSubjects() {
@@ -2727,7 +2956,11 @@
       }
       const haystack = (
         "job analysis hrm1118e lesson 1 " +
-        STUDY_PARTS.map(p => p.title + " " + p.cards.map(c => c.title + " " + (c.html || "")).join(" ")).join(" ")
+         STUDY_PARTS.map(p => p.title + " " + p.cards.map(c => [
+           c.title,
+           (c.html || "").replace(/<[^>]*>/g, " "),
+           c.flashcard ? c.flashcard.q + " " + c.flashcard.a : ""
+         ].join(" ")).join(" ")).join(" ")
       ).toLowerCase();
       card.style.display = haystack.includes(q) ? "flex" : "none";
     }
@@ -2756,10 +2989,21 @@
       const cy = ev.clientY || rect.top + rect.height / 2;
       spawnSparkleBurst(cx, cy, 14);
 
-      if (who === "khoa") {
+      if (who === "teacher") {
+        const card = STUDY_PARTS[activePartIdx].cards[activeCardIdx];
+        streamSpeechText(card.tip);
+        const run = instructorSpeechRun;
+        setInstructorState("waving");
+        instructorActionTimers.push(setTimeout(() => { if (run === instructorSpeechRun && typewriterTimer !== null) setInstructorState("celebrate"); }, 420));
+        instructorActionTimers.push(setTimeout(() => { if (run === instructorSpeechRun && typewriterTimer !== null) setInstructorState("talking"); }, 860));
+      } else if (who === "khoa") {
         const tip = KHOA_TIPS[khoaTipCycle % KHOA_TIPS.length];
         khoaTipCycle++;
         updateCompanionBubble("khoa", tip);
+      } else if (who === "lan") {
+        const tip = LAN_TIPS[lanTipCycle % LAN_TIPS.length];
+        lanTipCycle++;
+        updateCompanionBubble("lan", tip);
       }
     }
 
@@ -2785,12 +3029,12 @@
       slideDirection = cIdx >= activeCardIdx ? "right" : "left";
       activeCardIdx = cIdx;
       flashcardFlipped = false;
-      renderStudyCard(true, true);
+      renderStudyCard(true, false);
     }
 
     function prevCard() {
-      slideDirection = "left";
       const previousPartIdx = activePartIdx;
+      slideDirection = "left";
       if (activeCardIdx > 0) {
         activeCardIdx--;
       } else if (activePartIdx > 0) {
@@ -2799,19 +3043,20 @@
       } else {
         return;
       }
-      if (activePartIdx !== previousPartIdx) lastTeacherTipPartId = null;
       flashcardFlipped = false;
-      renderStudyCard(true, true);
+      renderStudyCard(true, activePartIdx !== previousPartIdx);
     }
 
     function nextCard() {
-      slideDirection = "right";
       const previousPartIdx = activePartIdx;
+      slideDirection = "right";
       const part = STUDY_PARTS[activePartIdx];
       if (activeCardIdx < part.cards.length - 1) {
         activeCardIdx++;
       } else {
         completedParts.add(part.id);
+        partProgressData.completed = Array.from(completedParts);
+        savePartProgressData();
         renderSubjectCardMeta();
         if (activePartIdx < STUDY_PARTS.length - 1) {
           activePartIdx++;
@@ -2821,23 +3066,33 @@
           return;
         }
       }
-      if (activePartIdx !== previousPartIdx) lastTeacherTipPartId = null;
       flashcardFlipped = false;
-      renderStudyCard(true, true);
+      renderStudyCard(true, activePartIdx !== previousPartIdx);
     }
 
     function toggleCurrentPartComplete() {
       const partId = STUDY_PARTS[activePartIdx].id;
-      if (completedParts.has(partId)) completedParts.delete(partId);
-      else completedParts.add(partId);
+      const markingComplete = !completedParts.has(partId);
+      if (markingComplete) completedParts.add(partId);
+      else completedParts.delete(partId);
+      partProgressData.completed = Array.from(completedParts);
+      savePartProgressData();
       renderStudyCard(false, false);
       renderSubjectCardMeta();
+      if (markingComplete) {
+        setInstructorState("celebrate");
+        const rig = document.getElementById("instructor-rig");
+        if (rig) { const rect = rig.getBoundingClientRect(); spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18); }
+      }
     }
 
     function toggleFlashcard(ev) {
       flashcardFlipped = !flashcardFlipped;
       const card3d = document.getElementById("active-flashcard-3d");
       if (card3d) card3d.classList.toggle("is-flipped", flashcardFlipped);
+      setInstructorState(flashcardFlipped ? "celebrate" : "thinking");
+      const flipControl = document.querySelector(".flashcard-perspective");
+      if (flipControl) flipControl.setAttribute("aria-pressed", String(flashcardFlipped));
       if (flashcardFlipped && ev) {
         const rect = ev.currentTarget.getBoundingClientRect();
         spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
@@ -2859,6 +3114,54 @@
       if (totEl) totEl.textContent = mps;
     }
 
+    function escapeCardText(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
+    function renderFlashcardMarkup(card, flashcard) {
+      const partId = STUDY_PARTS[activePartIdx].id;
+      const savedRating = (flashcardConfidence[partId] && flashcardConfidence[partId][card.title] || {}).rating || "";
+      return [
+        '<div class="flashcard-perspective" role="button" tabindex="0" aria-label="Flip active recall card" aria-pressed="' + String(flashcardFlipped) + '" onclick="toggleFlashcard(event)" onkeydown="if(event.target === event.currentTarget && (event.key === \'Enter\' || event.code === \'Space\')){event.preventDefault(); toggleFlashcard(event);}">',
+        '  <div class="flashcard-3d ' + (flashcardFlipped ? "is-flipped" : "") + '" id="active-flashcard-3d">',
+        '    <div class="flashcard-face flashcard-front">',
+        '      <span class="nb-badge badge-cyan" style="align-self:flex-start;">TAP CARD TO REVEAL ANSWER</span>',
+        '      <div class="flashcard-q">' + escapeCardText(flashcard.q) + '</div>',
+        '      <div class="flashcard-hint">Space or Enter flips card</div>',
+        '    </div>',
+        '    <div class="flashcard-face flashcard-back">',
+        '      <span class="nb-badge badge-lime" style="align-self:flex-start;">MODEL ANSWER</span>',
+        '      <div class="flashcard-q">' + escapeCardText(flashcard.a) + '</div>',
+        '      <div class="flashcard-confidence" role="group" aria-label="Rate your recall confidence">',
+        '        <button type="button" class="btn btn-sm btn-white" aria-pressed="' + String(savedRating === "reviewing") + '" data-rating="reviewing" onclick="event.stopPropagation(); rateFlashcardConfidence(\'reviewing\')">Still Reviewing</button>',
+        '        <button type="button" class="btn btn-sm btn-lime" aria-pressed="' + String(savedRating === "nailed") + '" data-rating="nailed" onclick="event.stopPropagation(); rateFlashcardConfidence(\'nailed\')">Nailed It ✓</button>',
+        '      </div>',
+        '    </div>',
+        '  </div>',
+        '</div>'
+      ].join("");
+    }
+
+    function renderCardBody(card) {
+      if (card.flashcard) return renderFlashcardMarkup(card, card.flashcard);
+      if (!Array.isArray(card.blocks)) return card.html || "";
+      return card.blocks.map(block => {
+        if (block.type === "definition") {
+          return '<section class="structured-definition"><h3>' + escapeCardText(block.title || "Definition") + '</h3><p>' + escapeCardText(block.text) + '</p></section>';
+        }
+        if (block.type === "grid") {
+          return '<div class="mini-grid-2">' + (block.items || []).map(item => '<article class="mini-box"><h4>' + escapeCardText(item.title) + '</h4><p>' + escapeCardText(item.text) + '</p></article>').join("") + '</div>';
+        }
+        if (block.type === "table") {
+          return '<div class="nb-table-wrap"><table class="nb-table"><thead><tr>' + (block.headers || []).map(cell => '<th>' + escapeCardText(cell) + '</th>').join("") + '</tr></thead><tbody>' + (block.rows || []).map(row => '<tr>' + row.map(cell => '<td>' + escapeCardText(cell) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
+        }
+        if (block.type === "flashcard") return renderFlashcardMarkup(card, block);
+        return "";
+      }).join("");
+    }
+
     function renderStudyCard(animateCard, animateTeacher) {
       const doAnimateCard = animateCard !== false;
       const doAnimateTeacher = animateTeacher !== false;
@@ -2875,6 +3178,8 @@
 
       const pct = Math.round(((activeCardIdx + 1) / part.cards.length) * 100);
       document.getElementById("part-progress-fill").style.width = pct + "%";
+      document.getElementById("study-progress-status").textContent =
+        "Part " + part.id + " · Card " + (activeCardIdx + 1) + "/" + part.cards.length;
 
       document.getElementById("part-pills-bar").innerHTML = STUDY_PARTS.map((p, idx) => {
         const done = completedParts.has(p.id);
@@ -2883,25 +3188,7 @@
           '</button>';
       }).join("");
 
-      let bodyContent = card.html || "";
-      if (card.flashcard) {
-        bodyContent = [
-          '<div class="flashcard-perspective" onclick="toggleFlashcard(event)">',
-          '  <div class="flashcard-3d ' + (flashcardFlipped ? "is-flipped" : "") + '" id="active-flashcard-3d">',
-          '    <div class="flashcard-face flashcard-front">',
-          '      <span class="nb-badge badge-cyan" style="align-self:flex-start;">❓ TAP CARD TO REVEAL ANSWER</span>',
-          '      <div class="flashcard-q">' + card.flashcard.q + '</div>',
-          '      <div class="flashcard-hint">3D Active Recall Card • Click to flip</div>',
-          '    </div>',
-          '    <div class="flashcard-face flashcard-back">',
-          '      <span class="nb-badge badge-lime" style="align-self:flex-start;">✓ MODEL ANSWER</span>',
-          '      <div class="flashcard-q">' + card.flashcard.a + '</div>',
-          '      <div class="flashcard-hint">Click again to flip back to question</div>',
-          '    </div>',
-          '  </div>',
-          '</div>'
-        ].join("");
-      }
+      const bodyContent = renderCardBody(card);
 
       const slideCls = doAnimateCard
         ? (slideDirection === "left" ? "anim-slide-left" : "anim-slide-right")
@@ -2928,7 +3215,7 @@
         el.style.setProperty("--kw-delay", (55 + idx * 50) + "ms");
       });
 
-      document.getElementById("teacher-name").textContent = MS_MAI.name;
+      document.getElementById("teacher-name").textContent = "Study Guide — HR Strategy Coach";
       const figureSlot = document.getElementById("teacher-figure-slot");
       const enterWrap = document.getElementById("teacher-figure-enter");
       if (doAnimateTeacher && enterWrap) {
@@ -2936,10 +3223,14 @@
         void enterWrap.offsetWidth;
         enterWrap.style.animation = "";
       }
-      figureSlot.innerHTML = MS_MAI.svg;
-      if (lastTeacherTipPartId !== part.id) {
-        lastTeacherTipPartId = part.id;
-        streamSpeechText(part.cards[0].tip);
+      figureSlot.innerHTML = STUDY_COACH_SVG;
+      const isMpsFormulaCard = /\bMPS\b|motivating potential score/i.test(card.title + " " + (card.html || ""));
+      const thoughtfulCardState = (card.flashcard && !flashcardFlipped) || isMpsFormulaCard ? "thinking" : null;
+      if (animateTeacher) setInstructorState("waving");
+      streamSpeechText(card.tip, thoughtfulCardState);
+      if (animateTeacher) {
+        const run = instructorSpeechRun;
+        instructorActionTimers.push(setTimeout(() => { if (run === instructorSpeechRun && typewriterTimer !== null) setInstructorState("waving"); }, 260));
       }
 
       const markBtn = document.getElementById("btn-mark-part");
@@ -2980,58 +3271,61 @@
       return QUESTIONS_BANK.filter(q => selectedPracticeParts.has(q.partId));
     }
 
+    function renderPracticeStepper(activeStep) {
+      const labels = ["Chapters", "Length & Order", "Quiz"];
+      return '<nav class="index-stepper practice-wizard-stepper" aria-label="Practice steps">' + labels.map((label, index) => {
+        const step = index + 1;
+        return (index ? '<span class="index-arrow" aria-hidden="true">→</span>' : '') +
+          '<span class="index-step' + (step === activeStep ? ' current' : '') + '"' + (step === activeStep ? ' aria-current="step"' : '') + '><b>' + step + '</b> ' + label + '</span>';
+      }).join('') + '</nav>';
+    }
+
     function renderPracticeStep1() {
       setKhoaStepBadge("STEP 1 OF 3");
       const allSelected = selectedPracticeParts.size === STUDY_PARTS.length;
-      const someSelected = selectedPracticeParts.size > 0 && !allSelected;
       const poolCount = getPoolForSelectedChapters().length;
+      const activeControl = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-practice-part], [data-practice-select-all]");
+      const restorePartId = activeControl && activeControl.dataset.practicePart;
+      const restoreSelectAll = Boolean(activeControl && activeControl.dataset.practiceSelectAll);
 
-      updateCompanionBubble(
-        "khoa",
-        poolCount > 0
-          ? "Step 1: You have " + poolCount + " questions queued across " + selectedPracticeParts.size + " part(s). Click Next when ready!"
-          : "Step 1: Select at least one HRM1118E chapter on the left to build your practice quiz."
-      );
+      updateCompanionBubble("khoa", poolCount > 0
+        ? "Step 1: You have " + poolCount + " questions queued across " + selectedPracticeParts.size + " part(s). Click Next when ready!"
+        : "Step 1: Select at least one HRM1118E chapter on the left to build your practice quiz.");
 
-      document.getElementById("practice-wizard-body").innerHTML = [
+      const wizardBodyEl = document.getElementById("practice-wizard-body");
+      wizardBodyEl.innerHTML = [
         '<div>',
-        '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">',
-        '    <div>',
-        '      <h2 style="font-size:1.3rem;font-weight:800;">Step 1 — Select Chapter(s)</h2>',
-        '      <p style="color:var(--muted);font-weight:700;font-size:0.86rem;">Choose one or more HRM1118E parts to practice.</p>',
-        '    </div>',
-        '    <span class="course-code-tag" style="background:var(--lime-soft);font-size:0.84rem;padding:5px 12px;">' + poolCount + ' Qs Available</span>',
+        renderPracticeStepper(1),
+        '  <div class="practice-step1-header">',
+        '    <div><h2 style="font-size:1.3rem;font-weight:800;">Step 1 — Select Chapter(s)</h2><p style="color:var(--muted);font-weight:700;font-size:0.86rem;">Choose one or more HRM1118E parts to practice.</p></div>',
+        '    <div class="practice-step1-controls"><span class="course-code-tag" style="background:var(--lime-soft);font-size:0.84rem;padding:5px 12px;">' + poolCount + ' Qs Available</span><button type="button" class="practice-select-toggle" data-practice-select-all="true" onclick="toggleAllPracticeChapters()">' + (allSelected ? 'Clear All' : 'Select All') + '</button></div>',
         '  </div>',
         '  <div class="cb-group">',
-        '    <div class="cb-item ' + (allSelected ? "checked" : (someSelected ? "indeterminate" : "")) + '" onclick="toggleAllPracticeChapters()" style="background:var(--yellow-soft);">',
-        '      <div class="cb-box">',
-        '        <svg class="cb-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
-        '        <span class="cb-dash"></span>',
-        '      </div>',
-        '      <div style="font-weight:800;font-size:0.9rem;">Select All Chapters (6 Parts • 20 Questions)</div>',
-        '    </div>',
         STUDY_PARTS.map(p => {
           const qCount = QUESTIONS_BANK.filter(q => q.partId === p.id).length;
           const isChecked = selectedPracticeParts.has(p.id);
+          const topic = p.title.replace(/^Part\s+\d+\s*[—-]\s*/i, "");
           return [
-            '<div class="cb-item ' + (isChecked ? "checked" : "") + '" onclick="togglePracticeChapter(' + p.id + ')">',
-            '  <div class="cb-box">',
-            '    <svg class="cb-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
-            '  </div>',
-            '  <div style="flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;">',
-            '    <span style="font-weight:800;font-size:0.88rem;">' + p.title + '</span>',
-            '    <span class="course-code-tag">' + qCount + ' Qs</span>',
-            '  </div>',
+            '<div class="cb-item practice-chapter-tile ' + (isChecked ? "checked" : "") + '" data-practice-part="' + p.id + '" role="checkbox" aria-checked="' + String(isChecked) + '" tabindex="0" onkeydown="if(event.key === \'Enter\' || event.code === \'Space\'){event.preventDefault(); this.click();}" onclick="togglePracticeChapter(' + p.id + ')">',
+            '  <div class="practice-tile-top"><div class="cb-box"><svg class="cb-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><span class="practice-part-label">PART ' + p.id + '</span><span class="course-code-tag">' + qCount + ' Qs</span></div>',
+            '  <span class="practice-topic-name">' + topic + '</span>',
             '</div>'
           ].join("");
         }).join(""),
         '  </div>',
         '</div>',
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:3px solid var(--black);flex-wrap:wrap;gap:10px;">',
+        '<div class="wizard-step-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:3px solid var(--black);flex-wrap:wrap;gap:10px;">',
         '  <button type="button" class="btn btn-white btn-sm" onclick="switchView(\'subjects\')">← Back to Subjects</button>',
         '  <button type="button" class="btn btn-pink" ' + (poolCount === 0 ? "disabled" : "") + ' onclick="openPracticeWizard(2)">Next: Question Count →</button>',
         '</div>'
       ].join("");
+      if (restoreSelectAll) {
+        const control = wizardBodyEl.querySelector('[data-practice-select-all="true"]');
+        if (control) control.focus({ preventScroll: true });
+      } else if (restorePartId) {
+        const control = wizardBodyEl.querySelector('[data-practice-part="' + restorePartId + '"]');
+        if (control) control.focus({ preventScroll: true });
+      }
     }
 
     function togglePracticeChapter(partId) {
@@ -3076,6 +3370,7 @@
 
       document.getElementById("practice-wizard-body").innerHTML = [
         '<div>',
+        renderPracticeStepper(2),
         '  <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:4px;">Step 2 — Choose Question Count</h2>',
         '  <p style="color:var(--muted);font-weight:700;font-size:0.88rem;margin-bottom:14px;">Pick your session length from <strong>' + maxQ + ' available questions</strong>.</p>',
         '  <div class="alert alert-cyan" style="margin-bottom:16px;">',
@@ -3098,7 +3393,7 @@
         '    </div>',
         '  </div>',
         '</div>',
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:3px solid var(--black);flex-wrap:wrap;gap:10px;">',
+        '<div class="wizard-step-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:3px solid var(--black);flex-wrap:wrap;gap:10px;">',
         '  <button type="button" class="btn btn-white btn-sm" onclick="openPracticeWizard(1)">← Back to Chapters</button>',
         '  <button type="button" class="btn btn-lime" onclick="launchOneByOnePractice()">Start Practice (' + resolvedCount + ' Qs) →</button>',
         '</div>'
@@ -3207,6 +3502,7 @@
 
       document.getElementById("practice-wizard-body").innerHTML = [
         '<div>',
+        renderPracticeStepper(3),
         '  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">',
         '    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">',
         '      <span class="course-code-tag" style="background:var(--pink);color:var(--white);font-size:0.8rem;padding:3px 10px;">Question ' + (currentQuizIdx + 1) + ' of ' + total + '</span>',
@@ -3230,7 +3526,7 @@
           '</div>'
         ].join("") : "",
         '</div>',
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:3px solid var(--black);flex-wrap:wrap;gap:10px;">',
+        '<div class="wizard-step-footer" style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:3px solid var(--black);flex-wrap:wrap;gap:10px;">',
         '  <button type="button" class="btn btn-white btn-sm" ' + (currentQuizIdx === 0 ? "disabled" : "") + ' onclick="goQuizQuestion(' + (currentQuizIdx - 1) + ')">← Previous Q</button>',
         '  <button type="button" class="btn btn-sm" onclick="openPracticeWizard(1)">Change Setup</button>',
         currentQuizIdx < total - 1
@@ -3302,6 +3598,19 @@
       });
       saveScoreHistory(scoreHistory);
 
+      activeQuizQuestions.forEach((question, idx) => {
+        const answer = userQuizAnswers[idx];
+        if (!answer) return;
+        const key = String(question.partId);
+        const record = partProgressData.byPart[key] || { attempted: 0, correct: 0, lastReviewed: "" };
+        record.attempted += 1;
+        if (answer.isCorrect) record.correct += 1;
+        record.lastReviewed = dateStr;
+        partProgressData.byPart[key] = record;
+      });
+      partProgressData.completed = Array.from(completedParts);
+      savePartProgressData();
+
       renderSubjectCardMeta();
       const newMastery = computeOverallMastery();
 
@@ -3313,6 +3622,30 @@
       );
 
       const bodyEl = document.getElementById("practice-wizard-body");
+      const escapeHTML = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+      const missedQuestions = activeQuizQuestions.filter((q, idx) => !userQuizAnswers[idx] || !userQuizAnswers[idx].isCorrect);
+      const reviewItems = activeQuizQuestions.map((q, idx) => {
+        const answer = userQuizAnswers[idx];
+        const isCorrect = Boolean(answer && answer.isCorrect);
+        const selectedAnswer = answer
+          ? (q.type === "fitb" ? answer.value : q.options[answer.value])
+          : "No answer submitted";
+        const correctAnswer = q.type === "fitb" ? q.acceptableAnswers[0] : q.options[q.answer];
+        return [
+          '<article style="padding:12px 14px;border-bottom:2px solid var(--ink);">',
+          '  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px;">',
+          '    <strong>Question ' + (idx + 1) + '</strong>',
+          '    <span class="nb-badge ' + (isCorrect ? "badge-lime" : "badge-pink") + '">' + (isCorrect ? "✓ Correct" : "✕ Missed") + '</span>',
+          '  </div>',
+          '  <p style="font-weight:800;margin:0 0 6px;">' + escapeHTML(q.prompt) + '</p>',
+          '  <p style="margin:0 0 4px;"><strong>Your answer:</strong> ' + escapeHTML(selectedAnswer) + '</p>',
+          isCorrect ? "" : '<p style="margin:0 0 4px;"><strong>Correct answer:</strong> ' + escapeHTML(correctAnswer) + '</p>',
+          '  <p style="margin:6px 0 0;color:var(--muted);"><strong>Explanation:</strong> ' + escapeHTML(q.explanation) + '</p>',
+          '</article>'
+        ].join("");
+      }).join("");
       bodyEl.innerHTML = [
         '<div style="text-align:center;margin-bottom:14px;">',
         '  <span class="hero-kicker" style="margin-bottom:8px;">PRACTICE COMPLETE</span>',
@@ -3324,7 +3657,12 @@
         '  <div class="stat-card stat-cyan"><div class="stat-label">Time Taken</div><div class="stat-value">' + durationStr + '</div></div>',
         '  <div class="stat-card stat-yellow"><div class="stat-label">Subject Mastery</div><div class="stat-value">' + newMastery + '%</div></div>',
         '</div>',
-        '<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;">',
+        '<section aria-label="Question by question review" tabindex="0" style="max-height:270px;overflow-y:auto;text-align:left;margin-top:16px;border:3px solid var(--ink);border-radius:14px;background:var(--white);">',
+        '  <h3 style="position:sticky;top:0;padding:10px 14px;background:var(--yellow);border-bottom:2px solid var(--ink);font-size:1rem;">Question review</h3>',
+        reviewItems,
+        '</section>',
+        missedQuestions.length ? '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-cyan" onclick="retryMissedQuestions()">Retry Missed Questions (' + missedQuestions.length + ')</button></div>' : '',
+        '<div class="wizard-step-footer" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;">',
         '  <button type="button" class="btn btn-lime" onclick="openPracticeWizard(1)">Practice Again</button>',
         '  <button type="button" class="btn btn-yellow" onclick="switchView(\'history\')">View Score History</button>',
         '  <button type="button" class="btn btn-white" onclick="switchView(\'subjects\')">Back to Subjects</button>',
@@ -3335,6 +3673,24 @@
         const rect = bodyEl.getBoundingClientRect();
         spawnSparkleBurst(rect.left + rect.width / 2, rect.top + 80, 22);
       }
+    }
+
+    function retryMissedQuestions() {
+      const missed = activeQuizQuestions.filter((question, idx) => !userQuizAnswers[idx] || !userQuizAnswers[idx].isCorrect);
+      if (!missed.length) return;
+      activeQuizQuestions = missed;
+      selectedPracticeParts = new Set(missed.map(question => question.partId));
+      currentQuizIdx = 0;
+      userQuizAnswers = {};
+      quizStartTime = Date.now();
+      quizElapsedSec = 0;
+      clearInterval(quizTimerHandle);
+      quizTimerHandle = setInterval(() => {
+        quizElapsedSec = Math.floor((Date.now() - quizStartTime) / 1000);
+        const timerEl = document.getElementById("quiz-live-timer");
+        if (timerEl) timerEl.textContent = "⏱ " + formatSeconds(quizElapsedSec);
+      }, 1000);
+      renderPracticeStep3();
     }
 
     /* =====================================================================
@@ -3362,7 +3718,26 @@
         '<div class="stat-card stat-yellow"><div class="stat-label">Parts Completed</div><div class="stat-value">' + completedParts.size + ' / ' + STUDY_PARTS.length + '</div></div>'
       ].join("");
 
+      const today = new Date();
+      const masteryCards = STUDY_PARTS.map(part => {
+        const record = partProgressData.byPart[String(part.id)] || { attempted: 0, correct: 0, lastReviewed: "" };
+        const accuracy = record.attempted ? Math.round(record.correct / record.attempted * 100) : null;
+        const interval = accuracy === null || accuracy < 70 ? 1 : accuracy < 90 ? 3 : 7;
+        const base = record.lastReviewed ? new Date(record.lastReviewed + "T12:00:00") : new Date(today);
+        base.setDate(base.getDate() + interval);
+        const reviewDate = base.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        const status = completedParts.has(part.id) ? "Complete" : (record.attempted ? "In progress" : "Not started");
+        return '<article class="mastery-review-card"><h3>Part ' + part.id + '</h3>' +
+          '<p>' + escapeCardText(part.shortTitle) + '</p>' +
+          '<dl><div><dt>Practice accuracy</dt><dd>' + (accuracy === null ? "Not practiced" : accuracy + "% (" + record.correct + "/" + record.attempted + ")") + '</dd></div>' +
+          '<div><dt>Study status</dt><dd>' + status + '</dd></div>' +
+          '<div><dt>Next review (+' + interval + 'd)</dt><dd>' + reviewDate + '</dd></div></dl></article>';
+      }).join("");
       document.getElementById("history-table-container").innerHTML = [
+        '<section class="mastery-review-section" aria-labelledby="mastery-review-title">',
+        '  <h2 id="mastery-review-title">Chapter Mastery &amp; Spaced Review Schedule</h2>',
+        '  <div class="mastery-review-grid">' + masteryCards + '</div>',
+        '</section>',
         '<div class="nb-table-wrap">',
         '  <table class="nb-table">',
         '    <thead><tr><th>Date</th><th>Subject</th><th>Chapters Covered</th><th>Score</th><th>Correct</th><th>Duration</th></tr></thead>',
@@ -3390,8 +3765,14 @@
       if (activeView !== "study") return;
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.target.closest && e.target.closest(".speech-bubble") && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.code === "Space")) return;
       if (e.key === "ArrowRight") nextCard();
       if (e.key === "ArrowLeft") prevCard();
+      if (e.code === "Space" && e.target.closest && e.target.closest(".flashcard-perspective")) return;
+      if (e.code === "Space" && tag !== "BUTTON" && STUDY_PARTS[activePartIdx].cards[activeCardIdx].flashcard) {
+        e.preventDefault();
+        toggleFlashcard();
+      }
     });
 
     const studyShell = document.getElementById("study-shell");
@@ -3463,3 +3844,6 @@
   </script>
 </body>
 </html>
+
+.subject-card-header-left{display:flex;align-items:center;gap:10px;min-width:0}.subject-card-top .course-code-tag{white-space:nowrap;font-size:.7rem;padding:3px 8px;background:var(--white)}.subject-card-actions .btn{min-height:44px;border:3px solid var(--ink);border-radius:999px;font-weight:800;box-shadow:none;flex:1}.subject-card-actions .btn-lime{flex:1.25;background:var(--lime)}.subject-card-actions .btn-pink{background:var(--white)}.subject-card-actions .btn-pink:hover{background:var(--pink-soft)}.subject-card-actions .btn-lime:hover{background:var(--lime-soft)}
+@media(max-width:640px){.subjects-grid{grid-template-columns:minmax(0,1fr);gap:16px}.subject-card-top{padding:8px 12px;gap:6px}.subject-card-header-left{gap:6px}.subject-card-top .course-code-tag{font-size:.62rem;padding:3px 6px}.subject-meta-pill{font-size:.6rem;padding:3px 6px}.subject-card-body{padding:16px}.subject-card-actions{gap:8px}}

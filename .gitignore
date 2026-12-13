@@ -1,4 +1,3 @@
-# Downloaded skill and UI reference repositories; not required by the app.
 /.agents/
 /references/
 
@@ -6,3 +5,10 @@
 Thumbs.db
 .DS_Store
 .vscode/
+
+# Node workspace build and local configuration
+node_modules/
+dist/
+.env
+.env.local
+*.log

@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import {CourseContentSchema} from '@cognoscenti/shared';
+import {hashFile} from './parsers/hashFile.js';
+const card=(type,payload)=>({type,title:'Core idea',badge:'KEY IDEA',color:'yellow',tip:'Recall this core idea.',...payload});
+const sample={courseMeta:{courseCode:'DEMO101',title:'Sample course',languageMode:'en'},coachTips:['Review key ideas after practice.'],studyParts:[{id:'p1',shortTitle:'Basics',title:'Foundations',theme:'yellow',cards:[card('definition',{definition:{term:'Job analysis',meaning:'Systematically studies work and role requirements.'}}),card('example',{example:{scenario:'A team documents daily tasks.',analysis:'The record clarifies role expectations.'}}),card('flashcard',{flashcard:{question:'What does analysis identify?',answer:'Tasks and role requirements.'}})]}],questionsBank:[{id:'q1',partId:'p1',partLabel:'Foundations',type:'mcq',prompt:'Which record describes role duties?',options:['Job description','Payroll'],answer:0,explanation:'Job descriptions record work duties and responsibilities.'},{id:'q2',partId:'p1',partLabel:'Foundations',type:'tf',prompt:'Job analysis can support training.',options:['True','False'],answer:true,explanation:'It identifies duties and competencies that inform training.'},{id:'q3',partId:'p1',partLabel:'Foundations',type:'fitb',prompt:'Name one output.',acceptableAnswers:['job description'],displayAnswer:'Job description',explanation:'A job description summarizes work duties.'}]};
+assert.equal(CourseContentSchema.safeParse(sample).success,true);
+assert.equal(CourseContentSchema.safeParse({...sample,studyParts:[{...sample.studyParts[0],cards:sample.studyParts[0].cards.slice(0,2)}]}).success,false);
+assert.equal(hashFile(Buffer.from('abc')),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+console.log('Schema self-test passed.');

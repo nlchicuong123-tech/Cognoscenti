@@ -1,0 +1,45 @@
+@layer base, layout, components, utilities;
+@layer base {
+/* Cognoscenti design tokens extracted from the working reference. */
+:root {
+      --canvas: #FAF6E9;
+      --grid-line: #E6DEC8;
+      --ribbon-yellow: #F7E695;
+
+      --ink: #020202;
+      --black: #020202;
+      --white: #FFFFFF;
+      --muted: #52525B;
+      --ink-muted: var(--muted);
+
+      --pink: #E56399;
+      --pink-soft: #FCE8F1;
+
+      --lime: #92CC34;
+      --lime-soft: #EFF9DF;
+
+      --yellow: #F6C324;
+      --yellow-soft: #FEF7DC;
+
+      --cyan: #22D3EE;
+      --cyan-soft: #CFFAFE;
+
+      --purple: #5B3CC4;
+      --purple-soft: #EDE9FE;
+
+      --red-soft: #FEE2E2;
+
+      --border-4: 4px solid #020202;
+      --border-3: 3px solid #020202;
+      --border-2: 2px solid #020202;
+
+      --shadow-sm: 4px 4px 0px 0px #020202;
+      --shadow-md: 8px 8px 0px 0px #020202;
+      --shadow-lg: 12px 12px 0px 0px #020202;
+
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 9999px;
+    }
+
+}
