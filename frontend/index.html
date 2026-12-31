@@ -13,6 +13,10 @@
   <link rel="stylesheet" href="/src/styles/components.css" />
 </head>
 <body>
+  <div id="app-loading" class="app-loading" role="status" aria-live="polite" hidden>
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span id="app-loading-message">Loading Cognoscenti…</span>
+  </div>
 
   <!-- Background Graph-Paper Artwork Layer -->
   <div class="bg-artwork-layer" aria-hidden="true">
@@ -53,7 +57,6 @@
     <div class="container login-wrap">
       <div class="login-topbar">
         <div class="login-brand"><span class="login-brand-mark" aria-hidden="true">✦</span> Cognoscenti</div>
-        <button type="button" class="btn btn-sm" id="demo-login-top">Instant Demo Login →</button>
       </div>
       <div class="login-card">
         <div class="login-form-side">
@@ -65,7 +68,6 @@
           <p class="login-subtitle" id="login-subtitle">Nhập mã lớp được cấp để mở khóa khóa học của bạn.</p>
           <form id="access-code-form" class="login-access-panel" aria-labelledby="access-code-tab">
             <label class="login-field"><span>Mã truy cập</span><input id="access-code" name="code" type="text" placeholder="COG-ABCD-EF" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
-            <label class="login-field"><span>Tên hiển thị</span><input id="access-display-name" name="displayName" type="text" placeholder="Tên của bạn" maxlength="120" autocomplete="name"></label>
             <button type="submit" class="btn btn-lime btn-block" id="redeem-code-submit">Vào học ngay</button>
             <p id="code-auth-status" class="auth-status" role="status" aria-live="polite"></p>
           </form>
@@ -75,18 +77,16 @@
               <button type="button" class="login-tab" data-login-mode="register" aria-selected="false">Create Account</button>
             </div>
             <form id="login-form">
-              <label class="login-field" id="login-name-field" hidden><span>Full name</span><input id="login-name" type="text" placeholder="Alex Rivera" autocomplete="name"></label>
-              <label class="login-field"><span>Email address</span><input id="login-email" type="email" value="alex.student@cognoscenti.ai" required autocomplete="email"></label>
-              <label class="login-field"><span>Password</span><input id="login-password" type="password" value="study-demo" required autocomplete="current-password"></label>
+              <label class="login-field" id="login-name-field" hidden><span>Full name</span><input id="login-name" type="text" placeholder="Your name" autocomplete="name"></label>
+              <label class="login-field"><span>Email address</span><input id="login-email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+              <label class="login-field"><span>Password</span><input id="login-password" type="password" required autocomplete="current-password"></label>
               <button type="button" class="login-demo-link forgot-password-button" id="forgot-password">Forgot password?</button>
-              <div class="login-row"><label><input id="remember-session" type="checkbox" checked> Remember this session</label><button class="login-demo-link" type="button" id="use-demo">Trải nghiệm thử (Guest Demo)</button></div>
+              <div class="login-row"><label><input id="remember-session" type="checkbox" checked> Remember this session</label></div>
               <button type="submit" class="btn btn-pink btn-block" id="login-submit">Start studying →</button>
               <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
             </form>
           </div>
-          <div class="login-divider">LOCAL STUDY DEMO</div>
-          <p class="login-subtitle login-footer-copy">Continue as Guest Demo for local practice.</p>
-          <div class="login-footer-actions"><button class="login-demo-link" type="button" id="use-demo-secondary">Trải nghiệm thử (Guest Demo)</button><button class="login-demo-link admin-portal-link" type="button" id="open-admin-portal">Admin Portal</button></div>
+          <div class="login-footer-actions"><button class="login-demo-link admin-portal-link" type="button" id="open-admin-portal">Admin Portal</button></div>
         </div>
         <aside class="login-art" aria-label="Study steps illustration">
           <div class="login-art-top"><span class="login-sticker">SUBJECT → LESSON → PARTS</span><span class="login-sticker">HRM1118E</span></div>
@@ -444,7 +444,7 @@
 
 <script type="module" src="/src/main.js"></script>
 
-<dialog id="ai-generator-modal" class="ai-generator-modal" aria-labelledby="generator-title"><div class="ai-modal-card"><header class="ai-modal-header"><div><span class="nb-badge badge-cyan">SLIDE-TO-COURSE</span><h2 id="generator-title">Build a course from slides</h2></div><button type="button" class="btn btn-white btn-sm" id="close-ai-generator" aria-label="Close">Close</button></header><p class="ai-modal-intro">Upload lecture material. Cognoscenti turns it into focused study cards and practice questions.</p><button type="button" id="slides-dropzone" class="slides-dropzone"><strong>Drop file here or browse</strong><span>PDF, PPTX, TXT, or Markdown · up to 50 MB</span><input id="slides-file" type="file" accept=".pdf,.pptx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/markdown" hidden></button><p class="upload-privacy-note">Slides are processed privately to build your study deck and are never shared publicly.</p><section class="upload-signin-notice" id="upload-signin-notice" role="note" hidden><p>AI slide generation requires signing in with a free account. Your Guest Demo remains available for studying.</p><button type="button" class="btn btn-pink" id="upload-signin-button">Sign In to Upload →</button></section><label class="generator-language-label" for="generator-language">Course language</label><select id="generator-language" class="generator-language"><option value="en">English</option><option value="bilingual">Bilingual EN–VI</option></select><section class="brain-warmup-panel" id="brain-warmup-panel" hidden><label for="brain-warmup-keywords"><strong>Pre-Test Brain Warm-Up</strong><span>Before opening your course, jot down 2–3 keywords you remember from the lecture. Separate them with commas or new lines.</span></label><textarea id="brain-warmup-keywords" rows="2" maxlength="240" placeholder="e.g. KSAOs, job analysis, work activities"></textarea><span class="brain-warmup-count" id="brain-warmup-count" aria-live="polite">0/2–3 keywords</span></section><div id="generator-status" class="generator-status" role="status" aria-live="polite">Sign in with Supabase to upload slides. Guest Demo works without keys.</div><div class="generator-progress-row"><progress id="generator-progress" max="100" value="0" hidden></progress><span id="generator-progress-text"></span></div><div class="ai-modal-actions"><button type="button" class="btn btn-lime" id="generate-course-button">Generate course</button><button type="button" class="btn btn-cyan" id="open-generated-course" hidden>Mở khóa học ngay →</button></div></div></dialog>
+<dialog id="ai-generator-modal" class="ai-generator-modal" aria-labelledby="generator-title"><div class="ai-modal-card"><header class="ai-modal-header"><div><span class="nb-badge badge-cyan">SLIDE-TO-COURSE</span><h2 id="generator-title">Build a course from slides</h2></div><button type="button" class="btn btn-white btn-sm" id="close-ai-generator" aria-label="Close">Close</button></header><p class="ai-modal-intro">Upload lecture material. Cognoscenti turns it into focused study cards and practice questions.</p><button type="button" id="slides-dropzone" class="slides-dropzone"><strong>Drop file here or browse</strong><span>PDF, PPTX, TXT, or Markdown · up to 50 MB</span><input id="slides-file" type="file" accept=".pdf,.pptx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/markdown" hidden></button><p class="upload-privacy-note">Slides are processed privately to build your study deck and are never shared publicly.</p><section class="upload-signin-notice" id="upload-signin-notice" role="note" hidden><p>AI slide generation requires signing in with a free account. Sign in to continue.</p><button type="button" class="btn btn-pink" id="upload-signin-button">Sign In to Upload →</button></section><label class="generator-language-label" for="generator-language">Course language</label><select id="generator-language" class="generator-language"><option value="en">English</option><option value="bilingual">Bilingual EN–VI</option></select><section class="brain-warmup-panel" id="brain-warmup-panel" hidden><label for="brain-warmup-keywords"><strong>Pre-Test Brain Warm-Up</strong><span>Before opening your course, jot down 2–3 keywords you remember from the lecture. Separate them with commas or new lines.</span></label><textarea id="brain-warmup-keywords" rows="2" maxlength="240" placeholder="e.g. KSAOs, job analysis, work activities"></textarea><span class="brain-warmup-count" id="brain-warmup-count" aria-live="polite">0/2–3 keywords</span></section><div id="generator-status" class="generator-status" role="status" aria-live="polite">Sign in to upload slides.</div><div class="generator-progress-row"><progress id="generator-progress" max="100" value="0" hidden></progress><span id="generator-progress-text"></span></div><div class="ai-modal-actions"><button type="button" class="btn btn-lime" id="generate-course-button">Generate course</button><button type="button" class="btn btn-cyan" id="open-generated-course" hidden>Mở khóa học ngay →</button></div></div></dialog>
 
 </body>
 </html>

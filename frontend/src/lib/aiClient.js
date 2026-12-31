@@ -18,8 +18,8 @@ const presentProgress = (job, onProgress) => {
 
 export async function generateCourseFromSlides({ file, languageMode = 'en', onProgress = () => {}, signal }) {
   onProgress({ status: 'uploading', step: 'Đang tải slide...', progress_pct: 0 });
-  if (!isSupabaseConfigured) throw new Error('AI slide generation requires a signed-in Supabase account. Guest Demo remains available for studying.');
-  if (localStorage.getItem('cognoscenti-local-profile')) throw new Error('AI slide generation requires signing in with a free account. Guest Demo remains available for studying.');
+  if (!isSupabaseConfigured) throw new Error('AI slide generation requires a signed-in Supabase account.');
+  if (localStorage.getItem('cognoscenti-local-profile')) throw new Error('AI slide generation requires signing in with a free account.');
   const { data: { session } } = await supabase.auth.getSession();
   if (!session?.access_token) throw new Error('Sign in with Supabase before uploading slides.');
 

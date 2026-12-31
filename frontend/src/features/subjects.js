@@ -121,8 +121,8 @@ export async function initSubjects({ onCourse = () => {}, onOpenCourse = () => {
     if (languageSelect) languageSelect.disabled = requiresSignIn;
     if (requiresSignIn) {
       status.textContent = isSupabaseConfigured
-        ? 'Sign in with a free account to generate a course. Guest Demo is still available for studying.'
-        : 'AI slide generation requires a configured Supabase account. Guest Demo remains available for studying.';
+        ? 'Sign in with a free account to generate a course.'
+        : 'AI slide generation requires a configured Supabase account.';
     } else {
       status.textContent = 'Upload a lecture deck to build a course.';
     }

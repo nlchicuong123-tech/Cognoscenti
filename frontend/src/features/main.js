@@ -1216,20 +1216,6 @@ import { calculateCalibrationPct, interleaveQuestionsByPart, setPracticeCoachSta
         tab.setAttribute("aria-selected", String(active));
       });
     }
-    function enterStudySpace(name, remember) {
-      const displayName = (name || "Alex Student").trim();
-      document.getElementById("logged-user-name").textContent = displayName;
-      document.body.classList.add("is-authenticated");
-      if (remember) localStorage.setItem("cognoscenti-local-profile", displayName);
-      else localStorage.removeItem("cognoscenti-local-profile");
-      switchView("subjects");
-    }
-    function quickDemoLogin() {
-      document.getElementById("login-email").value = "alex.student@cognoscenti.ai";
-      document.getElementById("login-password").value = "study-demo";
-      document.getElementById("remember-session").checked = true;
-      enterStudySpace("Alex Student", true);
-    }
     function signOut() {
       localStorage.removeItem("cognoscenti-local-profile");
       document.body.classList.remove("is-authenticated");
@@ -1239,19 +1225,11 @@ import { calculateCalibrationPct, interleaveQuestionsByPart, setPracticeCoachSta
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     document.querySelectorAll("[data-login-mode]").forEach(tab => tab.addEventListener("click", () => setLoginMode(tab.dataset.loginMode)));
-    document.getElementById("demo-login-top").addEventListener("click", quickDemoLogin);
-    document.getElementById("use-demo").addEventListener("click", quickDemoLogin);
-    document.getElementById("use-demo-secondary")?.addEventListener("click", quickDemoLogin);
-    loginForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const name = loginMode === "register" ? document.getElementById("login-name").value : document.getElementById("login-email").value.split("@")[0];
-      enterStudySpace(name, document.getElementById("remember-session").checked);
-    });
-    const savedProfile = localStorage.getItem("cognoscenti-local-profile");
-    if (savedProfile) enterStudySpace(savedProfile, true);
+    // Authentication submissions are handled by the Supabase auth feature.
+    localStorage.removeItem("cognoscenti-local-profile");
     renderSubjectCardMeta();
   
-Object.assign(window, { loadFlashcardConfidence, rateFlashcardConfidence, loadPartProgressData, savePartProgressData, loadScoreHistory, saveScoreHistory, spawnSparkleBurst, clearInstructorActionTimers, streamSpeechText, switchView, computeOverallMastery, getSubjectTrackStart, renderSubjectCardMeta, setSubjectFilter, filterSubjects, startStepStudy, startDueReview, startPracticeForPart, startAllLessonsPractice, interactCompanion, updateCompanionBubble, jumpToPart, jumpToCard, prevCard, nextCard, toggleCurrentPartComplete, toggleFlashcard, recalcMps, escapeCardText, renderFlashcardMarkup, renderCardBody, renderStudyCard, openPracticeWizard, setKhoaStepBadge, getPoolForSelectedChapters, renderPracticeStepper, renderPracticeStep1, togglePracticeChapter, toggleAllPracticeChapters, renderPracticeStep2, chooseQuestionCount, setQuestionOrder, launchOneByOnePractice, formatSeconds, renderPracticeStep3, setQuizConfidence, submitOptionAnswer, submitFitbAnswer, goQuizQuestion, finishPracticeSession, retryMissedQuestions, renderScoreHistory, refreshCloudLearningState, setCurrentCourse, setLoginMode, enterStudySpace, quickDemoLogin, signOut });
+Object.assign(window, { loadFlashcardConfidence, rateFlashcardConfidence, loadPartProgressData, savePartProgressData, loadScoreHistory, saveScoreHistory, spawnSparkleBurst, clearInstructorActionTimers, streamSpeechText, switchView, computeOverallMastery, getSubjectTrackStart, renderSubjectCardMeta, setSubjectFilter, filterSubjects, startStepStudy, startDueReview, startPracticeForPart, startAllLessonsPractice, interactCompanion, updateCompanionBubble, jumpToPart, jumpToCard, prevCard, nextCard, toggleCurrentPartComplete, toggleFlashcard, recalcMps, escapeCardText, renderFlashcardMarkup, renderCardBody, renderStudyCard, openPracticeWizard, setKhoaStepBadge, getPoolForSelectedChapters, renderPracticeStepper, renderPracticeStep1, togglePracticeChapter, toggleAllPracticeChapters, renderPracticeStep2, chooseQuestionCount, setQuestionOrder, launchOneByOnePractice, formatSeconds, renderPracticeStep3, setQuizConfidence, submitOptionAnswer, submitFitbAnswer, goQuizQuestion, finishPracticeSession, retryMissedQuestions, renderScoreHistory, refreshCloudLearningState, setCurrentCourse, setLoginMode, signOut });
 Object.defineProperty(window, 'activePartIdx', { configurable:true, get:()=>activePartIdx, set:value=>{activePartIdx=value} });
 Object.defineProperty(window, 'activeCardIdx', { configurable:true, get:()=>activeCardIdx, set:value=>{activeCardIdx=value} });
 window.setCurrentCourse=setCurrentCourse;

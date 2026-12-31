@@ -12,9 +12,11 @@ import { HRM1118E } from './data/hrm1118e.js';
 import { initSubjectFlow } from './features/subjectFlow.js';
 import { initAdmin } from './features/admin.js';
 import { preloadMascotSprites } from './features/mascot.js';
+import { beginLoading } from './lib/loading.js';
 
 async function boot() {
-  await preloadMascotSprites();
+  // Artwork must never delay access to the login screen.
+  void preloadMascotSprites().catch(() => {});
   initAuth();
   initAdmin();
   initMascot();
@@ -104,4 +106,9 @@ async function boot() {
   });
 }
 
-void boot().catch((error) => console.error('Cognoscenti startup failed:', error));
+const finishStartup = beginLoading('Loading Cognoscenti…');
+void boot().catch((error) => {
+  console.error('Cognoscenti startup failed:', error);
+  const status = document.getElementById('code-auth-status');
+  if (status) status.textContent = 'Startup could not finish. Please refresh the page.';
+}).finally(finishStartup);

@@ -1,12 +1,8 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase.js';
 import { loadAppState, syncCloudLearnerData } from '../lib/store.js';
+import { beginLoading } from '../lib/loading.js';
 
 const workerUrl = (import.meta.env.VITE_AI_WORKER_URL || 'http://localhost:3001').replace(/\/$/, '');
-
-export function startGuestDemo(name = 'Alex Student') {
-  localStorage.setItem('cognoscenti-local-profile', name);
-  return { user: { displayName: name }, guest: true };
-}
 
 export function initAuth() {
   const form = document.getElementById('login-form');
@@ -45,25 +41,25 @@ export function initAuth() {
     if (codeStatus) codeStatus.textContent = '';
     const submit = document.getElementById('redeem-code-submit');
     const code = codeInput?.value.trim().toUpperCase() || '';
-    const displayName = document.getElementById('access-display-name')?.value.trim() || '';
     if (!isSupabaseConfigured) {
-      if (codeStatus) codeStatus.textContent = 'Supabase login is not configured. Use Guest Demo or ask your administrator.';
+      if (codeStatus) codeStatus.textContent = 'Sign-in is unavailable. Please contact your administrator.';
       return;
     }
     submit.disabled = true;
+    const finishLoading = beginLoading('Checking your access code…');
     if (codeStatus) codeStatus.textContent = 'Checking access code…';
     try {
       const response = await fetch(`${workerUrl}/api/auth/redeem-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code, displayName })
+        body: JSON.stringify({ code })
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'Could not redeem this code.');
       const { data, error } = await supabase.auth.setSession(payload.session);
       if (error) throw error;
       loadAppState();
-      if (codeStatus) codeStatus.textContent = `Welcome${displayName ? `, ${displayName}` : ''}. Opening your course…`;
+      if (codeStatus) codeStatus.textContent = 'Welcome. Opening your course…';
       if (data.user?.id) {
         void syncCloudLearnerData(data.user)
           .then((snapshot) => window.dispatchEvent(new CustomEvent('cognoscenti:cloud-data', { detail: snapshot })))
@@ -74,6 +70,7 @@ export function initAuth() {
       if (codeStatus) codeStatus.textContent = error.message || 'Access-code sign-in failed. Try again.';
     } finally {
       submit.disabled = false;
+      finishLoading();
     }
   });
 
@@ -100,6 +97,10 @@ export function initAuth() {
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
       const registering = document.querySelector('[data-login-mode].active')?.dataset.loginMode === 'register';
+      const submit = document.getElementById('login-submit');
+      if (submit.disabled) return;
+      submit.disabled = true;
+      const finishLoading = beginLoading(registering ? 'Creating your account…' : 'Signing in…');
       try {
         const result = registering
           ? await supabase.auth.signUp({ email, password, options: { data: { name: document.getElementById('login-name').value.trim() } } })
@@ -108,6 +109,9 @@ export function initAuth() {
         if (registering && !result.data.session && status) status.textContent = 'Check your email to confirm your account.';
       } catch (error) {
         if (status) status.textContent = error.message || 'Sign-in failed. Please try again.';
+      } finally {
+        submit.disabled = false;
+        finishLoading();
       }
     }, { capture: true });
 
@@ -137,9 +141,9 @@ export function initAuth() {
       legacySignOut?.();
     };
   } else {
-    if (status) status.textContent = 'Supabase keys absent. Use Continue as Guest (Local Demo).';
+    form.addEventListener('submit', (event) => event.preventDefault());
+    if (status) status.textContent = 'Sign-in is unavailable. Please contact your administrator.';
     if (codeStatus) codeStatus.textContent = 'Access-code sign-in requires Supabase configuration.';
-    document.querySelectorAll('#use-demo,#demo-login-top').forEach((button) => button.setAttribute('aria-label', 'Continue as Guest (Local Demo)'));
   }
   return unsubscribe;
 }
