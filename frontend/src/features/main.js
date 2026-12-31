@@ -1,7 +1,7 @@
 import { STUDY_PARTS as HRM_STUDY_PARTS, QUESTIONS_BANK as HRM_QUESTIONS_BANK, KHOA_TIPS as HRM_KHOA_TIPS, LAN_TIPS as HRM_LAN_TIPS, COURSE_META } from '../data/hrm1118e.js';
 import { supabase } from '../lib/supabase.js';
 import { setCourseData, renderStudyCoachStage, setStudyCoachState as setInstructorState } from './study.js';
-import { renderSlideSourcePill } from '../lib/cardRenderer.js';
+import { renderSlideSourcePill, renderCardBody as renderTypedCardBody, mountCardVisuals, destroyCardVisuals } from '../lib/cardRenderer.js';
 import { recordPartReview, loadPartReviews, calculateRetrievability } from '../lib/fsrs.js';
 import { getHistoryLearningMetrics } from './history.js';
 import { calculateCalibrationPct, interleaveQuestionsByPart, setPracticeCoachState, reactPracticeAnswer } from './practice.js';
@@ -176,6 +176,7 @@ import { calculateCalibrationPct, interleaveQuestionsByPart, setPracticeCoachSta
        6. VIEW NAVIGATION & SUBJECTS INDEX LOGIC
        ===================================================================== */
     function switchView(viewName) {
+      if (viewName !== "study") destroyCardVisuals();
       if (viewName === "subjects") window.clearSubjectFlow?.();
       activeView = viewName;
       document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
@@ -428,6 +429,7 @@ import { calculateCalibrationPct, interleaveQuestionsByPart, setPracticeCoachSta
     }
 
     function renderCardBody(card) {
+      if (['mermaid','formula','chart'].includes(card.type)) return renderTypedCardBody(card);
       if (card.flashcard) return renderFlashcardMarkup(card, card.flashcard);
       const safeText = value => escapeCardText(value).replace(/\*\*([^*]+)\*\*/g, '<mark class="kw">$1</mark>');
       if (card.type === 'definition') return '<section class="structured-definition"><h3>' + safeText(card.definition.term) + '</h3><p>' + safeText(card.definition.meaning) + '</p></section>';
@@ -485,6 +487,7 @@ import { calculateCalibrationPct, interleaveQuestionsByPart, setPracticeCoachSta
         : "";
 
       const slot = document.getElementById("focus-card-slot");
+      destroyCardVisuals();
       slot.innerHTML = [
         '<article class="focus-card ' + card.bgClass + ' ' + slideCls + '">',
         '  <div>',
@@ -500,6 +503,7 @@ import { calculateCalibrationPct, interleaveQuestionsByPart, setPracticeCoachSta
         '  </div>',
         '</article>'
       ].join("");
+      void mountCardVisuals(slot, card);
 
       slot.querySelectorAll("mark.kw").forEach((el, idx) => {
         el.style.setProperty("--kw-delay", (55 + idx * 50) + "ms");

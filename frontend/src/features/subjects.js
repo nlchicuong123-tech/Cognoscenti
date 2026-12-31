@@ -25,7 +25,7 @@ export async function initSubjects({ onCourse = () => {}, onOpenCourse = () => {
   if (!grid) return;
   const heroSlot = document.getElementById('hero-mascot-slot');
   if (heroSlot) {
-    heroSlot.innerHTML = `<button type="button" class="mascot-trigger" id="hero-mascot-trigger" aria-label="Wave to Mr. Khoa, study coach">${renderMascotStage('khoa', { id: 'subject-khoa-stage' })}</button>`;
+    heroSlot.innerHTML = `<button type="button" class="mascot-trigger" id="hero-mascot-trigger" aria-label="Interact with course instructor">${renderMascotStage('instructor', { id: 'subject-instructor-stage' })}</button>`;
     const heroRig = heroSlot.querySelector('.mascot-stage');
     setMascotState(heroRig, 'idle');
     heroSlot.querySelector('.mascot-trigger')?.addEventListener('click', () => {

@@ -4,27 +4,12 @@ const spriteAvailability = new Map();
 const stateTimers = new WeakMap();
 const speechActive = new WeakMap();
 
-export const CHARACTER_SPRITES = Object.freeze({
-  mai: Object.freeze({
-    idle: '/assets/characters/mai/idle.png',
-    thinking: '/assets/characters/mai/thinking.png',
-    happy: '/assets/characters/mai/happy.png',
-    celebrate: '/assets/characters/mai/happy.png',
-    encourage: '/assets/characters/mai/encourage.png'
-  }),
-  khoa: Object.freeze({
-    idle: '/assets/characters/khoa/idle.png',
-    thinking: '/assets/characters/khoa/thinking.png',
-    happy: '/assets/characters/khoa/happy.png',
-    celebrate: '/assets/characters/khoa/happy.png',
-    encourage: '/assets/characters/khoa/encourage.png'
-  })
-});
-
-const CHARACTER_LABELS = Object.freeze({
-  mai: 'Ms. Mai, HR Strategy Lecturer',
-  khoa: 'Mr. Khoa, Practice Coach'
-});
+// All stages share one instructor. Retain caller aliases for existing flows.
+const INSTRUCTOR_SPRITES = Object.freeze(Object.fromEntries(
+  [...VALID_STATES].map(state => [state, '/assets/characters/instructor-idle.png'])
+));
+export const CHARACTER_SPRITES = Object.freeze({ instructor: INSTRUCTOR_SPRITES, mai: INSTRUCTOR_SPRITES, khoa: INSTRUCTOR_SPRITES });
+const CHARACTER_LABELS = Object.freeze({ instructor: 'Course Instructor', mai: 'Course Instructor', khoa: 'Course Instructor' });
 
 export async function preloadMascotSprites() {
   const paths = [...new Set(Object.values(CHARACTER_SPRITES).flatMap((sprites) => Object.values(sprites)))];
@@ -38,12 +23,12 @@ export async function preloadMascotSprites() {
 }
 
 export function renderMascotStage(character, { id = '', alt = '' } = {}) {
-  const name = CHARACTER_SPRITES[character] ? character : 'khoa';
-  const label = alt || CHARACTER_LABELS[name];
+  const name = 'instructor';
+  const label = CHARACTER_LABELS[name];
   const stageId = id ? ` id="${escapeHTML(id)}"` : '';
   return `<div${stageId} class="mascot-stage" data-character="${name}" data-state="idle" role="img" aria-label="${escapeHTML(label)}">
     <span class="mascot-shadow" aria-hidden="true"></span>
-    <img class="mascot-sprite" src="${CHARACTER_SPRITES[name].idle}" alt="${escapeHTML(label)}" draggable="false" decoding="async" />
+    <div class="teacher-figure-wrap"><img class="mascot-sprite stage-character-img" src="${CHARACTER_SPRITES[name].idle}" alt="${escapeHTML(label)}" draggable="false" decoding="async" /></div>
   </div>`;
 }
 
@@ -77,6 +62,10 @@ export function setMascotState(containerOrId, state, revertMs = 0) {
     void stage.offsetWidth;
   }
   stage.dataset.state = nextState;
+  if (nextState === 'happy') {
+    const rect = stage.getBoundingClientRect();
+    window.spawnSparkleBurst?.(rect.left + rect.width / 2, rect.top + rect.height / 3, 10);
+  }
   const image = stage.querySelector('.mascot-sprite');
   if (image) {
     const nextSrc = spriteFor(stage, nextState);

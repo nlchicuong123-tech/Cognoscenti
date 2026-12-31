@@ -8,7 +8,13 @@ const GridCard = z.object({...BaseCard,type:z.literal('grid'),grid:z.array(z.obj
 const TableCard = z.object({...BaseCard,type:z.literal('table'),table:z.object({headers:z.array(title).min(2).max(6),rows:z.array(z.array(plain(240)).min(2).max(6)).min(1).max(12)}).strict().superRefine((t,c)=>t.rows.forEach((r,i)=>{if(r.length!==t.headers.length)c.addIssue({code:'custom',path:['rows',i],message:'Every row must match table header count.'})}))}).strict();
 const ExampleCard = z.object({...BaseCard,type:z.literal('example'),example:z.object({scenario:detail,analysis:detail}).strict()}).strict();
 const FlashcardCard = z.object({...BaseCard,type:z.literal('flashcard'),flashcard:z.object({question:detail,answer:detail}).strict()}).strict();
-export const CardSchema=z.discriminatedUnion('type',[DefinitionCard,GridCard,TableCard,ExampleCard,FlashcardCard]);
+// Diagram source is data only. Restrict Mermaid to simple flowchart edges.
+const diagramCode = z.string().trim().min(1).max(4000).refine(v => /^flowchart\s+(?:LR|RL|TB|TD|BT)\s+[\s\S]+$/i.test(v) && !/[<\x60{}%]/.test(v) && !/\b(?:click|href|init|style|classDef|linkStyle)\b/i.test(v), 'Use a plain flowchart with text labels.');
+const MermaidCard = z.object({...BaseCard,type:z.literal('mermaid'),code:diagramCode}).strict();
+const FormulaCard = z.object({...BaseCard,type:z.literal('formula'),latex:z.string().trim().min(1).max(2000).refine(v=>!/[<>]/.test(v),'HTML is not allowed.'),notes:z.array(detail).max(6).default([])}).strict();
+const ChartCard = z.object({...BaseCard,type:z.literal('chart'),chartType:z.enum(['bar','line']),labels:z.array(plain(100)).min(1).max(20),datasets:z.array(z.object({label:plain(100),data:z.array(z.number().finite()).min(1).max(20),color:z.string().regex(/^#[0-9a-f]{6}$/i)}).strict()).min(1).max(6)}).strict().superRefine((v,c)=>v.datasets.forEach((ds,i)=>{if(ds.data.length!==v.labels.length)c.addIssue({code:'custom',path:['datasets',i,'data'],message:'Data must match labels.'})}));
+// A refined object cannot be a discriminated-union member in Zod 3.
+export const CardSchema=z.union([DefinitionCard,GridCard,TableCard,ExampleCard,FlashcardCard,MermaidCard,FormulaCard,ChartCard]);
 export const PartSchema=z.object({id:z.union([z.string().trim().min(1),z.number().int().positive()]),shortTitle:plain(80),title,theme:plain(80),cards:z.array(CardSchema).min(3).max(6)}).strict();
 const QuestionBase={id:z.union([z.string().trim().min(1),z.number().int().positive()]),partId:z.union([z.string().trim().min(1),z.number().int().positive()]),partLabel:plain(100),prompt:detail,explanation:detail};
 const McqQuestion=z.object({...QuestionBase,type:z.literal('mcq'),options:z.array(plain(240)).min(2).max(6),answer:z.number().int().min(0).max(5)}).strict();

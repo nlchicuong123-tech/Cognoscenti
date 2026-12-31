@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: cognoscenti-api
+    runtime: node
+    plan: free
+    # Build from the repository root to include the shared workspace.
+    buildCommand: npm ci
+    startCommand: npm run start --workspace=backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: ADMIN_SECRET_CODE
+        sync: false
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: PRIMARY_GEMINI_MODEL
+        sync: false
+      - key: FALLBACK_GEMINI_MODEL
+        sync: false
+      - key: MAX_DAILY_GENERATIONS
+        value: 5

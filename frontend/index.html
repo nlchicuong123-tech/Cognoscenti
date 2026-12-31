@@ -312,7 +312,7 @@
         <div class="single-study-layout">
           <div id="focus-card-slot"></div>
 
-          <aside class="teacher-stage lesson-instructor-stage" onclick="interactCompanion(event, 'teacher')" title="Tap Ms. Mai to replay this card’s tip">
+          <aside class="teacher-stage lesson-instructor-stage" onclick="interactCompanion(event, 'teacher')" title="Tap the instructor to replay this card’s tip">
             <div class="teacher-selector">
               <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Instructor</span>
               <div class="teacher-header-actions">
@@ -321,7 +321,7 @@
               </div>
             </div>
 
-            <div class="speech-bubble" id="speech-bubble-box" role="region" aria-label="Ms. Mai’s current lesson tip" tabindex="0">
+            <div class="speech-bubble" id="speech-bubble-box" role="region" aria-label="Instructor’s current lesson tip" tabindex="0">
               <span class="speech-role" id="teacher-name">Study Guide — HR Strategy Coach</span>
               <span id="teacher-tip"></span><span class="typewriter-cursor">|</span>
             </div>
@@ -355,14 +355,14 @@
         <div class="content-frame shadow-lg wizard-card" id="practice-wizard-body"></div>
 
         <!-- Right Part: Mr. Khoa — Assessment Coach -->
-        <aside class="teacher-stage stage-cyan" role="button" tabindex="0" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.code === 'Space')){event.preventDefault(); interactCompanion(event, 'khoa');}" onclick="interactCompanion(event, 'khoa')" title="Tap Mr. Khoa for an exam strategy tip!">
+        <aside class="teacher-stage stage-cyan" role="button" tabindex="0" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.code === 'Space')){event.preventDefault(); interactCompanion(event, 'khoa');}" onclick="interactCompanion(event, 'khoa')" title="Tap the instructor for an exam strategy tip">
           <div class="teacher-selector">
             <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Practice Coach</span>
             <span class="nb-badge badge-cyan" id="khoa-step-badge">STEP 1 OF 3</span>
           </div>
 
           <div class="speech-bubble" id="khoa-bubble-box">
-            <span class="speech-role">MR. KHOA — ASSESSMENT COACH</span>
+            <span class="speech-role">COURSE INSTRUCTOR — ASSESSMENT COACH</span>
             <span id="khoa-speech-text">Step 1: Select which HRM1118E chapters you want to practice, or pick all 6 parts for a full mock quiz!</span>
           </div>
 
